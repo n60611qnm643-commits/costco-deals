@@ -1,0 +1,67 @@
+<dialog id="deal-lightbox" aria-label="商品高清圖片">
+<div class="deal-lightbox-controls"><button class="zoom" type="button" aria-pressed="false">原始尺寸</button><button class="close" type="button" aria-label="關閉高清圖片">×</button></div>
+<div class="deal-lightbox-viewer"><div class="deal-lightbox-stage"><img class="deal-lightbox-full-image" alt="商品高清圖片"></div></div>
+</dialog>
+<script>
+(() => {
+  const dialog = document.querySelector('#deal-lightbox');
+  const image = dialog.querySelector('.deal-lightbox-full-image');
+  const zoom = dialog.querySelector('.zoom');
+  const viewer = dialog.querySelector('.deal-lightbox-viewer');
+  let trigger;
+  let previousOverflow;
+  function openImage(target) {
+    const full = target.getAttribute('data-full');
+    if (!full || !full.trim() || dialog.open) return;
+    trigger = target;
+    image.src = full;
+    image.alt = target.alt || '商品高清圖片';
+    image.classList.remove('original');
+    zoom.textContent = '原始尺寸';
+    zoom.setAttribute('aria-pressed', 'false');
+    previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    dialog.showModal();
+    viewer.scrollTo(0, 0);
+  }
+  // Delegation also supports images added later without changing this script.
+  document.addEventListener('click', event => {
+    const target = event.target instanceof Element ? event.target.closest('img[data-full]') : null;
+    if (target && target.getAttribute('data-full').trim()) {
+      event.preventDefault();
+      event.stopPropagation();
+      openImage(target);
+    }
+  }, true); // Capture clicks before bubbling; supports mobile image taps.
+  document.querySelectorAll('img[data-full]').forEach(target => {
+    if (!target.getAttribute('data-full').trim()) return;
+    target.setAttribute('tabindex', '0');
+    target.setAttribute('role', 'button');
+    target.setAttribute('aria-haspopup', 'dialog');
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const target = event.target instanceof Element ? event.target.closest('img[data-full]') : null;
+    if (!target || !target.getAttribute('data-full').trim()) return;
+    event.preventDefault();
+    openImage(target);
+  });
+  function toggleZoom() {
+    const original = image.classList.toggle('original');
+    zoom.textContent = original ? '適合螢幕' : '原始尺寸';
+    zoom.setAttribute('aria-pressed', String(original));
+  }
+  zoom.addEventListener('click', toggleZoom);
+  image.addEventListener('click', toggleZoom);
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog || event.target === viewer || event.target.classList.contains('deal-lightbox-stage')) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    document.body.style.overflow = previousOverflow;
+    if (trigger) trigger.focus();
+  });
+  // Native dialog handles Escape and confines keyboard focus while open.
+})();
+</script>
+</body></html>

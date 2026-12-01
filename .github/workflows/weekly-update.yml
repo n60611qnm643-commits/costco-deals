@@ -1,0 +1,79 @@
+# 每週自動更新 Costco 優惠網站。
+# 流程：抓官網優惠＋今購最新目擊文章 → 重建 index.html → 全部檢查 PASS → 推到 update/<日期> 分支並開 PR。
+# 不會直接改 main：要 Yan 看過 PR 後按 Merge，GitHub Pages 才會更新。
+name: Weekly Costco update
+
+on:
+  schedule:
+    # 每週一 04:17 UTC = 台灣時間 12:17（官網週一換檔、今購約 9:30 發文之後）
+    - cron: "17 4 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TZ: Asia/Taipei
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install tools
+        run: |
+          pip install pillow==11.0.0
+          npm install --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y poppler-utils
+
+      - name: Scrape, build and check
+        run: python3 tools/update_all.py --work "$RUNNER_TEMP/daybuy"
+
+      - name: Commit to update branch and open PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          DAY=$(date +%F)
+          BRANCH="update/$DAY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          MD=$(date +"%B %-d")
+          git add data/weekly-*.json images/weekly
+          git commit -m "Update $MD official online deals" || true
+          git add -A data images index.html archive-*.html
+          git commit -m "Add $MD warehouse deals from Daybuy article" || true
+          if git diff --quiet origin/main..HEAD; then echo "No changes"; exit 0; fi
+          git push -u origin "$BRANCH"
+          BODY=$(python3 - <<'PY'
+          import glob, json
+          w = json.load(open(sorted(glob.glob("data/weekly-2*.json"))[-1]))
+          d = json.load(open(sorted(glob.glob("data/daybuy-2*.json"))[-1]))
+          oos = sum(i["stock_status"] == "outOfStock" for i in w["items"])
+          print(f"自動每週更新（未經人工核對價牌）。\n\n"
+                f"- 官方線上優惠：{len(w['items'])} 筆，缺貨 {oos} 筆，略過 {len(w['skipped'])} 筆\n"
+                f"- 賣場目擊：{d.get('article_title')}，文章宣稱 {d.get('article_claimed_item_count')} 項，收錄 {len(d['items'])} 項\n"
+                f"- 檢查：tools/check_site.py 全部 PASS\n\n"
+                f"注意：{d['notice'][:600]}\n\n"
+                "合併前建議抽查幾張賣場價牌圖；確認後按 Merge 才會上線。")
+          PY
+          )
+          gh api repos/${{ github.repository }}/pulls -f title="每週更新 $DAY" -f head="$BRANCH" -f base=main -f body="$BODY"
