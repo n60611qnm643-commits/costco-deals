@@ -106,6 +106,18 @@ def price_tag(base, disc, sale, unit=""):
     return "".join(parts)
 
 
+def zhe(base, sale):
+    """台灣習慣的折數：售價/原價 → 79折、8折。打85折以下才顯示貼紙。"""
+    if not base or sale is None or sale >= base:
+        return ""
+    r = sale / base
+    if r > 0.85:
+        return ""
+    n = int(r * 100 + 0.5)
+    label = f"{n // 10}" if n % 10 == 0 else f"{n}"
+    return f'<span class="zhe" aria-label="{label}折"><b>{label}</b>折</span>'
+
+
 def search_text(*parts):
     return e(" ".join(str(p) for p in parts if p).lower())
 
@@ -120,10 +132,10 @@ def official_card(it, w):
         meta.append("大宗整批規格，價格為整組")
     stock_cls = " out" if pill == "out" else ""
     return (
-        f'<article class="card online{stock_cls}" data-ch="online" data-stock="{pill}" '
+        f'<article class="card online{stock_cls}" id="i-{e(it["item_no"])}" data-ch="online" data-stock="{pill}" '
         f'data-q="{search_text(it["product_name"], it["item_no"])}">'
         f'<div class="pic"><img src="{e(it["thumbnail"])}" data-full="{e(it["image"])}" loading="lazy" alt="{e(it["product_name"])}">'
-        f'<span class="ch">線上</span><span class="off">省 {money(it["discount"])}</span></div>'
+        f'<span class="ch">線上</span><span class="off">省 {money(it["discount"])}</span>{zhe(it["base_price"], it["sale_price"])}</div>'
         f'<div class="body"><h3 class="name">{e(it["product_name"])}</h3><span class="sku">#{e(it["item_no"])}</span>'
         f'{price_tag(it["base_price"], it["discount"], it["sale_price"])}'
         f'<p class="meta">{"・".join(meta)}</p>'
@@ -145,7 +157,7 @@ def group_card(g, w):
     for v in vs:
         pill, stock = STOCK_PILL.get(v.get("stock_status"), ("na", "未明"))
         rows.append(
-            f'<tr><td><img src="{e(v["thumbnail"])}" data-full="{e(v["image"])}" loading="lazy" alt="{e(v["product_name"])}"></td>'
+            f'<tr id="i-{e(v["item_no"])}"><td><img src="{e(v["thumbnail"])}" data-full="{e(v["image"])}" loading="lazy" alt="{e(v["product_name"])}"></td>'
             f'<td>{e(v["variant_label"])}</td><td>#{e(v["item_no"])}</td>'
             f'<td class="r num">{money(v["base_price"])}</td><td class="r save num">−{int(v["discount"]):,}</td>'
             f'<td class="r price">{money(v["sale_price"])}</td><td><span class="pill {pill}">{stock}</span></td>'
@@ -180,10 +192,10 @@ def warehouse_card(it, d, src_index, week_end):
     more = "".join(f' <a href="{e(x["image"])}" {EXT}>陳列照{k}</a>' for k, x in enumerate(extra, 1))
     save = f'<span class="off">省 {money(it["discount"])}</span>' if it.get("discount") else ""
     return (
-        f'<article class="card store" data-ch="store" data-stock="na" data-item-no="{e(it["item_no"])}" '
+        f'<article class="card store" id="i-{e(it["item_no"])}" data-ch="store" data-stock="na" data-item-no="{e(it["item_no"])}" '
         f'data-q="{search_text(it["product_name"], *nos)}">'
         f'<div class="pic"><img src="{e(it["thumbnail"])}" data-full="{e(it["image"])}" loading="lazy" '
-        f'alt="{e(it["product_name"])} {md(obs)} 現場價牌"><span class="ch">賣場目擊</span>{save}</div>'
+        f'alt="{e(it["product_name"])} {md(obs)} 現場價牌"><span class="ch">賣場目擊</span>{save}{zhe(it.get("caption_base_price"), it.get("sale_price"))}</div>'
         f'<div class="body"><h3 class="name">{e(it["product_name"])}</h3><span class="sku">{sku}</span>'
         + ('<p class="meta">同張價牌含多個規格，請依貨號確認。</p>' if len(nos) > 1 else "")
         + price_tag(it.get("caption_base_price"), it.get("discount"), it.get("sale_price"), it.get("price_unit", ""))
@@ -219,6 +231,15 @@ FILTER_JS = r"""
     seg.forEach(x => x.setAttribute('aria-pressed', String(x === b))); ch = b.dataset.ch; apply();
   }));
   q.addEventListener('input', apply); instock.addEventListener('change', apply);
+  function reveal() {
+    const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!t) return;
+    const d = t.closest('details'); if (d) d.open = true;
+    if (t.closest('[hidden]')) { q.value = ''; seg[0].click(); instock.checked = false; apply(); }
+    t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1600);
+    t.scrollIntoView({ block: 'center' });
+  }
+  window.addEventListener('hashchange', reveal);
   apply();
 })();
 </script>"""
@@ -260,7 +281,7 @@ def build(weekly_path, daybuy_path, today, site):
             '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
             f'<meta name="description" content="{e(desc)}"><title>Costco 本週優惠｜{ws[:4]}/{period}</title>'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&family=Noto+Sans+TC:wght@400;700&display=swap">'
+            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+TC:wght@400;700;900&display=swap">'
             f'<style>{css}</style></head>')
 
     # 頁首
@@ -296,17 +317,45 @@ def build(weekly_path, daybuy_path, today, site):
     for extra in site.get("extra_notes", []):
         notes.append(f"<p>{extra}</p>")
 
-    body = ['<body><header class="wrap masthead">'
-            '<p class="eyebrow">COSTCO 台灣・每週優惠整理</p>'
-            f'<h1>本週優惠 <span class="period">{ws[:4]}/{period}</span></h1>'
-            f'<p class="updated">官網查核 {checked}' + (f'・賣場目擊 {ymd(d["observed_on"])}' if wh else '') + '</p>'
-            f'<div class="stats">{stat_html}</div>{promo_html}'
-            f'<details class="notes"><summary>資料來源與說明</summary>{"".join(notes)}</details></header>']
+    # 本週下殺：折數最低的 10 項（線上＋賣場）
+    picks = []
+    for i in off:
+        picks.append((i["sale_price"] / i["base_price"], i, "線上"))
+    for i in wh:
+        if i.get("sale_price") is not None and i.get("caption_base_price"):
+            picks.append((i["sale_price"] / i["caption_base_price"], i, "賣場"))
+    picks.sort(key=lambda x: x[0])
+    seen, top = set(), []
+    for r, i, ch in picks:
+        key = re.sub(r"\s*\d.*$", "", i["product_name"])[:10]
+        if key in seen:
+            continue
+        seen.add(key)
+        top.append((r, i, ch))
+        if len(top) == 10:
+            break
+    top_html = "".join(
+        f'<a class="hot" href="#i-{e(i["item_no"])}"><img src="{e(i["thumbnail"])}" alt="" loading="lazy">'
+        f'<span class="hot-zhe num">{int(r * 100 + 0.5)}<small>折</small></span>'
+        f'<span class="hot-name">{e(i["product_name"])}</span>'
+        f'<span class="hot-price num">{money(i["sale_price"])}<small>{ch}</small></span></a>' for r, i, ch in top)
 
-    chips = "".join(f'<a href="#cat-{k}">{e(cat_label(c))} {len(by[c][0]) + len(by[c][1])}</a>' for k, c in enumerate(cats))
+    total = len(off) + len(wh)
+    body = ['<body><header class="hero"><div class="wrap hero-in">'
+            '<div class="hero-text"><p class="eyebrow">COSTCO 台灣・每週優惠整理</p>'
+            f'<h1>本週優惠<br><span class="period num">{ws[:4]}/{period}</span></h1>'
+            f'<p class="updated">官網查核 {checked}' + (f'・賣場目擊 {ymd(d["observed_on"])}' if wh else '') + '</p></div>'
+            f'<div class="burst" aria-label="本週共 {total} 項"><span class="num">{total}</span>項優惠</div>'
+            '</div></header>'
+            f'<div class="wrap intro"><div class="stats">{stat_html}</div>'
+            + (f'<h2 class="strip-title">本週下殺</h2><div class="hots" tabindex="0" aria-label="折數最低的商品">{top_html}</div>' if top else '')
+            + (f'<h2 class="strip-title">官網活動</h2>{promo_html}' if promo_html else '')
+            + f'<details class="notes"><summary>資料來源與說明</summary>{"".join(notes)}</details></div>']
+
+    chips = "".join(f'<a href="#cat-{k}" style="--c:var(--c{k % 8})"><i></i>{e(cat_label(c))} <b>{len(by[c][0]) + len(by[c][1])}</b></a>' for k, c in enumerate(cats))
     body.append(
         '<div class="toolbar"><div class="wrap"><div class="row">'
-        '<input id="q" class="search" type="search" placeholder="搜尋品名或貨號" aria-label="搜尋品名或貨號">'
+        '<input id="q" class="search" type="search" placeholder="搜尋品名或貨號，例如 冷氣、#154022" aria-label="搜尋品名或貨號">'
         '<div class="seg" role="group" aria-label="來源">'
         '<button type="button" data-ch="all" aria-pressed="true">全部</button>'
         '<button type="button" data-ch="online" aria-pressed="false">線上優惠</button>'
@@ -323,7 +372,7 @@ def build(weekly_path, daybuy_path, today, site):
         cards += [group_card(g, w) for g in grouped if g.get("group")]
         cards += [official_card(g, w) for g in grouped if not g.get("group")]
         cards += [warehouse_card(i, d, src_index, we) for i in h]
-        body.append(f'<section class="cat" id="cat-{k}" aria-labelledby="h-{k}">'
+        body.append(f'<section class="cat" id="cat-{k}" aria-labelledby="h-{k}" style="--c:var(--c{k % 8})">'
                     f'<h2 id="h-{k}">{e(cat_label(c))} <small>{len(cards)} 項</small></h2>'
                     f'<div class="grid">{"".join(cards)}</div></section>')
     body.append('<p id="none" class="empty" hidden>沒有符合的商品，換個關鍵字或切回「全部」。</p></main>')
