@@ -45,6 +45,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.55; }
 a { color: var(--online); }
@@ -244,3 +245,5 @@ footer p { margin: 6px 0; max-width: 85ch; }
 .new-hero .burst { background: #ffd23f; color: #1b1d22; }
 .card.newp .ch { background: #138a4e; color: #fff; }
 .card.newp.fresh .ch { background: var(--save); }
+.card.store-new .ch { background: var(--store); }
+.card .desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }

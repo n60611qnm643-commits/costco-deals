@@ -212,7 +212,7 @@ FILTER_JS = r"""
 <script>
 (() => {
   const q = document.querySelector('#q'), instock = document.querySelector('#instock'),
-        verified = document.querySelector('#verified'), fresh = document.querySelector('#fresh'), result = document.querySelector('#result');
+        verified = document.querySelector('#verified'), fresh = document.querySelector('#fresh'), saleonly = document.querySelector('#saleonly'), result = document.querySelector('#result');
   const chBtns = document.querySelectorAll('#seg-ch button'), dayBtns = document.querySelectorAll('#seg-day button');
   let ch = 'all', day = 'all';
   function apply() {
@@ -225,6 +225,7 @@ FILTER_JS = r"""
                    (day === 'all' || (c.dataset.days || '').split(' ').includes(day)) &&
                    (!verified || !verified.checked || c.dataset.verified === '1') &&
                    (!fresh || !fresh.checked || c.dataset.fresh === '1') &&
+                   (!saleonly || !saleonly.checked || c.dataset.sale === '1') &&
                    (!instock || !instock.checked || c.dataset.stock !== 'out');
         c.hidden = !ok; if (ok) n++;
       });
@@ -241,7 +242,7 @@ FILTER_JS = r"""
     dayBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b))); day = b.dataset.day; apply();
   }));
   q.addEventListener('input', apply);
-  [instock, verified, fresh].forEach(x => x && x.addEventListener('change', apply));
+  [instock, verified, fresh, saleonly].forEach(x => x && x.addEventListener('change', apply));
   function reveal() {
     const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (!t) return;
@@ -377,7 +378,7 @@ def new_card(it):
     off = f'<span class="off">省 {money(it["discount"])}</span>' if it.get("on_sale") and it.get("discount") else ""
     img = e(it["image"]) if it.get("image") else ""
     return (
-        f'<article class="card newp{flags}{" out" if pill == "out" else ""}" id="i-{e(it["item_no"])}" data-ch="{"sale" if it.get("on_sale") else "new"}" '
+        f'<article class="card newp{flags}{" out" if pill == "out" else ""}" id="i-{e(it["item_no"])}" data-ch="online" data-sale="{1 if it.get("on_sale") else 0}" '
         f'data-stock="{pill}" data-fresh="{1 if fresh else 0}" data-q="{search_text(it["product_name"], it["item_no"])}">'
         f'<div class="pic"><img src="{img}" data-full="{img}" loading="lazy" alt="{e(it["product_name"])}">{tag}{off}'
         f'{zhe(it.get("base_price"), it.get("sale_price")) if it.get("on_sale") else ""}</div>'
@@ -387,53 +388,82 @@ def new_card(it):
         f'<a href="{e(it["source_url"])}" {EXT}>官網看商品 ↗</a></div></div></article>')
 
 
-def new_banner(nd):
+def storenew_card(it):
+    img = e(it["image"]) if it.get("image") else ""
+    unit = it.get("price_unit") or ""
+    price = (f'<div class="tag"><span class="now num">{money(it["sale_price"])}'
+             + (f'<small>／{e(unit)}</small>' if unit else '') + '</span></div>') if it.get("sale_price") is not None else \
+        '<div class="tag"><span class="unknown">價格請看今購原文</span></div>'
+    spec = "・".join(x for x in (it.get("specification"), it.get("quantity")) if x)
+    sku = f'#{e(it["item_no"])}' if it.get("item_no") else "（無貨號）"
+    return (
+        f'<article class="card newp store-new" id="d-{it["post_id"]}" data-ch="store" data-sale="0" data-stock="na" '
+        f'data-q="{search_text(it["product_name"], it.get("item_no"))}">'
+        f'<div class="pic"><img src="{img}" data-full="{img}" loading="lazy" alt="{e(it["product_name"])}">'
+        f'<span class="ch">賣場新品</span></div>'
+        f'<div class="body"><h3 class="name">{e(it["product_name"])}</h3><span class="sku">{sku}</span>{price}'
+        f'<p class="meta">{md(it["sighted_on"])} 今購賣場目擊' + (f'・{e(spec)}' if spec else '') + '</p>'
+        + (f'<p class="meta desc">{e(it["description"])}</p>' if it.get("description") else '')
+        + f'<div class="foot"><span class="pill na">非官方・今購</span>'
+        f'<a href="{e(it["source_url"])}" {EXT}>原文 ↗</a></div></div></article>')
+
+
+def new_banner(nd, sn=None):
     n_sale = sum(1 for i in nd["items"] if i.get("on_sale"))
     n_fresh = sum(1 for i in nd["items"] if i.get("first_seen") == nd["checked_at"][:10] and nd.get("previous_file"))
-    sub = f'其中 {n_sale} 項新品同時特價' + (f'・本週新上架 {n_fresh} 項' if n_fresh else '')
+    n_store = len(sn["items"]) if sn else 0
+    sub = (f'官網 {len(nd["items"])} 項（{n_sale} 項同時特價）' + (f'＋今購賣場新品 {n_store} 項' if n_store else '')
+           + (f'・本週新上架 {n_fresh} 項' if n_fresh else ''))
     return ('<a class="bf-banner new-banner" href="new.html"><span class="bf-tag">NEW</span>'
-            f'<b>官網新品推薦 <span class="num">{len(nd["items"])}</span> 項</b>'
+            f'<b>新品推薦 <span class="num">{len(nd["items"]) + n_store}</span> 項</b>'
             f'<span>{sub}・{dtfmt(nd["checked_at"])} 查核</span><i>看新品 →</i></a>')
 
 
-def build_new(nd, site):
+def build_new(nd, site, sn=None):
     today = nd["checked_at"][:10]
     items = [dict(i, _today=today if nd.get("previous_file") else None) for i in nd["items"]]
+    store = (sn or {}).get("items", [])
     cats = list(CATEGORIES)
-    for i in items:
+    for i in items + store:
         if i["category"] not in cats:
             cats.append(i["category"])
     by = {c: [i for i in items if i["category"] == c] for c in cats}
-    cats = [c for c in cats if by[c]]
+    by_s = {c: [i for i in store if i["category"] == c] for c in cats}
+    cats = [c for c in cats if by[c] or by_s[c]]
     n_sale = sum(1 for i in items if i.get("on_sale"))
     n_fresh = sum(1 for i in items if i.get("_today") and i.get("first_seen") == today)
     n_out = sum(1 for i in items if i.get("stock_status") == "outOfStock")
     css = open(os.path.join(TPL, "site.css"), encoding="utf-8").read()
     head = ('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-            f'<meta name="description" content="Costco 台灣官網新品推薦 {len(items)} 項，含新品特價與庫存，{ymd(today)} 查核。">'
+            f'<meta name="description" content="Costco 台灣官網新品推薦 {len(items)} 項與今購賣場新品 {len(store)} 項，含新品特價與庫存，{ymd(today)} 查核。">'
             '<title>Costco 新品推薦</title>'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+TC:wght@400;700;900&display=swap">'
             f'<style>{css}</style></head>')
-    stats = (f'<div class="stat online"><b>{len(items)}</b><span>項新品</span></div>'
-             f'<div class="stat store"><b>{n_sale}</b><span>項新品同時特價</span></div>'
-             f'<div class="stat"><b>{n_fresh if nd.get("previous_file") else "—"}</b><span>項本週新上架</span></div>'
-             f'<div class="stat bad"><b>{n_out}</b><span>項缺貨</span></div>')
+    stats = (f'<div class="stat online"><b>{len(items)}</b><span>項官網新品</span></div>'
+             + (f'<div class="stat store"><b>{len(store)}</b><span>項今購賣場新品</span></div>' if store else '')
+             + f'<div class="stat"><b>{n_sale}</b><span>項新品同時特價</span></div>'
+             + (f'<div class="stat"><b>{n_fresh}</b><span>項本週新上架</span></div>' if nd.get("previous_file") else '')
+             + f'<div class="stat bad"><b>{n_out}</b><span>項官網缺貨</span></div>')
     notes = (f'<p>資料來源：<a href="{e(nd["listing_url"])}" {EXT}>Costco 台灣官網新品推薦</a>，{dtfmt(nd["checked_at"])} 查核，'
              '依官網預設順序排列。價格、庫存以官網為準；多規格商品顯示最低價，需登入才顯示價格的不列價格。</p>'
              + ('<p>「本週新上架」是跟上一次整理比對後，這次第一次出現在新品清單的商品。</p>' if nd.get("previous_file")
-                else '<p>這是第一次整理新品，下週起會標出新上架的商品。</p>'))
-    seg = ('<div class="seg" id="seg-ch" role="group" aria-label="篩選">'
+                else '<p>這是第一次整理新品，下週起會標出新上架的商品。</p>')
+             + (f'<p>賣場新品：今購百科 {md(sn["since"])} 起在賣場看到並發文的單品（<b>非官方整理</b>），依發文日期排列，'
+                '價格為今購整理的賣場標價，請以現場價牌為準。同一商品可能同時出現在官網新品與賣場新品，價格可能不同。</p>' if store else ''))
+    seg = ('<div class="seg" id="seg-ch" role="group" aria-label="來源">'
            '<button type="button" data-ch="all" aria-pressed="true">全部新品</button>'
-           '<button type="button" data-ch="sale" aria-pressed="false">新品特價</button></div>')
+           '<button type="button" data-ch="online" aria-pressed="false">官網新品</button>'
+           + ('<button type="button" data-ch="store" aria-pressed="false">賣場新品</button>' if store else '')
+           + '</div><label class="check"><input id="saleonly" type="checkbox">只看新品特價</label>')
     fresh_box = ('<label class="check"><input id="fresh" type="checkbox">只看本週新上架</label>' if n_fresh else '')
     chips = "".join(f'<a href="#cat-{k}" style="--c:var(--c{k % 8})"><i></i>{e(cat_label(c))} <b>{len(by[c])}</b></a>' for k, c in enumerate(cats))
     body = ['<body class="newpage"><header class="hero new-hero"><div class="wrap hero-in">'
-            '<div class="hero-text"><p class="eyebrow">COSTCO 台灣・官網新品</p>'
+            '<div class="hero-text"><p class="eyebrow">COSTCO 台灣・官網＋賣場新品</p>'
             f'<h1>新品推薦<br><span class="period num">{ymd(today)}</span></h1>'
             f'<p class="updated">{dtfmt(nd["checked_at"])} 查核・<a href="index.html">回本週優惠</a></p></div>'
-            f'<div class="burst" aria-label="共 {len(items)} 項"><span class="num">{len(items)}</span>項新品</div></div></header>'
+            f'<div class="burst" aria-label="共 {len(items) + len(store)} 項"><span class="num">{len(items) + len(store)}</span>項新品</div></div></header>'
             f'<div class="wrap intro"><div class="stats">{stats}</div>'
             f'<details class="notes"><summary>資料來源與說明</summary>{notes}</details></div>'
             '<div class="toolbar"><div class="wrap"><div class="row">'
@@ -442,13 +472,14 @@ def build_new(nd, site):
             '<span id="result" class="result" aria-live="polite"></span></div>'
             f'<nav class="chips" aria-label="商品分類">{chips}</nav></div></div><main class="wrap">']
     for k, c in enumerate(cats):
-        cards = [new_card(i) for i in by[c]]
+        cards = [new_card(i) for i in by[c]] + [storenew_card(i) for i in by_s[c]]
         body.append(f'<section class="cat" id="cat-{k}" aria-labelledby="h-{k}" style="--c:var(--c{k % 8})">'
                     f'<h2 id="h-{k}">{e(cat_label(c))} <small>{len(cards)} 項</small></h2>'
                     f'<div class="grid">{"".join(cards)}</div></section>')
     body.append('<p id="none" class="empty" hidden>沒有符合的商品，換個關鍵字試試。</p></main>')
+    sn_link = f'・<a href="data/storenew-{sn["checked_at"][:10]}.json">賣場新品資料</a>' if store else ''
     body.append(f'<footer class="wrap"><p>官網新品清單共 {nd["listing_item_count"]} 項。'
-                f'<a href="data/new-{today}.json">新品資料</a>・<a href="index.html">回本週優惠</a></p></footer>')
+                f'<a href="data/new-{today}.json">官網新品資料</a>{sn_link}・<a href="index.html">回本週優惠</a></p></footer>')
     tail = open(os.path.join(TPL, "tail.html"), encoding="utf-8").read().replace("</body>", FILTER_JS + "\n</body>", 1)
     return head + "".join(body) + tail
 
@@ -576,7 +607,7 @@ def build(weekly_path, daybuy_paths, today, site):
             f'<div class="wrap intro"><div class="stats">{stat_html}</div>'
             + (f'<h2 class="strip-title">本週下殺</h2><div class="hots" tabindex="0" aria-label="折數最低的商品">{top_html}</div>' if top else '')
             + (bf_banner(bf, today) if bf else '')
-            + (new_banner(site["_new"]) if site.get("_new") else '')
+            + (new_banner(site["_new"], site.get("_storenew")) if site.get("_new") else '')
             + (f'<h2 class="strip-title">官網活動</h2>{promo_html}' if promo_html else '')
             + f'<details class="notes"><summary>資料來源與說明</summary>{"".join(notes)}</details></div>']
 
@@ -644,8 +675,10 @@ def main():
     new_file = latest("new-*.json")
     if new_file:
         site["_new"] = json.load(open(new_file, encoding="utf-8"))
+        sn_file = latest("storenew-*.json")
+        site["_storenew"] = json.load(open(sn_file, encoding="utf-8")) if sn_file else None
         nout = os.path.join(os.path.dirname(a.out), "new.html")
-        open(nout, "w", encoding="utf-8").write(build_new(site["_new"], site))
+        open(nout, "w", encoding="utf-8").write(build_new(site["_new"], site, site["_storenew"]))
         print(f"wrote {nout}", file=sys.stderr)
     out = build(weekly, daybuy, a.today, site)
     open(a.out, "w", encoding="utf-8").write(out)
