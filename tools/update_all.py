@@ -62,6 +62,8 @@ def main():
     archive_current()
     if run(sys.executable, "tools/scrape_costco.py"):
         sys.exit("官網抓取失敗")
+    if run(sys.executable, "tools/scrape_new.py"):
+        print("新品抓取失敗，沿用上一期新品資料", file=sys.stderr)
     if not a.skip_daybuy and run(sys.executable, "tools/scrape_daybuy.py", "--work", a.work):
         print("今購抓取失敗，沿用上一期賣場資料", file=sys.stderr)
     w = dated("weekly-*.json")[-1]

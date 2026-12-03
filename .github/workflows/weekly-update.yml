@@ -59,7 +59,7 @@ jobs:
           MD=$(date +"%B %-d")
           git add data/weekly-*.json images/weekly
           git commit -m "Update $MD official online deals" || true
-          git add -A data images index.html archive-*.html
+          git add -A data images index.html new.html black-friday.html archive-*.html
           git commit -m "Add $MD warehouse deals from Daybuy article" || true
           if git diff --quiet origin/main..HEAD; then echo "No changes"; exit 0; fi
           git push -u origin "$BRANCH"

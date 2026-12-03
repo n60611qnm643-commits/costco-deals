@@ -230,3 +230,17 @@ footer p { margin: 6px 0; max-width: 85ch; }
 .seg.days button { flex: none; font-variant-numeric: tabular-nums; }
 .seg.days button small { color: var(--ok); font-weight: 900; }
 .seg.days button[aria-pressed="true"] small { color: var(--sun); }
+
+/* 新品推薦 */
+.new-banner { background: #0f5132; color: #b8f2cf; }
+.new-banner .bf-tag { border-color: #b8f2cf; }
+.new-banner b .num { color: #b8f2cf; }
+.new-banner span:not(.bf-tag):not(.num) { color: #cfe9da; }
+.new-banner i { background: #b8f2cf; color: #0f5132; }
+.new-hero { background-color: #0f5132; color: #eafff2; background-image: radial-gradient(circle at 1px 1px, rgba(184, 242, 207, .18) 1px, transparent 1.5px); }
+.new-hero .eyebrow { background: #b8f2cf; color: #0f5132; }
+.new-hero .updated { color: #cfe9da; opacity: 1; }
+.new-hero .updated a { color: #b8f2cf; }
+.new-hero .burst { background: #ffd23f; color: #1b1d22; }
+.card.newp .ch { background: #138a4e; color: #fff; }
+.card.newp.fresh .ch { background: var(--save); }
