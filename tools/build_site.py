@@ -27,7 +27,7 @@ TZ = dt.timezone(dt.timedelta(hours=8))
 CATEGORIES = [
     "🥩 生鮮冷藏／冷凍", "🍪 食品零食", "☕ 飲料咖啡", "🧻 日用品清潔", "🧴 美妝個人護理",
     "💊 保健用品", "💻 3C家電", "🍳 廚房居家", "👕 服飾運動", "👶 母嬰兒童",
-    "🚗 汽車用品", "🐶/🐱 寵物用品", "📦 其他",
+    "🚗 汽車用品", "🐶/🐱 寵物用品", "💍 珠寶手錶", "📦 其他",
 ]
 STOCK_TEXT = {"inStock": "官網回報有庫存", "lowStock": "官網回報庫存偏低", "outOfStock": "官網回報缺貨"}
 EXT = 'target="_blank" rel="noopener noreferrer"'
@@ -245,14 +245,25 @@ FILTER_JS = r"""
 </script>"""
 
 
-def build(weekly_path, daybuy_path, today, site):
+def build(weekly_path, daybuy_paths, today, site):
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     from grouping import group_items
 
     w = json.load(open(weekly_path, encoding="utf-8"))
-    d = json.load(open(daybuy_path, encoding="utf-8")) if daybuy_path else None
+    # 本週所有賣場目擊合併；同貨號以最新目擊為準，截止日已過的不列
+    if isinstance(daybuy_paths, str):
+        daybuy_paths = [daybuy_paths]
+    days = [json.load(open(p, encoding="utf-8")) for p in (daybuy_paths or [])]
+    days.sort(key=lambda x: x["observed_on"])
+    d = days[-1] if days else None
+    daybuy_path = daybuy_paths[-1] if daybuy_paths else None
+    merged = {}
+    for day in days:
+        for i in day["items"]:
+            merged[i["item_no"]] = i
     off = [i for i in w["items"] if not expired(i, today)]
-    wh = [i for i in (d["items"] if d else []) if not expired(i, today)]
+    wh = [i for i in sorted(merged.values(), key=lambda i: i["observed_on"], reverse=True) if not expired(i, today)]
+    n_raw = len(merged)
     promos = [p for p in w.get("promotions", []) if not expired(p, today)]
     src_index = {f["file"]: n for n, f in enumerate((d or {}).get("source_files", []), 1)}
 
@@ -269,7 +280,8 @@ def build(weekly_path, daybuy_path, today, site):
 
     ws, we = w["week_start"], w["week_end"]
     period = f"{md(ws)}–{md(we)}"
-    obs = md(d["observed_on"]) if d else None
+    obs_days = sorted({i["observed_on"] for i in wh})
+    obs = (md(obs_days[0]) if len(obs_days) == 1 else f"{md(obs_days[0])}–{md(obs_days[-1])}") if obs_days else (md(d["observed_on"]) if d else None)
     checked = dtfmt(w["checked_at"])
     n_out = sum(1 for i in off if i.get("stock_status") == "outOfStock")
     n_low = sum(1 for i in off if i.get("stock_status") == "lowStock")
@@ -307,8 +319,9 @@ def build(weekly_path, daybuy_path, today, site):
              f'與<a href="https://www.costco.com.tw/" {EXT}>官網首頁活動</a>。庫存、售價與配送條件以官網結帳為準；'
              '線上價不代表賣場價。沒有標明起迄日的商品不推定整週有效。</p>']
     if d and wh:
-        dropped = len(d["items"]) - len(wh)
-        notes.append(f'<p>賣場目擊：來自<a href="{e(d["source_url"])}" {EXT}>今購百科文章</a>（<b>非官方整理</b>），'
+        dropped = n_raw - len(wh)
+        links = "、".join(f'<a href="{e(x["source_url"])}" {EXT}>{md(x["observed_on"])}</a>' for x in days)
+        notes.append(f'<p>賣場目擊：來自今購百科文章（{links}，<b>非官方整理</b>），同一貨號以最新一天的目擊為準，'
                      '價格與截止日以價牌照片為準，點圖可放大。目擊不保證目前仍有效或有庫存。'
                      + (f'已移除 {dropped} 項價牌截止日已過的項目。' if dropped else '') + '</p>')
     elif d:
@@ -398,11 +411,20 @@ def main():
     ap.add_argument("--out", default=os.path.join(ROOT, "index.html"))
     a = ap.parse_args()
     weekly = a.weekly or latest("weekly-*.json")
-    daybuy = a.daybuy or latest("daybuy-*.json")
+    w0 = json.load(open(weekly, encoding="utf-8"))
+    if a.daybuy:
+        daybuy = a.daybuy.split(",")
+    else:
+        daybuy = []
+        for f in sorted(glob.glob(os.path.join(ROOT, "data", "daybuy-*.json"))):
+            if re.search(r"-\d{4}-\d{2}-\d{2}\.json$", f) and os.path.basename(f)[7:17] >= w0["week_start"]:
+                daybuy.append(f)
+        if not daybuy and latest("daybuy-*.json"):
+            daybuy = [latest("daybuy-*.json")]
     site = json.load(open(os.path.join(ROOT, "data", "site.json"), encoding="utf-8"))
     out = build(weekly, daybuy, a.today, site)
     open(a.out, "w", encoding="utf-8").write(out)
-    print(f"wrote {a.out} from {os.path.relpath(weekly, ROOT)} + {daybuy and os.path.relpath(daybuy, ROOT)}", file=sys.stderr)
+    print(f"wrote {a.out} from {os.path.relpath(weekly, ROOT)} + {[os.path.relpath(x, ROOT) for x in daybuy]}", file=sys.stderr)
 
 
 if __name__ == "__main__":

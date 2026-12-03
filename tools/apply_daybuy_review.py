@@ -65,7 +65,7 @@ def main():
     for it in d["items"]:
         code = it["item_no"]
         fix = rv["code_fix"].get(code)
-        tn = tag_node(it["source_node_index"])
+        tn = rv.get("tag_override", {}).get(code) or tag_node(it["source_node_index"])
         name = fix["item_no"] if fix else code
         main_img = store(tn, name)
         extras = [store(n, f"{name}-{k}") for k, n in enumerate(rv["extra_nodes"].get(code, []), 2)]
@@ -83,7 +83,7 @@ def main():
             it["match_note"] = "貨號已與照片價牌人工核對一致。"
         if code in rv["low_confidence"]:
             it["match_note"] = rv["low_confidence"][code]
-        end = "2026-12-06" if code in ends1206 else rv["ends_other"].get(code)
+        end = rv["ends_other"].get(code) or ("2026-12-06" if code in ends1206 else None)
         it["ends_on"] = end
         it["date_note"] = ("價牌優惠截止日人工判讀；售完及分店條件仍以現場為準。" if end
                            else "未能從照片可靠核實截止日期，不推定優惠有效期間。")
@@ -133,9 +133,10 @@ def main():
     d["notice"] = (
         f"來源為今購百科文章「{d['article_title']}」，以 Chromium 擷取正文照片與圖說後，逐張人工核對價牌。"
         f"文章宣稱 {d['article_claimed_item_count']} 項；收錄 {len(out)} 項＝有圖說 {n_cap} 項＋照片價牌清楚但無圖說 {n_add} 項"
-        "（含文末標示尚未整理完畢的 6 張）。差異來自原文計數方式與未能核實的照片（見 excluded）。"
-        "圖說 #149945 與照片價牌不符，已依價牌更正為 #158915。"
-        "同組多張照片時，主圖採該貨號價牌所在照片，陳列照另列；混入的其他商品價牌另立項目。"
+        "。差異來自原文計數方式與未能核實的照片（見 excluded）。"
+        + "".join(f"圖說 #{k} 與照片價牌不符，已依價牌更正為 #{v['item_no']}。" for k, v in rv["code_fix"].items())
+        + 
+"同組多張照片時，主圖採該貨號價牌所在照片，陳列照另列；混入的其他商品價牌另立項目。"
         "截止日僅填價牌上看得到者；價格取自今購圖說或價牌判讀，網頁一律標示以價牌照片為準。"
     )
     with open(dpath, "w", encoding="utf-8") as f:
