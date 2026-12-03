@@ -211,3 +211,22 @@ footer p { margin: 6px 0; max-width: 85ch; }
   .card, .hot { transition: none; }
   .card:hover, .hot:hover { transform: none; }
 }
+
+/* 黑色購物節：首頁入口橫幅與專頁 */
+.bf-banner { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "tag title go" "tag sub go"; gap: 2px 14px; align-items: center; margin-top: 18px; padding: 16px 20px; border-radius: 16px; background: #15161a; color: #f5c518; text-decoration: none; box-shadow: var(--shadow); transition: transform .15s ease; }
+.bf-banner:hover { transform: translateY(-2px); }
+.bf-banner .bf-tag { grid-area: tag; font-family: var(--font-num); font-size: 22px; line-height: 1; padding: 10px 12px; border: 2px solid #f5c518; border-radius: 10px; transform: rotate(-4deg); }
+.bf-banner b { grid-area: title; font-size: 18px; font-weight: 900; color: #fff; }
+.bf-banner b .num { color: #f5c518; font-size: 24px; }
+.bf-banner span:not(.bf-tag):not(.num) { grid-area: sub; font-size: 13px; color: #c9c3a8; }
+.bf-banner i { grid-area: go; font-style: normal; font-weight: 900; background: #f5c518; color: #15161a; padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
+@media (max-width: 560px) { .bf-banner { grid-template-columns: 1fr auto; grid-template-areas: "tag go" "title title" "sub sub"; } .bf-banner .bf-tag { justify-self: start; } }
+.bf-hero { background-color: #15161a; color: #f5c518; background-image: radial-gradient(circle at 1px 1px, rgba(245, 197, 24, .16) 1px, transparent 1.5px); }
+.bf-hero .eyebrow { background: #f5c518; color: #15161a; }
+.bf-hero .updated { color: #e9e3c8; opacity: 1; }
+.bf-hero .updated a { color: #f5c518; }
+.bf-hero h1 { font-family: var(--font-num); font-weight: 400; letter-spacing: .02em; }
+.seg.days { display: flex; overflow-x: auto; margin-top: 8px; border-radius: 12px; scrollbar-width: thin; }
+.seg.days button { flex: none; font-variant-numeric: tabular-nums; }
+.seg.days button small { color: var(--ok); font-weight: 900; }
+.seg.days button[aria-pressed="true"] small { color: var(--sun); }

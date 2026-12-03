@@ -114,15 +114,15 @@ def guess_category(code, name, cache):
     return cache[code]
 
 
-def save_photo(url, full_path, thumb_path):
+def save_photo(url, full_path, thumb_path, full_size=1600, quality=85):
     _, raw = fetch(urllib.parse.quote(url, safe=":/%?=&"))
     im = Image.open(io.BytesIO(raw))
     im = im.convert("RGB")
     os.makedirs(os.path.dirname(full_path), exist_ok=True)
     os.makedirs(os.path.dirname(thumb_path), exist_ok=True)
     full = im.copy()
-    full.thumbnail((1600, 1600))
-    full.save(full_path, "JPEG", quality=85, optimize=True)
+    full.thumbnail((full_size, full_size))
+    full.save(full_path, "JPEG", quality=quality, optimize=True)
     t = im.copy()
     t.thumbnail((480, 480))
     t.save(thumb_path, "JPEG", quality=82, optimize=True)
@@ -133,6 +133,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url")
     ap.add_argument("--work", default=tempfile.mkdtemp(prefix="daybuy-"))
+    ap.add_argument("--full-size", type=int, default=1600, help="原圖最長邊；黑五等大量天數可用 1100 減少 repo 大小")
     a = ap.parse_args()
     if a.url:
         url, title = a.url, None
@@ -234,7 +235,7 @@ def main():
                 fp = os.path.join(full_dir, f"{code}{suffix}.jpg")
                 tp = os.path.join(thumb_dir, f"{code}{suffix}.jpg")
                 try:
-                    (iw, ih), isz = save_photo(im["img"], fp, tp)
+                    (iw, ih), isz = save_photo(im["img"], fp, tp, a.full_size, 85 if a.full_size >= 1600 else 78)
                 except Exception as ex:  # noqa: BLE001
                     issues.append(f"#{code} 圖片下載失敗：{ex}")
                     continue
@@ -299,6 +300,8 @@ def main():
     notice += issues
     out = {
         "source": "今購百科 Daybuy（自動擷取文章）",
+        "event": "black-friday-2026" if "黑色購物節" in title else None,
+        "human_verified": False,
         "source_url": url,
         "article_title": title,
         "source_files": [pdf_info] if pdf_info else [],

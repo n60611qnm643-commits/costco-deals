@@ -67,18 +67,26 @@ def main():
             miss = (pk - ck) | ((pik - cik) - optional)
             check(f"{label}資料欄位與上一期一致", not miss, f"缺少：{sorted(miss)}" if miss else os.path.basename(files[-1]))
 
-    html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    pages = [f for f in ("index.html", "black-friday.html") if os.path.exists(os.path.join(ROOT, f))]
+    html = "".join(open(os.path.join(ROOT, f), encoding="utf-8").read() for f in pages)
     refs = set(re.findall(r'(?:src|data-full|href)="(images/[^"]+)"', html))
     missing = [r for r in refs if not os.path.exists(os.path.join(ROOT, r))]
-    check("頁面圖片皆存在", not missing, f"{len(refs)} 張；缺 {missing[:5]}" if missing else f"{len(refs)} 張")
+    check("頁面圖片皆存在", not missing, f"{'、'.join(pages)}：{len(refs)} 張；缺 {missing[:5]}" if missing else f"{'、'.join(pages)}：{len(refs)} 張")
     links = set(re.findall(r'href="((?:archive-|data/)[^"]+)"', html))
     missing = [r for r in links if not os.path.exists(os.path.join(ROOT, r))]
     check("頁面內部連結（封存頁、資料）皆存在", not missing, str(missing))
 
     w = json.load(open(dated("weekly-*.json")[-1], encoding="utf-8"))
-    d = json.load(open(dated("daybuy-*.json")[-1], encoding="utf-8"))
-    expired = [i["item_no"] for i in w["items"] + d["items"]
-               if i.get("ends_on") and i["ends_on"] < a.today and f'#{i["item_no"]}' in html]
+    recent = [json.load(open(f, encoding="utf-8")) for f in dated("daybuy-*.json")[-12:]]
+    latest_rec = {}
+    for d in sorted(recent, key=lambda x: x["observed_on"]):
+        for x in d["items"]:
+            latest_rec[x["item_no"]] = x  # 同貨號以最新一天為準
+    recs = w["items"] + list(latest_rec.values())
+    still_valid = {i["item_no"] for i in recs if not i.get("ends_on") or i["ends_on"] >= a.today}
+    expired = sorted({i["item_no"] for i in recs
+                      if i.get("ends_on") and i["ends_on"] < a.today and i["item_no"] not in still_valid
+                      and f'#{i["item_no"]}' in html})
     check("本期頁面無過期項目", not expired, str(expired[:10]))
 
     tracked = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True).stdout.split()
@@ -95,7 +103,7 @@ def main():
     new = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all", "images"], cwd=ROOT,
                          capture_output=True, text=True).stdout.splitlines()
     size = sum(os.path.getsize(os.path.join(ROOT, l[3:])) for l in new if os.path.isfile(os.path.join(ROOT, l[3:])))
-    check("新增圖片大小合理", size < 150 * 1024 * 1024, f"{len(new)} 個檔案，{size / 1048576:.1f} MB")
+    check("新增圖片大小合理", size < 400 * 1024 * 1024, f"{len(new)} 個檔案，{size / 1048576:.1f} MB")
 
     if not a.no_network:
         sys.path.insert(0, os.path.join(ROOT, "tools"))
