@@ -66,6 +66,8 @@ CATEGORY_MAP = {
     "Furniture-Kitchen/Hardware-DIY/Lighting-Light-Bulbs": "💻 3C家電",
     "Furniture-Kitchen": "🍳 廚房居家",
     "Lawn-Garden": "🍳 廚房居家",
+    "Jewelry-Gold": "💍 珠寶手錶",
+    "Watches": "💍 珠寶手錶",
 }
 
 

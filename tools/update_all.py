@@ -38,7 +38,7 @@ def archive_current():
     days = dated("daybuy-*.json")
     d = json.load(open(days[-1], encoding="utf-8")) if days else None
     html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-    n = len(re.findall(r'<div class="card"', html))
+    n = len(re.findall(r'<(?:div|article) class="card[ "]', html)) + len(re.findall(r'<tr id="i-', html)) - len(re.findall(r'class="card online group', html))
     name = f"archive-{w['checked_on']}.html"
     site_path = os.path.join(ROOT, "data", "site.json")
     site = json.load(open(site_path, encoding="utf-8"))
