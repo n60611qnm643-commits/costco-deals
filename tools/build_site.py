@@ -261,12 +261,23 @@ FILTER_JS = r"""
 
 
 BF_END = "2026-12-06"
+MAX_AGE_DAYS = 14  # 只採用最近兩週內看到或查核的資料，超過就不放上網站
+
+
+def cutoff(today):
+    return (dt.date.fromisoformat(today) - dt.timedelta(days=MAX_AGE_DAYS)).isoformat()
+
+
+def fresh_enough(date_str, today):
+    return bool(date_str) and date_str[:10] >= cutoff(today)
 
 
 def merge_bf(bf_days, today):
     """黑五各天目擊合併：同貨號保留最新一天的資料，記下所有目擊日期。"""
     merged = {}
     for day in sorted(bf_days, key=lambda x: x["observed_on"]):
+        if not fresh_enough(day["observed_on"], today):
+            continue
         for i in day["items"]:
             prev = merged.get(i["item_no"])
             rec = dict(i, _verified=bool(day.get("human_verified")))
@@ -419,10 +430,10 @@ def new_banner(nd, sn=None):
             f'<span>{sub}・{dtfmt(nd["checked_at"])} 查核</span><i>看新品 →</i></a>')
 
 
-def build_new(nd, site, sn=None):
+def build_new(nd, site, sn=None, today=None):
     today = nd["checked_at"][:10]
     items = [dict(i, _today=today if nd.get("previous_file") else None) for i in nd["items"]]
-    store = (sn or {}).get("items", [])
+    store = [i for i in (sn or {}).get("items", []) if fresh_enough(i.get("sighted_on"), today or nd["checked_at"][:10])]
     cats = list(CATEGORIES)
     for i in items + store:
         if i["category"] not in cats:
@@ -505,7 +516,7 @@ def build(weekly_path, daybuy_paths, today, site):
     for day in days:
         for i in day["items"]:
             merged[i["item_no"]] = i
-    off = [i for i in w["items"] if not expired(i, today)]
+    off = [i for i in w["items"] if not expired(i, today)] if fresh_enough(w["checked_at"], today) else []
     wh = [i for i in sorted(merged.values(), key=lambda i: i["observed_on"], reverse=True) if not expired(i, today)]
     n_raw = len(merged)
     promos = [p for p in w.get("promotions", []) if not expired(p, today)]
@@ -561,7 +572,8 @@ def build(weekly_path, daybuy_paths, today, site):
 
     notes = [f'<p>官網資料：{checked} 查核 <a href="{e(w["listing_url"])}" {EXT}>Costco 台灣官方優惠專區</a>'
              f'與<a href="https://www.costco.com.tw/" {EXT}>官網首頁活動</a>。庫存、售價與配送條件以官網結帳為準；'
-             '線上價不代表賣場價。沒有標明起迄日的商品不推定整週有效。</p>']
+             '線上價不代表賣場價。沒有標明起迄日的商品不推定整週有效。</p>',
+             f'<p>本站只採用最近 {MAX_AGE_DAYS} 天內看到或查核的資料（{ymd(cutoff(today))} 以後），更早的目擊即使來源網站還在也不列出。</p>']
     if d and wh:
         dropped = n_raw - len(wh)
         links = "、".join(f'<a href="{e(x["source_url"])}" {EXT}>{md(x["observed_on"])}</a>' for x in days)
@@ -663,22 +675,30 @@ def main():
     else:
         daybuy = []
         for f in sorted(glob.glob(os.path.join(ROOT, "data", "daybuy-*.json"))):
+            if re.search(r"-\d{4}-\d{2}-\d{2}\.json$", f) and not fresh_enough(os.path.basename(f)[7:17], a.today):
+                continue  # 超過兩週的目擊不採用
             if not re.search(r"-\d{4}-\d{2}-\d{2}\.json$", f):
                 continue
             if os.path.basename(f)[7:17] >= w0["week_start"]:
                 daybuy.append(f)
             elif json.load(open(f, encoding="utf-8")).get("event"):
                 daybuy.append(f)  # 跨週的活動目擊（黑五）
-        if not daybuy and latest("daybuy-*.json"):
+        if not daybuy and latest("daybuy-*.json") and fresh_enough(os.path.basename(latest("daybuy-*.json"))[7:17], a.today):
             daybuy = [latest("daybuy-*.json")]
     site = json.load(open(os.path.join(ROOT, "data", "site.json"), encoding="utf-8"))
     new_file = latest("new-*.json")
+    if new_file and not fresh_enough(os.path.basename(new_file)[4:14], a.today):
+        new_file = None  # 官網新品資料超過兩週就不放
     if new_file:
         site["_new"] = json.load(open(new_file, encoding="utf-8"))
         sn_file = latest("storenew-*.json")
         site["_storenew"] = json.load(open(sn_file, encoding="utf-8")) if sn_file else None
+        if site["_storenew"]:
+            sn = site["_storenew"]
+            sn["items"] = [i for i in sn["items"] if fresh_enough(i.get("sighted_on"), a.today)]
+            sn["since"] = max(sn.get("since", ""), cutoff(a.today))
         nout = os.path.join(os.path.dirname(a.out), "new.html")
-        open(nout, "w", encoding="utf-8").write(build_new(site["_new"], site, site["_storenew"]))
+        open(nout, "w", encoding="utf-8").write(build_new(site["_new"], site, site["_storenew"], a.today))
         print(f"wrote {nout}", file=sys.stderr)
     out = build(weekly, daybuy, a.today, site)
     open(a.out, "w", encoding="utf-8").write(out)

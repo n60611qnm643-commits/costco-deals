@@ -67,7 +67,7 @@ def chain(cid, cats):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--days", type=int, default=21)
+    ap.add_argument("--days", type=int, default=14)
     a = ap.parse_args()
     now = dt.datetime.now(TZ).replace(microsecond=0)
     today = now.date().isoformat()
