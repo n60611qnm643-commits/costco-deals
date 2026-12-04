@@ -1,0 +1,26 @@
+
+body{font-family:Arial,'Noto Sans TC',sans-serif;background:#f6f7f9;color:#202124;margin:0}
+.wrap{max-width:1200px;margin:auto;padding:18px}
+h1{font-size:26px;margin-bottom:6px} .note{background:#fff3cd;padding:12px;border-radius:10px;line-height:1.6}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.nav a{background:white;border:1px solid #ddd;padding:8px 10px;border-radius:999px;text-decoration:none;color:#222}
+h2{margin-top:28px;border-left:6px solid #555;padding-left:10px}
+.card{display:grid;grid-template-columns:190px 1fr;gap:14px;background:white;border-radius:12px;padding:12px;margin:10px 0;box-shadow:0 1px 4px #0001}
+.card img{width:190px;height:160px;object-fit:contain;background:#fafafa;border-radius:8px}
+.type{font-weight:700}.official{color:#1769aa}.hidden{color:#d84315}.name{font-size:17px;font-weight:700;margin:5px 0}
+.price{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}.sale{font-size:20px;font-weight:800}
+.small{font-size:13px;color:#666}.badge{display:inline-block;padding:3px 7px;border-radius:7px;background:#eee;margin-right:6px}
+@media(max-width:650px){.card{grid-template-columns:1fr}.card img{width:100%;height:auto;max-height:300px}.wrap{padding:10px}}
+
+/* Only images with a nonempty data-full opt into the lightbox. */
+.card img[data-full]:not([data-full=""]) { cursor: pointer; }
+#deal-lightbox { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000e; color: white; }
+#deal-lightbox::backdrop { background: #000; }
+.deal-lightbox-viewer { width: 100%; height: 100%; overflow: auto; padding: 64px 16px 24px; }
+.deal-lightbox-stage { display: flex; align-items: center; justify-content: center; min-width: 100%; min-height: 100%; width: max-content; }
+.deal-lightbox-full-image { display: block; width: auto; height: auto; max-width: calc(100vw - 32px); max-height: calc(100dvh - 88px); object-fit: contain; cursor: zoom-in; }
+.deal-lightbox-full-image.original { max-width: none; max-height: none; cursor: zoom-out; }
+.deal-lightbox-controls { position: fixed; top: 12px; right: 12px; display: flex; gap: 12px; z-index: 1; }
+.deal-lightbox-controls button { min-width: 44px; min-height: 44px; padding: 8px 12px; border: 1px solid #aaa; border-radius: 8px; background: #222; color: white; font-size: 16px; cursor: pointer; }
+.deal-lightbox-controls .close { font-size: 28px; line-height: 1; }
+
+.source-link{display:inline-block;margin-top:10px;color:#1769aa}.note p{margin:6px 0}.price del{color:#666}.period{line-height:1.6}.empty-category{color:#666}.history-link{display:inline-block;padding:8px 0}.card>div{min-width:0;overflow-wrap:anywhere}.card img[data-full]:focus-visible{outline:3px solid #1769aa;outline-offset:3px}.offer-list{padding-left:22px;line-height:1.8}
