@@ -79,6 +79,8 @@ def main():
             f.write("\n")
     if run(sys.executable, "tools/build_site.py"):
         sys.exit("產生網站失敗")
+    if run(sys.executable, "tools/prune_images.py"):
+        print("清除過期圖片失敗，略過", file=sys.stderr)
     sys.exit(run(sys.executable, "tools/check_site.py"))
 
 
