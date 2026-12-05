@@ -46,7 +46,9 @@ def archive_current():
         print(f"{name} 已封存，略過")
         return
     shutil.copyfile(os.path.join(ROOT, "index.html"), os.path.join(ROOT, name))
-    label = f"{md(w['checked_on'])} 線上優惠" + (f"與 {md(d['observed_on'])} 賣場目擊" if d else "") + f"（{n} 則）"
+    has_store = 'data-ch="store"' in html.replace('data-ch="store" aria-pressed', '')
+    label = (f"{md(w['checked_on'])} 線上優惠與 {md(d['observed_on'])} 賣場目擊（{n} 則）" if d and has_store
+             else f"{md(w['checked_on'])} 首頁快照（{n} 筆線上優惠）")
     site["archives"].insert(0, {"href": name, "label": label})
     with open(site_path, "w", encoding="utf-8") as f:
         json.dump(site, f, ensure_ascii=False, indent=2)
