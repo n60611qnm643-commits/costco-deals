@@ -237,7 +237,8 @@ def main():
             print(f"  {n}/{len(listing)}", file=sys.stderr)
         time.sleep(0.3)
 
-    prev = previous_weekly(ws.isoformat())
+    same = os.path.join(ROOT, "data", f"weekly-{ws.isoformat()}.json")
+    prev = json.load(open(same, encoding="utf-8")) if os.path.exists(same) else previous_weekly(ws.isoformat())
     promos = []
     for pr in (prev or {}).get("promotions", []):
         if pr.get("ends_on") and pr["ends_on"] < checked.date().isoformat():
