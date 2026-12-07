@@ -283,6 +283,9 @@ def merge_bf(bf_days, today):
             rec = dict(i, _verified=bool(day.get("human_verified")))
             if prev and prev["_verified"] and not rec["_verified"] and prev.get("sale_price") == rec.get("sale_price"):
                 rec = dict(prev)  # 價格相同時保留已人工核對的那筆（照片、截止日較可靠）
+            elif prev and prev["_verified"] and not rec["_verified"] and not rec.get("ends_on") and prev.get("ends_on"):
+                rec["ends_on"] = prev["ends_on"]  # 自動擷取讀不到截止日時，沿用人工核對讀到的價牌截止日
+                rec["date_note"] = "截止日沿用先前人工核對的價牌。"
             rec["seen_days"] = sorted(set((prev or {}).get("seen_days", []) + [day["observed_on"]]))
             merged[i["item_no"]] = rec
     live = []

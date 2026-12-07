@@ -34,7 +34,9 @@ def main():
     today = now.date().isoformat()
     prev_files = sorted(f for f in glob.glob(os.path.join(ROOT, "data", "new-*.json")) if os.path.basename(f)[4:14] < today)
     prev = json.load(open(prev_files[-1], encoding="utf-8")) if prev_files else None
-    prev_first = {i["item_no"]: i.get("first_seen") for i in (prev or {}).get("items", [])}
+    prev_date = (prev or {}).get("checked_at", "")[:10]
+    # 上一期已有的貨號沿用它的 first_seen；第一次整理時沒有記錄，就用上一期的查核日
+    prev_first = {i["item_no"]: i.get("first_seen") or prev_date for i in (prev or {}).get("items", [])}
 
     products, page, pages, total = [], 0, 1, 0
     while page < pages:

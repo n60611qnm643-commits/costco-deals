@@ -63,7 +63,10 @@ def main():
             ck, cik = item_keys(files[-1])
             # 允許賣場資料以自動擷取欄位取代 PDF 頁碼欄位
             optional = {"source_page_combined", "source_page_local", "source_file", "source_item_nos_from_caption",
-                        "match_note", "source_product_name_from_caption", "image_width", "image_height"}
+                        "match_note", "source_product_name_from_caption", "image_width", "image_height",
+                        # 人工核對才有的欄位
+                        "price_unit", "source_item_no_from_caption", "source_tag_node", "tag_base_price",
+                        "tag_discount", "tag_sale_price"}
             miss = (pk - ck) | ((pik - cik) - optional)
             check(f"{label}資料欄位與上一期一致", not miss, f"缺少：{sorted(miss)}" if miss else os.path.basename(files[-1]))
 
@@ -81,10 +84,15 @@ def main():
     latest_rec = {}
     for d in sorted(recent, key=lambda x: x["observed_on"]):
         for x in d["items"]:
+            prev = latest_rec.get(x["item_no"])
+            if prev and not x.get("ends_on") and prev.get("ends_on") and d.get("human_verified") is False:
+                x = dict(x, ends_on=prev["ends_on"])
             latest_rec[x["item_no"]] = x  # 同貨號以最新一天為準
     new_files = dated("new-*.json")
     new_items = json.load(open(new_files[-1], encoding="utf-8"))["items"] if new_files else []
-    recs = w["items"] + list(latest_rec.values()) + new_items
+    sn_files = dated("storenew-*.json")
+    store_new = json.load(open(sn_files[-1], encoding="utf-8"))["items"] if sn_files else []
+    recs = w["items"] + list(latest_rec.values()) + new_items + [i for i in store_new if i.get("item_no")]
     still_valid = {i["item_no"] for i in recs if not i.get("ends_on") or i["ends_on"] >= a.today}
     expired = sorted({i["item_no"] for i in recs
                       if i.get("ends_on") and i["ends_on"] < a.today and i["item_no"] not in still_valid
