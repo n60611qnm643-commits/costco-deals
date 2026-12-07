@@ -52,7 +52,7 @@ jobs:
         run: |
           set -e
           DAY=$(date +%F)
-          BRANCH="update/$DAY"
+          BRANCH="update/$DAY-$(date +%H%M)"  # 加上時間，同一天重跑也不會撞名
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
@@ -76,4 +76,5 @@ jobs:
                 "合併前建議抽查幾張賣場價牌圖；確認後按 Merge 才會上線。")
           PY
           )
-          gh api repos/${{ github.repository }}/pulls -f title="每週更新 $DAY" -f head="$BRANCH" -f base=main -f body="$BODY"
+          gh api repos/${{ github.repository }}/pulls -f title="每週更新 $DAY" -f head="$BRANCH" -f base=main -f body="$BODY" \
+            || echo "::warning::已推上分支 $BRANCH，但無法自動開 PR。請到 Settings → Actions → General 允許 Actions 建立 PR，或手動開 PR。"
