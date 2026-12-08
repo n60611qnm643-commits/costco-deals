@@ -168,8 +168,16 @@ def main():
             claimed = int(m.group(1))
 
     start = next((i for i, n in enumerate(nodes) if "優惠目擊情報-" in n.get("text", "")), None)
+    if start is None:  # 一般週間目擊：開頭寫「共有 N 項特價商品」，之後是「照片＋品名 #貨號」
+        start = next((i for i, n in enumerate(nodes) if re.search(r"共有\s*\d+\s*項", n.get("text", ""))), None)
     if start is None:
         start = next(i for i, n in enumerate(nodes) if re.search(r"原價[:：]", n.get("text", ""))) - 1
+    if claimed is None:
+        for n in nodes:
+            m = re.search(r"共有\s*(\d+)\s*項", n.get("text", ""))
+            if m:
+                claimed = int(m.group(1))
+                break
     excluded = [{"node_range": [0, start], "reason": "文章開頭：活動說明、懶人包導覽與封面圖，非商品價牌。"}]
 
     # 依序分組：連續圖片 → 其後連續圖說
@@ -184,11 +192,12 @@ def main():
             imgs.append((i, n))
         else:
             t = n["text"]
-            if re.search(r"#\s?\d{4,8}", t):
-                caps.append((i, t))
-            elif re.search(r"尚未整理|Telegram|t\.me/|加入", t):
+            # 文末社群連結，或側邊欄重複出現的文章摘要／最近更新清單：到這裡就停
+            if re.search(r"尚未整理|Telegram|t\.me/|加入|複製文章連結|共有\s*\d+\s*項|\|\s*20\d\d-\d\d-\d\d", t):
                 tail_note_idx = i
                 break
+            if re.search(r"#\s?\d{4,8}", t):
+                caps.append((i, t))
     if caps:
         groups.append((imgs, caps))
         imgs = []
