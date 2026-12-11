@@ -651,13 +651,10 @@ def build(weekly_path, daybuy_paths, today, site):
                     f'<div class="grid">{"".join(cards)}</div></section>')
     body.append('<p id="none" class="empty" hidden>沒有符合的商品，換個關鍵字或切回「全部」。</p></main>')
 
-    arch = " · ".join(f'<a href="{e(a["href"])}">{e(a["label"])}</a>' for a in site.get("archives", []))
     foot = (f'<p>本次核對官方優惠專區 {w.get("listing_item_count", len(w["items"]) + len(w.get("skipped", [])))} 個貨號，'
             f'收錄 {len(off)} 筆；{len(w.get("skipped", []))} 筆因需登入、多規格母商品或價格折扣不一致而略過，未收錄不代表沒有優惠。'
             f'<a href="{os.path.relpath(weekly_path, ROOT)}">查核資料與略過原因</a>'
             + (f'・<a href="{os.path.relpath(daybuy_path, ROOT)}">賣場圖片與來源紀錄</a>' if d and wh else "") + '</p>')
-    if arch:
-        foot += f'<p>歷史紀錄：{arch}</p>'
     body.append(f'<footer class="wrap">{foot}</footer>')
     tail = open(os.path.join(TPL, "tail.html"), encoding="utf-8").read()
     tail = tail.replace("</body>", FILTER_JS + "\n</body>", 1)

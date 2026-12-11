@@ -10,7 +10,6 @@ import glob
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 
@@ -32,36 +31,11 @@ def dated(pattern):
     return sorted(f for f in glob.glob(os.path.join(ROOT, "data", pattern)) if re.search(r"-\d{4}-\d{2}-\d{2}\.json$", f))
 
 
-def archive_current():
-    """把目前 index.html 存成 archive-<上期查核日>.html，並加到 site.json 歷史紀錄最前面。"""
-    w = json.load(open(dated("weekly-*.json")[-1], encoding="utf-8"))
-    days = dated("daybuy-*.json")
-    d = json.load(open(days[-1], encoding="utf-8")) if days else None
-    html = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-    n = len(re.findall(r'<(?:div|article) class="card[ "]', html)) + len(re.findall(r'<tr id="i-', html)) - len(re.findall(r'class="card online group', html))
-    name = f"archive-{w['checked_on']}.html"
-    site_path = os.path.join(ROOT, "data", "site.json")
-    site = json.load(open(site_path, encoding="utf-8"))
-    if any(a["href"] == name for a in site["archives"]):
-        print(f"{name} 已封存，略過")
-        return
-    shutil.copyfile(os.path.join(ROOT, "index.html"), os.path.join(ROOT, name))
-    has_store = 'data-ch="store"' in html.replace('data-ch="store" aria-pressed', '')
-    label = (f"{md(w['checked_on'])} 線上優惠與 {md(d['observed_on'])} 賣場目擊（{n} 則）" if d and has_store
-             else f"{md(w['checked_on'])} 首頁快照（{n} 筆線上優惠）")
-    site["archives"].insert(0, {"href": name, "label": label})
-    with open(site_path, "w", encoding="utf-8") as f:
-        json.dump(site, f, ensure_ascii=False, indent=2)
-        f.write("\n")
-    print(f"封存 {name}：{label}")
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--skip-daybuy", action="store_true")
     ap.add_argument("--work", default=os.path.join(ROOT, ".work"))
     a = ap.parse_args()
-    archive_current()
     if run(sys.executable, "tools/scrape_costco.py"):
         sys.exit("官網抓取失敗")
     if run(sys.executable, "tools/scrape_new.py"):
