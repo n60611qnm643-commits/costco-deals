@@ -171,7 +171,14 @@ def main():
     if start is None:  # 一般週間目擊：開頭寫「共有 N 項特價商品」，之後是「照片＋品名 #貨號」
         start = next((i for i, n in enumerate(nodes) if re.search(r"共有\s*\d+\s*項", n.get("text", ""))), None)
     if start is None:
-        start = next(i for i, n in enumerate(nodes) if re.search(r"原價[:：]", n.get("text", ""))) - 1
+        start = next((i for i, n in enumerate(nodes) if re.search(r"原價[:：]", n.get("text", ""))), 0) - 1
+    if start < 0:  # 週末「現場優惠情報」：無共有N項，開頭說明後直接是「照片＋品名 #貨號」
+        cap = next(i for i, n in enumerate(nodes)
+                   if i > 0 and "img" in nodes[i - 1] and re.search(r"#\s?\d{4,8}\s*$", n.get("text", "")))
+        start = cap - 1
+        while start > 0 and "img" in nodes[start - 1]:
+            start -= 1
+        start -= 1
     if claimed is None:
         for n in nodes:
             m = re.search(r"共有\s*(\d+)\s*項", n.get("text", ""))
