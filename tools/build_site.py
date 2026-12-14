@@ -683,8 +683,9 @@ def main():
                 daybuy.append(f)
             elif json.load(open(f, encoding="utf-8")).get("event"):
                 daybuy.append(f)  # 跨週的活動目擊（黑五）
-        if not daybuy and latest("daybuy-*.json") and fresh_enough(os.path.basename(latest("daybuy-*.json"))[7:17], a.today):
-            daybuy = [latest("daybuy-*.json")]
+        regular = [f for f in daybuy if not json.load(open(f, encoding="utf-8")).get("event")]
+        if not regular and latest("daybuy-*.json") and fresh_enough(os.path.basename(latest("daybuy-*.json"))[7:17], a.today):
+            daybuy.append(latest("daybuy-*.json"))  # 本週還沒有目擊文章時，沿用最新一篇（黑五檔不算）
     site = json.load(open(os.path.join(ROOT, "data", "site.json"), encoding="utf-8"))
     new_file = latest("new-*.json")
     if new_file and not fresh_enough(os.path.basename(new_file)[4:14], a.today):
