@@ -21,6 +21,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+from categorize import classify  # noqa: E402
 from scrape_costco import BASE, category_for, fetch, image_url, tw_date  # noqa: E402
 
 TZ = dt.timezone(dt.timedelta(hours=8))
@@ -82,7 +83,7 @@ def main():
             "item_no": code,
             "rank": rank,
             "product_name": p.get("name", ""),
-            "category": category_for(p.get("url", "")),
+            "category": classify(p.get("name", ""), category_for(p.get("url", "")), code=p.get("code")),
             "is_variant_parent": bool(p.get("isBaseProduct")),
             "price_hidden": hidden,
             "base_price": None if hidden else (base if base is not None else lo),

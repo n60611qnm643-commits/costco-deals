@@ -22,6 +22,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TPL = os.path.join(ROOT, "tools", "templates")
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from categorize import refine  # noqa: E402
 TZ = dt.timezone(dt.timedelta(hours=8))
 
 CATEGORIES = [
@@ -498,15 +500,23 @@ def build_new(nd, site, sn=None, today=None):
     return head + "".join(body) + tail
 
 
+def load_data(path):
+    """讀資料檔並在建站時修正分類（人工指定、仍為「其他」者再判斷一次）。"""
+    d = json.load(open(path, encoding="utf-8"))
+    for it in d.get("items") or []:
+        it["category"] = refine(it)
+    return d
+
+
 def build(weekly_path, daybuy_paths, today, site):
     sys.path.insert(0, os.path.join(ROOT, "tools"))
     from grouping import group_items
 
-    w = json.load(open(weekly_path, encoding="utf-8"))
+    w = load_data(weekly_path)
     # 本週所有賣場目擊合併；同貨號以最新目擊為準，截止日已過的不列
     if isinstance(daybuy_paths, str):
         daybuy_paths = [daybuy_paths]
-    all_days = [(json.load(open(p, encoding="utf-8")), p) for p in (daybuy_paths or [])]
+    all_days = [(load_data(p), p) for p in (daybuy_paths or [])]
     # 黑五等活動目擊另外放到專頁，首頁只放一般賣場目擊
     bf = [x for x, _ in all_days if x.get("event")]
     pairs = [(x, p) for x, p in all_days if not x.get("event")]
@@ -669,7 +679,7 @@ def main():
     ap.add_argument("--out", default=os.path.join(ROOT, "index.html"))
     a = ap.parse_args()
     weekly = a.weekly or latest("weekly-*.json")
-    w0 = json.load(open(weekly, encoding="utf-8"))
+    w0 = load_data(weekly)
     if a.daybuy:
         daybuy = a.daybuy.split(",")
     else:
@@ -681,9 +691,9 @@ def main():
                 continue
             if os.path.basename(f)[7:17] >= w0["week_start"]:
                 daybuy.append(f)
-            elif json.load(open(f, encoding="utf-8")).get("event"):
+            elif load_data(f).get("event"):
                 daybuy.append(f)  # 跨週的活動目擊（黑五）
-        regular = [f for f in daybuy if not json.load(open(f, encoding="utf-8")).get("event")]
+        regular = [f for f in daybuy if not load_data(f).get("event")]
         if not regular and latest("daybuy-*.json") and fresh_enough(os.path.basename(latest("daybuy-*.json"))[7:17], a.today):
             daybuy.append(latest("daybuy-*.json"))  # 本週還沒有目擊文章時，沿用最新一篇（黑五檔不算）
     site = json.load(open(os.path.join(ROOT, "data", "site.json"), encoding="utf-8"))
@@ -691,9 +701,9 @@ def main():
     if new_file and not fresh_enough(os.path.basename(new_file)[4:14], a.today):
         new_file = None  # 官網新品資料超過兩週就不放
     if new_file:
-        site["_new"] = json.load(open(new_file, encoding="utf-8"))
+        site["_new"] = load_data(new_file)
         sn_file = latest("storenew-*.json")
-        site["_storenew"] = json.load(open(sn_file, encoding="utf-8")) if sn_file else None
+        site["_storenew"] = load_data(sn_file) if sn_file else None
         if site["_storenew"]:
             sn = site["_storenew"]
             sn["items"] = [i for i in sn["items"] if fresh_enough(i.get("sighted_on"), a.today)]
@@ -703,11 +713,11 @@ def main():
         print(f"wrote {nout}", file=sys.stderr)
     out = build(weekly, daybuy, a.today, site)
     open(a.out, "w", encoding="utf-8").write(out)
-    bf_days = [json.load(open(f, encoding="utf-8")) for f in daybuy]
+    bf_days = [load_data(f) for f in daybuy]
     bf_days = [x for x in bf_days if x.get("event")]
     if bf_days and merge_bf(bf_days, a.today)[0]:
         bf_out = os.path.join(os.path.dirname(a.out), "black-friday.html")
-        open(bf_out, "w", encoding="utf-8").write(build_bf(bf_days, a.today, site, json.load(open(weekly, encoding="utf-8"))))
+        open(bf_out, "w", encoding="utf-8").write(build_bf(bf_days, a.today, site, load_data(weekly)))
         print(f"wrote {bf_out}", file=sys.stderr)
     print(f"wrote {a.out} from {os.path.relpath(weekly, ROOT)} + {[os.path.relpath(x, ROOT) for x in daybuy]}", file=sys.stderr)
 

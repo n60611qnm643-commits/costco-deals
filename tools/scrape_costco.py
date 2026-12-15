@@ -26,6 +26,9 @@ import urllib.request
 
 from PIL import Image
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from categorize import classify  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TZ = dt.timezone(dt.timedelta(hours=8))
 BASE = "https://www.costco.com.tw"
@@ -68,6 +71,30 @@ CATEGORY_MAP = {
     "Lawn-Garden": "🍳 廚房居家",
     "Jewelry-Gold": "💍 珠寶手錶",
     "Watches": "💍 珠寶手錶",
+    "Vitamins-Herbals-Dietary-Supplements": "💊 保健用品",
+    # 賣場限定商品（線上看得到分類但不能買）
+    "Warehouse-Only/Food-Beverages": "🍪 食品零食",
+    "Warehouse-Only/Food-Beverages/Chilled": "🥩 生鮮冷藏／冷凍",
+    "Warehouse-Only/Food-Beverages/Fresh": "🥩 生鮮冷藏／冷凍",
+    "Warehouse-Only/Food-Beverages/Frozen-Food": "🥩 生鮮冷藏／冷凍",
+    "Warehouse-Only/Food-Beverages/Seafood-Meat": "🥩 生鮮冷藏／冷凍",
+    "Warehouse-Only/Food-Beverages/Water-Beverages": "☕ 飲料咖啡",
+    "Warehouse-Only/Wine-Liquor": "☕ 飲料咖啡",
+    "Warehouse-Only/Health-Beauty": "💊 保健用品",
+    "Warehouse-Only/Health-Beauty/Personal-Body": "🧴 美妝個人護理",
+    "Warehouse-Only/Household-Supplies": "🧻 日用品清潔",
+    "Warehouse-Only/Pet-Supplies": "🐶/🐱 寵物用品",
+    "Warehouse-Only/Automotive-Hardware": "🚗 汽車用品",
+    "Warehouse-Only/Automotive-Hardware/Hardware": "🍳 廚房居家",
+    "Warehouse-Only/Outdoor-Patio-Sports": "👕 服飾運動",
+    "Warehouse-Only/Outdoor-Patio-Sports/Automotive": "🚗 汽車用品",
+    "Warehouse-Only/Outdoor-Patio-Sports/Outdoor-Patio": "🍳 廚房居家",
+    "Warehouse-Only/Clothing-Accessories-Luggage": "👕 服飾運動",
+    "Warehouse-Only/Electronics-Office-Supplies": "💻 3C家電",
+    "Warehouse-Only/Exhibitions": "💻 3C家電",
+    "Warehouse-Only/Exhibitions/Furniture-Kitchen": "🍳 廚房居家",
+    "Warehouse-Only/Jewelry-Gold": "💍 珠寶手錶",
+    "Warehouse-Only/Baby-Kids-Toys": "👶 母嬰兒童",
 }
 
 
@@ -86,6 +113,16 @@ def fetch(url, tries=4):
                 raise
             print(f"  retry {url}: {ex}", file=sys.stderr)
             time.sleep(2 * (n + 1))
+
+
+def api_category(code):
+    """用官網商品 API 的分類路徑判斷；賣場限定品常查不到，回傳 None。"""
+    try:
+        _, raw = fetch(f"{BASE}/rest/v2/taiwan/products/{code}?fields=BASIC&lang=zh_TW&curr=TWD", tries=1)
+        url = json.loads(raw).get("url")
+        return category_for(url) if url else None
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def category_for(url):
@@ -201,7 +238,7 @@ def main():
         item = {
             "item_no": code,
             "product_name": p.get("name", name),
-            "category": category_for(p.get("url", lp.get("url", ""))),
+            "category": classify(name, category_for(p.get("url", lp.get("url", ""))), code=code),
             "channel": "Costco 台灣線上購物",
             "base_price": float(base),
             "discount": float(disc),
