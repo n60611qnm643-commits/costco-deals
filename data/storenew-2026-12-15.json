@@ -1,11 +1,11 @@
 {
   "source": "今購百科 Daybuy 單品文章（賣場新商品）",
   "source_api": "https://www.daybuy.tw/wp-json/wp/v2/posts?categories=280&after=2026-12-01T00:00:00",
-  "checked_at": "2026-12-15T07:35:54+08:00",
+  "checked_at": "2026-12-15T15:56:43+08:00",
   "window_days": 14,
   "since": "2026-12-01",
   "notice": "今購在賣場看到商品時發的單品文章，依發文日期排列；價格為今購整理的賣場標價，非官方，以現場與價牌為準。已排除懶人包、目擊情報、討論與抽獎文章。同一貨號只留最新一篇。",
-  "skipped_non_product_posts": 18,
+  "skipped_non_product_posts": 19,
   "items": [
     {
       "item_no": "298706",
