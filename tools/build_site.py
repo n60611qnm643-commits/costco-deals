@@ -120,6 +120,40 @@ def zhe(base, sale):
     return f'<span class="zhe" aria-label="{label}折"><b>{label}</b>折</span>'
 
 
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;600;700;800'
+         '&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">')
+NAV = [("index.html", "本週優惠"), ("new.html", "新品推薦"), ("black-friday.html", "黑色購物節"), ("uniqlo.html", "UNIQLO 優惠")]
+PAGES = {"index.html"}  # main() 依實際產生的頁面補上
+TODAY = [None]
+CAL = ('<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2" fill="none" stroke="currentColor"/>'
+       '<path d="M1.5 6h13M5 1v3M11 1v3" stroke="currentColor"/></svg>')
+
+
+def page_head(title, desc):
+    css = open(os.path.join(TPL, "site.css"), encoding="utf-8").read()
+    return ('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+            f'<meta name="description" content="{e(desc)}"><title>{e(title)}</title>{FONTS}<style>{css}</style></head>')
+
+
+def sitenav(active):
+    tabs = "".join(f'<a class="tab" href="{h}"{" aria-current=\"page\"" if h == active else ""}>{t}</a>'
+                   for h, t in NAV if h in PAGES)
+    return f'<nav class="sitenav" aria-label="網站分頁"><div class="wrap"><a class="brand" href="index.html">DEALS NOTE</a>{tabs}</div></nav>'
+
+
+def when_row(label, value, end=None, soft=False):
+    """優惠期間列：放在價格正下方。剩 2 天內到期改成紅色提醒。"""
+    cls = " soft" if soft else ""
+    if end and TODAY[0] and not soft:
+        left = (dt.date.fromisoformat(end) - dt.date.fromisoformat(TODAY[0])).days
+        if 0 <= left <= 2:
+            cls = " urgent"
+            value += "・今天截止" if left == 0 else f"・剩 {left} 天"
+    return f'<p class="when-row{cls}">{CAL}<span>{e(label)}</span><b>{e(value)}</b></p>'
+
+
 def search_text(*parts):
     return e(" ".join(str(p) for p in parts if p).lower())
 
@@ -127,7 +161,8 @@ def search_text(*parts):
 def official_card(it, w):
     pill, stock = STOCK_PILL.get(it.get("stock_status"), ("na", "庫存未明"))
     rng = short_range(it.get("starts_on"), it.get("ends_on"))
-    meta = [f"線上優惠 {rng}" if rng else "優惠期間見官網"]
+    when = when_row("線上優惠", rng, it.get("ends_on")) if rng else when_row("優惠期間", "見官網", soft=True)
+    meta = []
     if limits_text(it):
         meta.append(limits_text(it))
     if it.get("bulk_order"):
@@ -139,9 +174,9 @@ def official_card(it, w):
         f'<div class="pic"><img src="{e(it["thumbnail"])}" data-full="{e(it["image"])}" loading="lazy" alt="{e(it["product_name"])}">'
         f'<span class="ch">線上</span><span class="off">省 {money(it["discount"])}</span>{zhe(it["base_price"], it["sale_price"])}</div>'
         f'<div class="body"><h3 class="name">{e(it["product_name"])}</h3><span class="sku">#{e(it["item_no"])}</span>'
-        f'{price_tag(it["base_price"], it["discount"], it["sale_price"])}'
-        f'<p class="meta">{"・".join(meta)}</p>'
-        f'<div class="foot"><span class="pill {pill}">{stock}</span>'
+        f'{price_tag(it["base_price"], it["discount"], it["sale_price"])}{when}'
+        + (f'<p class="meta">{"・".join(meta)}</p>' if meta else "")
+        + f'<div class="foot"><span class="pill {pill}">{stock}</span>'
         f'<a href="{e(it["source_url"])}" {EXT}>官網看商品 ↗</a></div></div></article>')
 
 
@@ -154,7 +189,8 @@ def group_card(g, w):
     price = money(lo) if lo == hi else f'{money(lo)} 起'
     save = money(min(discs)) if min(discs) == max(discs) else f'{money(min(discs))}–{int(max(discs)):,}'
     rng = {short_range(v.get("starts_on"), v.get("ends_on")) for v in vs} - {None}
-    period = f"線上優惠 {'、'.join(sorted(rng))}" if rng else "優惠期間見官網"
+    ends = sorted({v.get("ends_on") for v in vs} - {None})
+    period = when_row("線上優惠", "、".join(sorted(rng)), ends[0] if ends else None) if rng else when_row("優惠期間", "見官網", soft=True)
     rows = []
     for v in vs:
         pill, stock = STOCK_PILL.get(v.get("stock_status"), ("na", "未明"))
@@ -175,7 +211,7 @@ def group_card(g, w):
         f'<div class="body"><h3 class="name">{e(g["model"])}</h3>'
         f'<div class="summary-line"><span class="from">{price}</span>'
         f'<span class="pill {"out" if all_out else "in"}">{n_in}/{len(vs)} 種有庫存</span></div>'
-        f'<p class="meta">{period}・同型號不同規格，價格與庫存依各規格</p>'
+        f'{period}<p class="meta">同型號不同規格，價格與庫存依各規格</p>'
         f'<details class="variants"{" open" if len(vs) <= 7 else ""}><summary>看全部 {len(vs)} 種規格</summary>'
         f'<div class="table-wrap"><table><thead><tr><th></th><th>規格</th><th>貨號</th><th class="r">原價</th>'
         f'<th class="r">折扣</th><th class="r">優惠價</th><th>庫存</th><th></th></tr></thead>'
@@ -188,7 +224,8 @@ def warehouse_card(it, d, src_index, week_end, bf=False):
     sku = " / ".join(f"#{e(n)}" for n in nos)
     seen = it.get("seen_days") or [obs]
     meta = [("目擊 " + "、".join(md(x) for x in seen)) if bf else f"{md(obs)} 賣場目擊"]
-    meta.append(f'價牌至 {md(it["ends_on"])}' if it.get("ends_on") else "截止日未能核實")
+    when = (when_row("價牌優惠至", md(it["ends_on"]), it["ends_on"]) if it.get("ends_on")
+            else when_row("優惠期間", "價牌未標示，以現場為準", soft=True))
     note = "價格來自今購圖說，" if it.get("price_source", "") and "圖說" in it.get("price_source", "") else (
         "價格由價牌照片判讀，" if it.get("price_source") else "")
     extra = it.get("extra_images") or []
@@ -203,7 +240,7 @@ def warehouse_card(it, d, src_index, week_end, bf=False):
         f'<div class="body"><h3 class="name">{e(it["product_name"])}</h3><span class="sku">{sku}</span>'
         + ('<p class="meta">同張價牌含多個規格，請依貨號確認。</p>' if len(nos) > 1 else "")
         + price_tag(it.get("caption_base_price"), it.get("discount"), it.get("sale_price"), it.get("price_unit", ""))
-        + f'<p class="meta">{"・".join(meta)}</p>'
+        + when + f'<p class="meta">{"・".join(meta)}</p>'
         + (f'<p class="meta">{more.strip()}</p>' if more else "")
         + f'<div class="foot"><span class="pill {"na" if it.get("_verified", True) else "low"}" title="{e(note)}以價牌照片為準">'
         + ("非官方・今購" if it.get("_verified", True) else "未人工核對") + '</span>'
@@ -214,7 +251,7 @@ FILTER_JS = r"""
 <script>
 (() => {
   const q = document.querySelector('#q'), instock = document.querySelector('#instock'),
-        verified = document.querySelector('#verified'), fresh = document.querySelector('#fresh'), saleonly = document.querySelector('#saleonly'), result = document.querySelector('#result');
+        verified = document.querySelector('#verified'), fresh = document.querySelector('#fresh'), saleonly = document.querySelector('#saleonly'), limited = document.querySelector('#limited'), result = document.querySelector('#result');
   const chBtns = document.querySelectorAll('#seg-ch button'), dayBtns = document.querySelectorAll('#seg-day button');
   let ch = 'all', day = 'all';
   function apply() {
@@ -223,11 +260,12 @@ FILTER_JS = r"""
     document.querySelectorAll('section.cat').forEach(sec => {
       let n = 0;
       sec.querySelectorAll('.card').forEach(c => {
-        const ok = (ch === 'all' || c.dataset.ch === ch) && (!term || c.dataset.q.includes(term)) &&
+        const ok = (ch === 'all' || (' ' + c.dataset.ch + ' ').includes(' ' + ch + ' ')) && (!term || c.dataset.q.includes(term)) &&
                    (day === 'all' || (c.dataset.days || '').split(' ').includes(day)) &&
                    (!verified || !verified.checked || c.dataset.verified === '1') &&
                    (!fresh || !fresh.checked || c.dataset.fresh === '1') &&
                    (!saleonly || !saleonly.checked || c.dataset.sale === '1') &&
+                   (!limited || !limited.checked || c.dataset.limited === '1') &&
                    (!instock || !instock.checked || c.dataset.stock !== 'out');
         c.hidden = !ok; if (ok) n++;
       });
@@ -244,7 +282,7 @@ FILTER_JS = r"""
     dayBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b))); day = b.dataset.day; apply();
   }));
   q.addEventListener('input', apply);
-  [instock, verified, fresh, saleonly].forEach(x => x && x.addEventListener('change', apply));
+  [instock, verified, fresh, saleonly, limited].forEach(x => x && x.addEventListener('change', apply));
   function reveal() {
     const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (!t) return;
@@ -321,14 +359,7 @@ def build_bf(bf_days, today, site, w):
     cats = [c for c in cats if by[c]]
     n_ver = sum(1 for i in live if i["_verified"])
     first, last = days[0]["observed_on"], days[-1]["observed_on"]
-    css = open(os.path.join(TPL, "site.css"), encoding="utf-8").read()
-    head = ('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">'
-            '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-            f'<meta name="description" content="Costco 台灣 2026 黑色購物節賣場目擊價牌彙整（{md(first)}–{md(last)}），可依日期與分類篩選。">'
-            '<title>Costco 黑色購物節目擊｜2026</title>'
-            '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+TC:wght@400;700;900&display=swap">'
-            f'<style>{css}</style></head>')
+    head = page_head("Costco 黑色購物節目擊｜2026", f"Costco 台灣 2026 黑色購物節賣場目擊價牌彙整（{md(first)}–{md(last)}），可依日期與分類篩選。")
     stats = (f'<div class="stat store"><b>{len(live)}</b><span>項黑五目擊</span></div>'
              f'<div class="stat online"><b>{len(days)}</b><span>天目擊文章</span></div>'
              f'<div class="stat"><b>{n_ver}</b><span>項已人工核對價牌</span></div>'
@@ -342,7 +373,7 @@ def build_bf(bf_days, today, site, w):
         f'<button type="button" data-day="{x["observed_on"]}" aria-pressed="false">{md(x["observed_on"])}'
         + ('<small> ✓</small>' if x.get("human_verified") else '') + '</button>' for x in days)
     chips = "".join(f'<a href="#cat-{k}" style="--c:var(--c{k % 8})"><i></i>{e(cat_label(c))} <b>{len(by[c])}</b></a>' for k, c in enumerate(cats))
-    body = ['<body class="bf"><header class="hero bf-hero"><div class="wrap hero-in">'
+    body = ['<body class="bf">' + sitenav("black-friday.html") + '<header class="hero bf-hero"><div class="wrap hero-in">'
             '<div class="hero-text"><p class="eyebrow">COSTCO 台灣・黑色購物節</p>'
             f'<h1>BLACK FRIDAY<br><span class="period num">2026/{md(first)}–{md(BF_END)}</span></h1>'
             f'<p class="updated">彙整 {len(days)} 天今購目擊・最新 {ymd(last)}・<a href="index.html">回本週優惠</a></p></div>'
@@ -381,9 +412,10 @@ def new_card(it):
         price = (f'<div class="tag"><span class="now num">{money(it["sale_price"])}'
                  + (f'<small> {frm}</small>' if frm else '') + '</span></div>') if it.get("sale_price") is not None else ""
     meta = []
+    when = ""
     if it.get("on_sale"):
         rng = short_range(it.get("starts_on"), it.get("ends_on"))
-        meta.append(f"新品特價 {rng}" if rng else "新品特價")
+        when = when_row("新品特價", rng, it.get("ends_on")) if rng else when_row("新品特價", "期間見官網", soft=True)
     if it.get("is_variant_parent"):
         meta.append("多種規格，價格依規格")
     if it.get("online_only"):
@@ -399,7 +431,7 @@ def new_card(it):
         f'<div class="pic"><img src="{img}" data-full="{img}" loading="lazy" alt="{e(it["product_name"])}">{tag}{off}'
         f'{zhe(it.get("base_price"), it.get("sale_price")) if it.get("on_sale") else ""}</div>'
         f'<div class="body"><h3 class="name">{e(it["product_name"])}</h3><span class="sku">#{e(it["item_no"])}</span>'
-        f'{price}' + (f'<p class="meta">{"・".join(meta)}</p>' if meta else "")
+        f'{price}{when}' + (f'<p class="meta">{"・".join(meta)}</p>' if meta else "")
         + f'<div class="foot"><span class="pill {pill}">{stock}</span>'
         f'<a href="{e(it["source_url"])}" {EXT}>官網看商品 ↗</a></div></div></article>')
 
@@ -418,7 +450,8 @@ def storenew_card(it):
         f'<div class="pic"><img src="{img}" data-full="{img}" loading="lazy" alt="{e(it["product_name"])}">'
         f'<span class="ch">賣場新品</span></div>'
         f'<div class="body"><h3 class="name">{e(it["product_name"])}</h3><span class="sku">{sku}</span>{price}'
-        f'<p class="meta">{md(it["sighted_on"])} 今購賣場目擊' + (f'・{e(spec)}' if spec else '') + '</p>'
+        + when_row("賣場目擊", md(it["sighted_on"]), soft=True)
+        + (f'<p class="meta">{e(spec)}</p>' if spec else '')
         + (f'<p class="meta desc">{e(it["description"])}</p>' if it.get("description") else '')
         + f'<div class="foot"><span class="pill na">非官方・今購</span>'
         f'<a href="{e(it["source_url"])}" {EXT}>原文 ↗</a></div></div></article>')
@@ -449,14 +482,7 @@ def build_new(nd, site, sn=None, today=None):
     n_sale = sum(1 for i in items if i.get("on_sale"))
     n_fresh = sum(1 for i in items if i.get("_today") and i.get("first_seen") == today)
     n_out = sum(1 for i in items if i.get("stock_status") == "outOfStock")
-    css = open(os.path.join(TPL, "site.css"), encoding="utf-8").read()
-    head = ('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">'
-            '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-            f'<meta name="description" content="Costco 台灣官網新品推薦 {len(items)} 項與今購賣場新品 {len(store)} 項，含新品特價與庫存，{ymd(today)} 查核。">'
-            '<title>Costco 新品推薦</title>'
-            '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+TC:wght@400;700;900&display=swap">'
-            f'<style>{css}</style></head>')
+    head = page_head("Costco 新品推薦", f"Costco 台灣官網新品推薦 {len(items)} 項與今購賣場新品 {len(store)} 項，含新品特價與庫存，{ymd(today)} 查核。")
     stats = (f'<div class="stat online"><b>{len(items)}</b><span>項官網新品</span></div>'
              + (f'<div class="stat store"><b>{len(store)}</b><span>項今購賣場新品</span></div>' if store else '')
              + f'<div class="stat"><b>{n_sale}</b><span>項新品同時特價</span></div>'
@@ -475,7 +501,7 @@ def build_new(nd, site, sn=None, today=None):
            + '</div><label class="check"><input id="saleonly" type="checkbox">只看新品特價</label>')
     fresh_box = ('<label class="check"><input id="fresh" type="checkbox">只看本週新上架</label>' if n_fresh else '')
     chips = "".join(f'<a href="#cat-{k}" style="--c:var(--c{k % 8})"><i></i>{e(cat_label(c))} <b>{len(by[c])}</b></a>' for k, c in enumerate(cats))
-    body = ['<body class="newpage"><header class="hero new-hero"><div class="wrap hero-in">'
+    body = ['<body class="newpage">' + sitenav("new.html") + '<header class="hero new-hero"><div class="wrap hero-in">'
             '<div class="hero-text"><p class="eyebrow">COSTCO 台灣・官網＋賣場新品</p>'
             f'<h1>新品推薦<br><span class="period num">{ymd(today)}</span></h1>'
             f'<p class="updated">{dtfmt(nd["checked_at"])} 查核・<a href="index.html">回本週優惠</a></p></div>'
@@ -496,6 +522,113 @@ def build_new(nd, site, sn=None, today=None):
     sn_link = f'・<a href="data/storenew-{sn["checked_at"][:10]}.json">賣場新品資料</a>' if store else ''
     body.append(f'<footer class="wrap"><p>官網新品清單共 {nd["listing_item_count"]} 項。'
                 f'<a href="data/new-{today}.json">官網新品資料</a>{sn_link}・<a href="index.html">回本週優惠</a></p></footer>')
+    tail = open(os.path.join(TPL, "tail.html"), encoding="utf-8").read().replace("</body>", FILTER_JS + "\n</body>", 1)
+    return head + "".join(body) + tail
+
+
+UQ_TYPES = ["外套／背心", "上衣", "褲裝／裙裝", "洋裝／連身", "內衣／家居服", "配件", "其他服飾"]
+UQ_GENDERS = ["女裝", "男裝", "童裝", "嬰幼兒"]
+
+
+def uq_live(ud, today):
+    return [i for i in ud["items"] if not (i.get("ends_on") and i["ends_on"] < today)]
+
+
+def uq_card(it):
+    limited = it["offer_type"] == "期間限定"
+    rng = short_range(it.get("starts_on"), it.get("ends_on"))
+    when = (when_row("期間限定", rng, it.get("ends_on")) if limited and rng
+            else when_row("特價商品", "售完為止", soft=True))
+    sale = money(it["sale_price"]) + ("<small> 起</small>" if it.get("sale_price_max") else "")
+    price = (f'<div class="tag"><span class="was num">{money(it["base_price"])}</span>'
+             f'<span class="less num">−{int(it["discount"]):,}</span><span class="now num">{sale}</span></div>')
+    attrs = [e(" / ".join(it["genders"]))]
+    if it.get("sizes"):
+        attrs.append(f'尺碼 {e(it["sizes"])}')
+    if it.get("colors"):
+        attrs.append(f'{it["colors"]} 色')
+    if it.get("rating") and it.get("review_count"):
+        attrs.append(f'<i class="star">★</i> {it["rating"]:.1f}（{it["review_count"]}）')
+    img = e(it["image"]) if it.get("image") else ""
+    return (
+        f'<article class="card uq{" limited" if limited else ""}" id="u-{e(it["product_code"])}" data-ch="{e(" ".join(it["genders"]))}" '
+        f'data-limited="{1 if limited else 0}" data-stock="na" data-q="{search_text(it["product_name"], it["item_no"], *it["genders"], it["cloth_type"])}">'
+        f'<div class="pic"><img src="{img}" data-full="{img}" loading="lazy" alt="{e(it["product_name"])}">'
+        f'<span class="ch">{e(it["offer_type"])}</span><span class="off">省 {money(it["discount"])}</span>'
+        f'{zhe(it["base_price"], it["sale_price"])}</div>'
+        f'<div class="body"><h3 class="name">{e(it["product_name"])}</h3><span class="sku">#{e(it["item_no"])}</span>'
+        f'{price}{when}<p class="attrs">{"".join(f"<span>{x}</span>" for x in attrs)}</p>'
+        f'<div class="foot"><span class="pill na">官網價格</span>'
+        f'<a href="{e(it["source_url"])}" {EXT}>官網看商品 ↗</a></div></div></article>')
+
+
+def uq_banner(ud):
+    live = uq_live(ud, TODAY[0] or ud["checked_at"][:10])
+    lim = [i for i in live if i["offer_type"] == "期間限定"]
+    ends = sorted({i["ends_on"] for i in lim if i.get("ends_on")})
+    sub = (f'期間限定 {len(lim)} 項' + (f'（至 {md(ends[0])}' + (f'–{md(ends[-1])}' if len(ends) > 1 else '') + '）' if ends else '')
+           + f'・特價商品 {len(live) - len(lim)} 項・依女裝／男裝／童裝與衣服類型分類')
+    return ('<a class="bf-banner uq-banner" href="uniqlo.html"><span class="bf-tag">UNIQLO</span>'
+            f'<b>UNIQLO 優惠 <span class="num">{len(live)}</span> 項</b>'
+            f'<span>{sub}</span><i>看服飾 →</i></a>')
+
+
+def build_uniqlo(ud, today):
+    live = uq_live(ud, today)
+    cats = [c for c in UQ_TYPES if any(i["cloth_type"] == c for i in live)]
+    by = {c: sorted((i for i in live if i["cloth_type"] == c),
+                    key=lambda i: (i["offer_type"] != "期間限定", -(i["discount"] / i["base_price"]))) for c in cats}
+    lim = [i for i in live if i["offer_type"] == "期間限定"]
+    checked = dtfmt(ud["checked_at"])
+    head = page_head("UNIQLO 優惠整理｜期間限定與特價",
+                     f"UNIQLO 台灣官網期間限定 {len(lim)} 項與特價商品 {len(live) - len(lim)} 項，依女裝、男裝、童裝與衣服類型分類，{checked} 查核。")
+    windows = {}
+    for i in lim:
+        windows.setdefault((i.get("starts_on"), i.get("ends_on")), []).append(i)
+    promo = "".join(
+        f'<div class="promo"><p class="when">{e(short_range(a, b) or "期間見官網")}</p>'
+        f'<h3>期間限定 {len(v)} 項</h3><p>{e("、".join(sorted({x["cloth_type"] for x in v}, key=UQ_TYPES.index)))}</p></div>'
+        for (a, b), v in sorted(windows.items(), key=lambda kv: (kv[0][1] or "", kv[0][0] or "")))
+    n_g = {g: sum(1 for i in live if g in i["genders"]) for g in UQ_GENDERS}
+    stats = (f'<div class="stat store"><b>{len(lim)}</b><span>項期間限定</span></div>'
+             f'<div class="stat online"><b>{len(live) - len(lim)}</b><span>項特價商品</span></div>'
+             + "".join(f'<div class="stat"><b>{n}</b><span>項{g}</span></div>' for g, n in n_g.items() if n))
+    picks = sorted(live, key=lambda i: i["sale_price"] / i["base_price"])[:10]
+    top_html = "".join(
+        f'<a class="hot" href="#u-{e(i["product_code"])}"><img src="{e(i["image"] or "")}" alt="" loading="lazy">'
+        f'<span class="hot-zhe num">{int(i["sale_price"] / i["base_price"] * 100 + 0.5)}<small>折</small></span>'
+        f'<span class="hot-name">{e(i["product_name"])}</span>'
+        f'<span class="hot-price num">{money(i["sale_price"])}<small>{e(i["genders"][0])}</small></span></a>' for i in picks)
+    notes = (f'<p>資料來源：UNIQLO 台灣官網「期間限定」與「特價商品」專區（女裝、男裝、童裝、嬰幼兒），{checked} 查核。'
+             '價格為官網售價，實體店舖可能不同；尺碼、顏色庫存以官網為準。</p>'
+             '<p>期間限定有官網公告的起訖日，過期自動移除；特價商品是官網降價，沒有固定截止日，售完為止。'
+             '同一件商品同時出現在多個專區時合併成一張卡片（例如男女同款）。衣服類型依品名判斷。</p>')
+    seg = ('<div class="seg gender" id="seg-ch" role="group" aria-label="性別">'
+           '<button type="button" data-ch="all" aria-pressed="true">全部</button>'
+           + "".join(f'<button type="button" data-ch="{g}" aria-pressed="false">{g}</button>' for g in UQ_GENDERS if n_g[g])
+           + '</div><label class="check"><input id="limited" type="checkbox">只看期間限定</label>')
+    chips = "".join(f'<a href="#cat-{k}" style="--c:var(--c{k % 8})"><i></i>{e(c)} <b>{len(by[c])}</b></a>' for k, c in enumerate(cats))
+    body = ['<body class="uqpage">' + sitenav("uniqlo.html") + '<header class="hero"><div class="wrap hero-in">'
+            '<div class="hero-text"><p class="eyebrow">UNIQLO 台灣・期間限定＆特價</p>'
+            f'<h1>UNIQLO 優惠<span class="period num">{ymd(ud["checked_at"][:10])} 查核</span></h1>'
+            f'<p class="updated">官網查核 {checked}・價格以官網為準</p></div>'
+            f'<div class="burst" aria-label="共 {len(live)} 項"><span class="num">{len(live)}</span>項優惠</div></div></header>'
+            f'<div class="wrap intro"><div class="stats">{stats}</div>'
+            + (f'<h2 class="strip-title">期間限定檔期</h2><div class="promos">{promo}</div>' if promo else '')
+            + f'<h2 class="strip-title">折扣最多</h2><div class="hots" tabindex="0" aria-label="折數最低的商品">{top_html}</div>'
+            f'<details class="notes"><summary>資料來源與說明</summary>{notes}</details></div>'
+            '<div class="toolbar"><div class="wrap"><div class="row">'
+            '<input id="q" class="search" type="search" placeholder="搜尋品名，例如 HEATTECH、牛仔褲" aria-label="搜尋品名">'
+            f'{seg}<span id="result" class="result" aria-live="polite"></span></div>'
+            f'<nav class="chips" aria-label="衣服分類">{chips}</nav></div></div><main class="wrap">']
+    for k, c in enumerate(cats):
+        cards = [uq_card(i) for i in by[c]]
+        body.append(f'<section class="cat" id="cat-{k}" aria-labelledby="h-{k}" style="--c:var(--c{k % 8})">'
+                    f'<h2 id="h-{k}">{e(c)} <small>{len(cards)} 項</small></h2>'
+                    f'<div class="grid">{"".join(cards)}</div></section>')
+    body.append('<p id="none" class="empty" hidden>沒有符合的商品，換個關鍵字或切回「全部」。</p></main>')
+    body.append(f'<footer class="wrap"><p>UNIQLO 資料為官網公開價格整理，非官方網站。'
+                f'<a href="data/uniqlo-{ud["checked_at"][:10]}.json">查核資料</a>・<a href="index.html">回 Costco 本週優惠</a></p></footer>')
     tail = open(os.path.join(TPL, "tail.html"), encoding="utf-8").read().replace("</body>", FILTER_JS + "\n</body>", 1)
     return head + "".join(body) + tail
 
@@ -556,13 +689,7 @@ def build(weekly_path, daybuy_paths, today, site):
 
     desc = (f"Costco 台灣 {period} 官方線上優惠與官網活動；" +
             (f"另含{obs}現場目擊價牌，現場與線上價分開標示。" if wh else "") + "提供價格、庫存與高清圖片。")
-    css = open(os.path.join(TPL, "site.css"), encoding="utf-8").read()
-    head = ('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">'
-            '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-            f'<meta name="description" content="{e(desc)}"><title>Costco 本週優惠｜{ws[:4]}/{period}</title>'
-            '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+TC:wght@400;700;900&display=swap">'
-            f'<style>{css}</style></head>')
+    head = page_head(f"Costco 本週優惠｜{ws[:4]}/{period}", desc)
 
     # 頁首
     stats = [("online", len(off), "筆線上優惠"), ("bad", n_out, "筆缺貨"), ("", n_low, "筆庫存偏低")]
@@ -623,7 +750,7 @@ def build(weekly_path, daybuy_paths, today, site):
         f'<span class="hot-price num">{money(i["sale_price"])}<small>{ch}</small></span></a>' for r, i, ch in top)
 
     total = len(off) + len(wh)
-    body = ['<body><header class="hero"><div class="wrap hero-in">'
+    body = ['<body>' + sitenav("index.html") + '<header class="hero"><div class="wrap hero-in">'
             '<div class="hero-text"><p class="eyebrow">COSTCO 台灣・每週優惠整理</p>'
             f'<h1>本週優惠<br><span class="period num">{ws[:4]}/{period}</span></h1>'
             f'<p class="updated">官網查核 {checked}' + (f'・賣場目擊 {ymd(d["observed_on"])}' if wh else '') + '</p></div>'
@@ -633,6 +760,7 @@ def build(weekly_path, daybuy_paths, today, site):
             + (f'<h2 class="strip-title">本週下殺</h2><div class="hots" tabindex="0" aria-label="折數最低的商品">{top_html}</div>' if top else '')
             + (bf_banner(bf, today) if bf else '')
             + (new_banner(site["_new"], site.get("_storenew")) if site.get("_new") else '')
+            + (uq_banner(site["_uniqlo"]) if site.get("_uniqlo") else '')
             + (f'<h2 class="strip-title">官網活動</h2>{promo_html}' if promo_html else '')
             + f'<details class="notes"><summary>資料來源與說明</summary>{"".join(notes)}</details></div>']
 
@@ -696,11 +824,24 @@ def main():
         regular = [f for f in daybuy if not load_data(f).get("event")]
         if not regular and latest("daybuy-*.json") and fresh_enough(os.path.basename(latest("daybuy-*.json"))[7:17], a.today):
             daybuy.append(latest("daybuy-*.json"))  # 本週還沒有目擊文章時，沿用最新一篇（黑五檔不算）
+    TODAY[0] = a.today
     site = json.load(open(os.path.join(ROOT, "data", "site.json"), encoding="utf-8"))
+    uq_file = latest("uniqlo-*.json")
+    if uq_file and fresh_enough(os.path.basename(uq_file)[7:17], a.today):
+        site["_uniqlo"] = json.load(open(uq_file, encoding="utf-8"))
+        if uq_live(site["_uniqlo"], a.today):
+            PAGES.add("uniqlo.html")
+        else:
+            site["_uniqlo"] = None
+    bf_check = [load_data(f) for f in daybuy]
+    bf_check = [x for x in bf_check if x.get("event")]
+    if bf_check and merge_bf(bf_check, a.today)[0]:
+        PAGES.add("black-friday.html")
     new_file = latest("new-*.json")
     if new_file and not fresh_enough(os.path.basename(new_file)[4:14], a.today):
         new_file = None  # 官網新品資料超過兩週就不放
     if new_file:
+        PAGES.add("new.html")
         site["_new"] = load_data(new_file)
         sn_file = latest("storenew-*.json")
         site["_storenew"] = load_data(sn_file) if sn_file else None
@@ -711,6 +852,10 @@ def main():
         nout = os.path.join(os.path.dirname(a.out), "new.html")
         open(nout, "w", encoding="utf-8").write(build_new(site["_new"], site, site["_storenew"], a.today))
         print(f"wrote {nout}", file=sys.stderr)
+    if site.get("_uniqlo"):
+        uout = os.path.join(os.path.dirname(a.out), "uniqlo.html")
+        open(uout, "w", encoding="utf-8").write(build_uniqlo(site["_uniqlo"], a.today))
+        print(f"wrote {uout}", file=sys.stderr)
     out = build(weekly, daybuy, a.today, site)
     open(a.out, "w", encoding="utf-8").write(out)
     bf_days = [load_data(f) for f in daybuy]

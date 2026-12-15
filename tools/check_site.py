@@ -70,7 +70,7 @@ def main():
             miss = (pk - ck) | ((pik - cik) - optional)
             check(f"{label}資料欄位與上一期一致", not miss, f"缺少：{sorted(miss)}" if miss else os.path.basename(files[-1]))
 
-    pages = [f for f in ("index.html", "black-friday.html", "new.html") if os.path.exists(os.path.join(ROOT, f))]
+    pages = [f for f in ("index.html", "black-friday.html", "new.html", "uniqlo.html") if os.path.exists(os.path.join(ROOT, f))]
     html = "".join(open(os.path.join(ROOT, f), encoding="utf-8").read() for f in pages)
     refs = set(re.findall(r'(?:src|data-full|href)="(images/[^"]+)"', html))
     missing = [r for r in refs if not os.path.exists(os.path.join(ROOT, r))]
