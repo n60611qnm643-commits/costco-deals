@@ -295,6 +295,26 @@ footer p { margin: 6px 0; max-width: 85ch; }
   .result { margin-left: 0; }
 }
 @media (max-width: 560px) { .sitenav .brand { display: none; } .sitenav .wrap { justify-content: space-between; } }
+
+/* 為你推薦（喜好只存在瀏覽器） */
+.reco { padding-top: 6px; }
+.reco-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.reco-head .strip-title { flex: 1 1 auto; }
+.reco-why { margin: 0; font-size: 13px; color: var(--muted); }
+.reco-reset { border: 1px solid var(--line-2); background: transparent; color: var(--muted); font: inherit; font-size: 12.5px; padding: 3px 10px; border-radius: 8px; cursor: pointer; }
+.reco-reset:hover { color: var(--ink); border-color: var(--ink); }
+.reco-hint { margin: 0; padding: 14px 18px; border: 1px dashed var(--line-2); border-radius: var(--radius); font-size: 13.5px; color: var(--muted); background: var(--surface); }
+.reco-hint b { color: var(--accent); }
+.hot-why { padding: 0 12px 12px; margin-top: -6px; font-size: 11.5px; color: var(--gold); }
+.card .fav { position: absolute; right: 10px; bottom: 10px; z-index: 2; display: flex; gap: 6px; }
+.card .fav button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 92%, transparent); color: var(--ink-2); font-size: 16px; line-height: 1; cursor: pointer; display: grid; place-content: center; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.card .fav .like[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); font-size: 18px; }
+.card .fav .nope { font-size: 13px; color: var(--muted); }
+.card .fav .nope[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.card.noped { opacity: .5; }
+.card.noped:hover { opacity: 1; }
+.check b.liked-n { font-weight: 500; color: var(--accent); }
+@media (max-width: 640px) { .card .fav button { width: 30px; height: 30px; font-size: 14px; } }
 </style></head><body class="bf"><nav class="sitenav" aria-label="網站分頁"><div class="wrap"><a class="brand" href="index.html">DEALS NOTE</a><a class="tab" href="index.html">本週優惠</a><a class="tab" href="new.html">新品推薦</a><a class="tab" href="black-friday.html" aria-current="page">黑色購物節</a><a class="tab" href="uniqlo.html">UNIQLO 優惠</a></div></nav><header class="hero bf-hero"><div class="wrap hero-in"><div class="hero-text"><p class="eyebrow">COSTCO 台灣・黑色購物節</p><h1>BLACK FRIDAY<br><span class="period num">2026/12/2–12/6</span></h1><p class="updated">彙整 4 天今購目擊・最新 2026/12/06・<a href="index.html">回本週優惠</a></p></div><div class="burst" aria-label="共 4 項"><span class="num">4</span>項目擊</div></div></header><div class="wrap intro"><div class="stats"><div class="stat store"><b>4</b><span>項黑五目擊</span></div><div class="stat online"><b>4</b><span>天目擊文章</span></div><div class="stat"><b>4</b><span>項已人工核對價牌</span></div><div class="stat bad"><b>12/6</b><span>活動最後一天</span></div></div><details class="notes"><summary>資料來源與說明</summary><p>資料來源：今購百科黑色購物節目擊文章（<a href="https://www.daybuy.tw/costco/285858/" target="_blank" rel="noopener noreferrer">12/2</a>、<a href="https://www.daybuy.tw/costco/286494/" target="_blank" rel="noopener noreferrer">12/3</a>、<a href="https://www.daybuy.tw/costco/286837/" target="_blank" rel="noopener noreferrer">12/4</a>、<a href="https://www.daybuy.tw/costco/287432/" target="_blank" rel="noopener noreferrer">12/6</a>），<b>非官方整理</b>。同一貨號在多天出現時，以最新一天的價格為準，卡片上列出所有目擊日期。</p><p>12/3 這幾天已逐張對照價牌照片人工核對；其他天數為自動擷取今購圖說，卡片標示「未人工核對」，價格請點圖以價牌為準。</p><p>價牌截止日已過的項目會自動移除；沒有標示截止日的項目，顯示到黑色購物節結束（12/6）。目擊不保證目前仍有效或有庫存。</p></details></div><div class="toolbar"><div class="wrap"><div class="row"><input id="q" class="search" type="search" placeholder="搜尋品名或貨號" aria-label="搜尋品名或貨號"><label class="check"><input id="verified" type="checkbox">只看已核對價牌</label><span id="result" class="result" aria-live="polite"></span></div><div class="seg days" id="seg-day" role="group" aria-label="目擊日期"><button type="button" data-day="all" aria-pressed="true">全部日期</button><button type="button" data-day="2026-12-02" aria-pressed="false">12/2</button><button type="button" data-day="2026-12-03" aria-pressed="false">12/3<small> ✓</small></button><button type="button" data-day="2026-12-04" aria-pressed="false">12/4</button><button type="button" data-day="2026-12-06" aria-pressed="false">12/6</button></div><nav class="chips" aria-label="商品分類"><a href="#cat-0" style="--c:var(--c0)"><i></i>生鮮冷藏／冷凍 <b>1</b></a><a href="#cat-1" style="--c:var(--c1)"><i></i>日用品清潔 <b>1</b></a><a href="#cat-2" style="--c:var(--c2)"><i></i>3C家電 <b>2</b></a></nav></div></div><main class="wrap"><section class="cat" id="cat-0" aria-labelledby="h-0" style="--c:var(--c0)"><h2 id="h-0">生鮮冷藏／冷凍 <small>1 項</small></h2><div class="grid"><article class="card store" id="i-118583" data-ch="store" data-stock="na" data-item-no="118583" data-days="2026-12-03" data-verified="1" data-q="台灣去骨清雞腿真空包 118583"><div class="pic"><img src="images/thumb/2026-12-03/118583.jpg" data-full="images/full/2026-12-03/118583.jpg" loading="lazy" alt="台灣去骨清雞腿真空包 12/3 現場價牌"><span class="ch">黑五目擊</span><span class="off">省 NT$50</span><span class="zhe" aria-label="8折"><b>8</b>折</span></div><div class="body"><h3 class="name">台灣去骨清雞腿真空包</h3><span class="sku">#118583</span><div class="tag"><span class="was num">NT$245</span><span class="less num">−50</span><span class="now num">NT$195<small>／每公斤</small></span></div><p class="when-row"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2" fill="none" stroke="currentColor"/><path d="M1.5 6h13M5 1v3M11 1v3" stroke="currentColor"/></svg><span>價牌優惠至</span><b>12/20</b></p><p class="meta">目擊 12/3</p><div class="foot"><span class="pill na" title="價格來自今購圖說，以價牌照片為準">非官方・今購</span><a href="https://www.daybuy.tw/costco/286494/" target="_blank" rel="noopener noreferrer">原文 ↗</a></div></div></article></div></section><section class="cat" id="cat-1" aria-labelledby="h-1" style="--c:var(--c1)"><h2 id="h-1">日用品清潔 <small>1 項</small></h2><div class="grid"><article class="card store" id="i-132205" data-ch="store" data-stock="na" data-item-no="132205" data-days="2026-12-03 2026-12-04" data-verified="1" data-q="astonish 英國潔抑菌除污浴廁清潔劑 132205"><div class="pic"><img src="images/thumb/2026-12-03/132205.jpg" data-full="images/full/2026-12-03/132205.jpg" loading="lazy" alt="ASTONISH 英國潔抑菌除污浴廁清潔劑 12/3 現場價牌"><span class="ch">黑五目擊</span><span class="off">省 NT$70</span><span class="zhe" aria-label="79折"><b>79</b>折</span></div><div class="body"><h3 class="name">ASTONISH 英國潔抑菌除污浴廁清潔劑</h3><span class="sku">#132205</span><div class="tag"><span class="was num">NT$339</span><span class="less num">−70</span><span class="now num">NT$269</span></div><p class="when-row"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2" fill="none" stroke="currentColor"/><path d="M1.5 6h13M5 1v3M11 1v3" stroke="currentColor"/></svg><span>價牌優惠至</span><b>12/20</b></p><p class="meta">目擊 12/3、12/4</p><div class="foot"><span class="pill na" title="價格來自今購圖說，以價牌照片為準">非官方・今購</span><a href="https://www.daybuy.tw/costco/286494/" target="_blank" rel="noopener noreferrer">原文 ↗</a></div></div></article></div></section><section class="cat" id="cat-2" aria-labelledby="h-2" style="--c:var(--c2)"><h2 id="h-2">3C家電 <small>2 項</small></h2><div class="grid"><article class="card store" id="i-159899" data-ch="store" data-stock="na" data-item-no="159899" data-days="2026-12-03 2026-12-04 2026-12-06" data-verified="1" data-q="bose flex se gen2 便攜藍牙揚聲器 159899"><div class="pic"><img src="images/thumb/2026-12-03/159899.jpg" data-full="images/full/2026-12-03/159899.jpg" loading="lazy" alt="BOSE FLEX SE GEN2 便攜藍牙揚聲器 12/3 現場價牌"><span class="ch">黑五目擊</span><span class="off">省 NT$1,020</span><span class="zhe" aria-label="8折"><b>8</b>折</span></div><div class="body"><h3 class="name">BOSE FLEX SE GEN2 便攜藍牙揚聲器</h3><span class="sku">#159899</span><div class="tag"><span class="was num">NT$4,999</span><span class="less num">−1,020</span><span class="now num">NT$3,979</span></div><p class="when-row"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2" fill="none" stroke="currentColor"/><path d="M1.5 6h13M5 1v3M11 1v3" stroke="currentColor"/></svg><span>價牌優惠至</span><b>12/20</b></p><p class="meta">目擊 12/3、12/4、12/6</p><p class="meta"><a href="images/full/2026-12-03/159899-2.jpg" target="_blank" rel="noopener noreferrer">陳列照1</a></p><div class="foot"><span class="pill na" title="價格來自今購圖說，以價牌照片為準">非官方・今購</span><a href="https://www.daybuy.tw/costco/286494/" target="_blank" rel="noopener noreferrer">原文 ↗</a></div></div></article><article class="card store" id="i-162416" data-ch="store" data-stock="na" data-item-no="162416" data-days="2026-12-03" data-verified="1" data-q="philips 飛利浦自動美式研磨咖啡機 hd7781 162416"><div class="pic"><img src="images/thumb/2026-12-03/162416.jpg" data-full="images/full/2026-12-03/162416.jpg" loading="lazy" alt="PHILIPS 飛利浦自動美式研磨咖啡機 HD7781 12/3 現場價牌"><span class="ch">黑五目擊</span><span class="off">省 NT$860</span><span class="zhe" aria-label="78折"><b>78</b>折</span></div><div class="body"><h3 class="name">PHILIPS 飛利浦自動美式研磨咖啡機 HD7781</h3><span class="sku">#162416</span><div class="tag"><span class="was num">NT$3,999</span><span class="less num">−860</span><span class="now num">NT$3,139</span></div><p class="when-row"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="12" rx="2" fill="none" stroke="currentColor"/><path d="M1.5 6h13M5 1v3M11 1v3" stroke="currentColor"/></svg><span>價牌優惠至</span><b>12/20</b></p><p class="meta">目擊 12/3</p><div class="foot"><span class="pill na" title="價格來自今購圖說，以價牌照片為準">非官方・今購</span><a href="https://www.daybuy.tw/costco/286494/" target="_blank" rel="noopener noreferrer">原文 ↗</a></div></div></article></div></section><p id="none" class="empty" hidden>沒有符合的商品，換個關鍵字或日期。</p></main><footer class="wrap"><p>共整理 421 項不重複商品，其中 417 項價牌截止日已過而移除。來源紀錄：<a href="data/daybuy-2026-12-02.json">12/2</a>・<a href="data/daybuy-2026-12-03.json">12/3</a>・<a href="data/daybuy-2026-12-04.json">12/4</a>・<a href="data/daybuy-2026-12-06.json">12/6</a>。<a href="index.html">回本週優惠</a></p></footer><dialog id="deal-lightbox" aria-label="商品高清圖片">
 <div class="deal-lightbox-controls"><button class="zoom" type="button" aria-pressed="false">原始尺寸</button><button class="close" type="button" aria-label="關閉高清圖片">×</button></div>
 <div class="deal-lightbox-viewer"><div class="deal-lightbox-stage"><img class="deal-lightbox-full-image" alt="商品高清圖片"></div></div>
@@ -368,6 +388,7 @@ footer p { margin: 6px 0; max-width: 85ch; }
         verified = document.querySelector('#verified'), fresh = document.querySelector('#fresh'), saleonly = document.querySelector('#saleonly'), limited = document.querySelector('#limited'), result = document.querySelector('#result');
   const chBtns = document.querySelectorAll('#seg-ch button'), dayBtns = document.querySelectorAll('#seg-day button');
   let ch = 'all', day = 'all';
+  const likedOnly = () => { const x = document.querySelector('#likedonly'); return x && x.checked; };
   function apply() {
     const term = q.value.trim().toLowerCase();
     let shown = 0;
@@ -380,7 +401,8 @@ footer p { margin: 6px 0; max-width: 85ch; }
                    (!fresh || !fresh.checked || c.dataset.fresh === '1') &&
                    (!saleonly || !saleonly.checked || c.dataset.sale === '1') &&
                    (!limited || !limited.checked || c.dataset.limited === '1') &&
-                   (!instock || !instock.checked || c.dataset.stock !== 'out');
+                   (!instock || !instock.checked || c.dataset.stock !== 'out') &&
+                   (!likedOnly() || c.dataset.liked === '1');
         c.hidden = !ok; if (ok) n++;
       });
       sec.hidden = n === 0; shown += n;
@@ -409,7 +431,201 @@ footer p { margin: 6px 0; max-width: 85ch; }
     t.scrollIntoView({ block: 'center' });
   }
   window.addEventListener('hashchange', reveal);
+  window.dealsApply = apply;
   apply();
 })();
+</script>
+<script>
+// 為你推薦：依你在這台裝置上的操作推算喜好，資料只存在瀏覽器（localStorage），不會上傳。
+// 訊號：♡ 收藏 +5、✕ 沒興趣 −6、點官網／原文 +2、放大看圖 +1、搜尋關鍵字 +1.5、點分類 +0.7；30 天半衰期。
+(() => {
+  const KEY = 'dealsnote.prefs.v1', HALF_LIFE_DAYS = 30, MAX_EVENTS = 400;
+  const W = { like: 5, dislike: -6, click: 2, zoom: 1, search: 1.5, chip: 0.7 };
+  const STOP = new Set(['公克', '公斤', '毫升', '公升', '入組', '件組', '組合', '包裝', '規格', '長袖', '短袖', 'the', 'and', 'with', 'pack']);
+  const cards = [...document.querySelectorAll('main .card')];
+  if (!cards.length) return;
+
+  let store = { events: [], liked: {}, disliked: {} };
+  try { store = Object.assign(store, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* 無痕模式等：當成沒有紀錄 */ }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* 存不了就只在這次瀏覽有效 */ } };
+
+  function tokens(text) {
+    const out = new Set();
+    const t = (text || '').toLowerCase().replace(/\d+(\.\d+)?/g, ' ');
+    (t.match(/[a-z][a-z'’&-]{1,}/g) || []).forEach(w => { if (!STOP.has(w)) out.add(w); });
+    (t.match(/[一-鿿]+/g) || []).forEach(run => {
+      if (run.length === 1) return;
+      for (let i = 0; i < run.length - 1; i++) { const b = run.slice(i, i + 2); if (!STOP.has(b)) out.add(b); }
+    });
+    return [...out];
+  }
+  function info(card) {
+    const sec = card.closest('section.cat');
+    const h2 = sec && sec.querySelector('h2');
+    const cat = h2 ? h2.firstChild.textContent.trim() : '';
+    const name = (card.querySelector('.name') || {}).textContent || '';
+    const priceEl = card.querySelector('.tag .now, .summary-line .from');
+    const price = priceEl ? parseInt(priceEl.textContent.replace(/[^\d]/g, ''), 10) || null : null;
+    const z = card.querySelector('.zhe b');
+    let zhe = z ? parseInt(z.textContent, 10) : null;
+    if (zhe && zhe < 10) zhe *= 10;
+    const img = card.querySelector('.pic img');
+    if (!card.id) card.id = 'q-' + (card.dataset.q || name).slice(0, 60).replace(/\s+/g, '-');
+    const id = card.dataset.key || (card.dataset.key = card.id + ':' + (card.dataset.ch || ''));  // 同貨號可能同時有線上與賣場卡片
+    return { id, anchor: card.id, cat, name, price, zhe, img: img ? img.getAttribute('src') : '', page: location.pathname.split('/').pop() || 'index.html' };
+  }
+  cards.forEach(info);
+
+  function record(k, card, extra) {
+    const ev = Object.assign({ k, t: Date.now() }, extra || {});
+    if (card) { const i = info(card); Object.assign(ev, { id: i.id, cat: i.cat, name: i.name, price: i.price }); }
+    store.events.push(ev);
+    if (store.events.length > MAX_EVENTS) store.events = store.events.slice(-MAX_EVENTS);
+    save();
+  }
+
+  function profile() {
+    const cat = {}, tok = {}, prices = [];
+    let n = 0;
+    const now = Date.now();
+    for (const ev of store.events) {
+      const decay = Math.pow(0.5, (now - ev.t) / 864e5 / HALF_LIFE_DAYS);
+      const w = (W[ev.k] || 0) * decay;
+      if (w > 0) n++;
+      if (ev.cat) cat[ev.cat] = (cat[ev.cat] || 0) + (ev.k === 'search' ? 0 : w);
+      const src = ev.k === 'search' ? ev.q : ev.name;
+      if (ev.k !== 'chip') tokens(src).forEach(t => { tok[t] = (tok[t] || 0) + w; });
+      if (w > 0 && ev.price) prices.push(ev.price);
+    }
+    prices.sort((a, b) => a - b);
+    return { cat, tok, n, price: prices.length ? prices[prices.length >> 1] : null };
+  }
+
+  function score(i, p) {
+    const maxCat = Math.max(1, ...Object.values(p.cat));
+    const maxTok = Math.max(1, ...Object.values(p.tok));
+    const c = (p.cat[i.cat] || 0) / maxCat * 3;
+    let best = null, tsum = 0;
+    for (const t of tokens(i.name)) {
+      const w = p.tok[t] || 0;
+      tsum += w;
+      if (w > 0 && (!best || w > best[1])) best = [t, w];
+    }
+    const t = Math.max(-2, Math.min(1, tsum / (maxTok * 2))) * 4;
+    const deal = i.zhe ? (100 - i.zhe) / 100 : 0;
+    const pr = p.price && i.price ? (i.price >= p.price / 2.5 && i.price <= p.price * 2.5 ? 0.4 : -0.2) : 0;
+    const why = best && best[1] * 4 / (maxTok * 2) > c / 2 ? `你常看「${best[0]}」` : (c > 0 ? `你常看${i.cat}` : '');
+    return { s: c + t + deal + pr, rel: c + t, why };
+  }
+
+  // ---- 介面 ----
+  const strip = document.createElement('section');
+  strip.className = 'reco wrap';
+  strip.setAttribute('aria-label', '為你推薦');
+  const toolbar = document.querySelector('.toolbar');
+  toolbar.parentNode.insertBefore(strip, toolbar);
+
+  const row = toolbar.querySelector('.row');
+  const likedBox = document.createElement('label');
+  likedBox.className = 'check';
+  likedBox.innerHTML = '<input id="likedonly" type="checkbox">只看收藏 <b class="liked-n"></b>';
+  row.insertBefore(likedBox, row.querySelector('#result'));
+  likedBox.querySelector('input').addEventListener('change', () => window.dealsApply && window.dealsApply());
+
+  cards.forEach(card => {
+    const pic = card.querySelector('.pic');
+    if (!pic) return;
+    const box = document.createElement('div');
+    box.className = 'fav';
+    box.innerHTML = '<button type="button" class="like" aria-pressed="false" aria-label="收藏，之後推薦類似商品" title="收藏">♡</button>'
+      + '<button type="button" class="nope" aria-pressed="false" aria-label="沒興趣，少推薦這類" title="沒興趣">✕</button>';
+    pic.appendChild(box);
+  });
+
+  function paintCard(card) {
+    const id = card.dataset.key, like = !!store.liked[id], nope = !!store.disliked[id];
+    card.dataset.liked = like ? '1' : '0';
+    card.classList.toggle('noped', nope);
+    const b = card.querySelector('.fav .like'), x = card.querySelector('.fav .nope');
+    if (b) { b.textContent = like ? '♥' : '♡'; b.setAttribute('aria-pressed', String(like)); }
+    if (x) x.setAttribute('aria-pressed', String(nope));
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch])); }
+
+  function render() {
+    cards.forEach(paintCard);
+    const nLiked = cards.filter(c => store.liked[c.dataset.key]).length;
+    likedBox.querySelector('.liked-n').textContent = nLiked ? `(${nLiked})` : '';
+    const p = profile();
+    if (p.n < 1) {
+      strip.innerHTML = '<div class="reco-head"><h2 class="strip-title">為你推薦</h2></div>'
+        + '<p class="reco-hint">在喜歡的商品按 <b>♡</b>、不喜歡的按 <b>✕</b>，或直接點進官網、放大看圖、搜尋，'
+        + '這裡就會依你的習慣推算你可能有興趣的商品。喜好只存在這台裝置的瀏覽器，不會上傳。</p>';
+      return;
+    }
+    const scored = cards.filter(c => !store.liked[c.dataset.key] && !store.disliked[c.dataset.key] && !c.classList.contains('out'))
+      .map(c => { const i = info(c); return Object.assign(i, score(i, p)); })
+      .filter(x => x.rel > 0.8 && x.s > 1).sort((a, b) => b.s - a.s);
+    const seen = new Set(), top = [];
+    for (const x of scored) {
+      const key = x.name.replace(/\s*\d.*$/, '').slice(0, 10);
+      if (seen.has(key)) continue;
+      seen.add(key); top.push(x);
+      if (top.length === 12) break;
+    }
+    const cats = Object.entries(p.cat).filter(([, w]) => w > 0).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([c]) => c);
+    const head = '<div class="reco-head"><h2 class="strip-title">為你推薦</h2>'
+      + (cats.length ? `<p class="reco-why">依你的喜好：${cats.map(esc).join('、')}</p>` : '')
+      + '<button type="button" class="reco-reset">清除喜好紀錄</button></div>';
+    strip.innerHTML = head + (top.length
+      ? '<div class="hots reco-list" tabindex="0">' + top.map(x =>
+        `<a class="hot" href="#${esc(x.anchor)}"><img src="${esc(x.img)}" alt="" loading="lazy">`
+        + (x.zhe ? `<span class="hot-zhe num">${x.zhe}<small>折</small></span>` : '')
+        + `<span class="hot-name">${esc(x.name)}</span>`
+        + `<span class="hot-price num">${x.price ? 'NT$' + x.price.toLocaleString() : ''}</span>`
+        + (x.why ? `<span class="hot-why">${esc(x.why)}</span>` : '') + '</a>').join('') + '</div>'
+      : '<p class="reco-hint">這一頁目前沒有跟你喜好相近的商品，換到其他分頁看看。</p>');
+  }
+
+  // ---- 收集訊號 ----
+  document.addEventListener('click', ev => {
+    const t = ev.target instanceof Element ? ev.target : null;
+    if (!t) return;
+    if (t.closest('.reco-reset')) {
+      if (confirm('清除這台裝置上的收藏與喜好紀錄？')) { store = { events: [], liked: {}, disliked: {} }; save(); render(); window.dealsApply && window.dealsApply(); }
+      return;
+    }
+    const card = t.closest('main .card');
+    if (!card) return;
+    const btn = t.closest('.fav button');
+    if (btn) {
+      ev.preventDefault(); ev.stopPropagation();
+      const id = card.dataset.key, isLike = btn.classList.contains('like');
+      const map = isLike ? store.liked : store.disliked, other = isLike ? store.disliked : store.liked;
+      if (map[id]) { delete map[id]; store.events = store.events.filter(e => !(e.id === id && e.k === (isLike ? 'like' : 'dislike'))); }
+      else { map[id] = Date.now(); delete other[id]; record(isLike ? 'like' : 'dislike', card); }
+      save(); render();
+      return;
+    }
+    if (t.closest('img[data-full]')) record('zoom', card);
+    else if (t.closest('a[target="_blank"]')) record('click', card);
+  }, true);
+  document.addEventListener('click', ev => {
+    const a = ev.target instanceof Element ? ev.target.closest('.chips a') : null;
+    if (!a) return;
+    const sec = document.querySelector(a.getAttribute('href'));
+    const h2 = sec && sec.querySelector('h2');
+    if (h2) { record('chip', null, { cat: h2.firstChild.textContent.trim() }); render(); }
+  });
+  const q = document.querySelector('#q');
+  if (q) q.addEventListener('change', () => {
+    const v = q.value.trim();
+    if (v.length >= 2 && !/^#?\d+$/.test(v)) { record('search', null, { q: v }); render(); }
+  });
+
+  render();
+})();
+
 </script>
 </body></html>
