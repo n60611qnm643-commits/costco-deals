@@ -33,7 +33,8 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-from scrape_costco import CATEGORY_MAP, category_for, fetch  # noqa: E402
+from scrape_costco import api_category, fetch  # noqa: E402
+from categorize import classify  # noqa: E402
 
 TZ = dt.timezone(dt.timedelta(hours=8))
 LIST_URL = "https://www.daybuy.tw/costco/"
@@ -42,20 +43,6 @@ CAPTION = re.compile(
     r"(?:原價[:：]\s*(?P<base>[\d,]+)\s*元?)?\s*(?:折價[:：]\s*(?P<disc>[\d,]+)\s*元?)?\s*"
     r"(?:特價[:：]\s*(?P<sale>[\d,]+)\s*元?)?", re.S)
 
-KEYWORDS = [
-    ("🥩 生鮮冷藏／冷凍", "雪糕 雪酥 冰淇淋 冷凍 冷藏 牛 豬 雞 魚 蝦 海鮮 肉 下巴 鮭 干貝 蟹"),
-    ("🐶/🐱 寵物用品", "貓 狗 犬 寵物 PET"),
-    ("☕ 飲料咖啡", "咖啡豆 即溶 茶包 飲料 果汁 牛奶 氣泡水 礦泉水 拿鐵 奶茶 分解茶 深焙咖啡 運動飲料 豆漿 優酪乳 發酵乳 酒 啤酒 威士忌 高梁 葡萄酒"),
-    ("💻 3C家電", "機 燈 揚聲器 喇叭 耳機 螢幕 顯示器 電視 冰箱 冷凍櫃 吹風 鍵盤 攝影機 充電 延長線 旅充 電源 手電筒 牙刷 清淨 除濕 吸塵 掃地 洗地 投影 PS5 SWITCH IPAD 滑鼠 體重計"),
-    ("🍳 廚房居家", "砧板 推車 瓦斯 鍋 餐具 瀝水 椅 沙發 床 枕 被 毯 收納 刀 杯 壺 墊 櫃 桌 馬桶"),
-    ("🧴 美妝個人護理", "衛生棉 乳 霜 面膜 洗髮 沐浴 化妝 刮鬍 髮 牙膏 精華 防曬"),
-    ("💊 保健用品", "魚油 益生菌 維他命 錠 膠囊 葉黃素 保健"),
-    ("🧻 日用品清潔", "衛生紙 洗衣 清潔 廚房紙巾 洗碗 濕巾"),
-    ("👶 母嬰兒童", "LEGO 樂高 玩具 嬰兒 兒童 尿布 紙尿褲"),
-    ("👕 服飾運動", "褲 衣 外套 鞋 襪 背心 帽 包 行李箱 運動"),
-    ("🚗 汽車用品", "汽車 輪胎 機油 救車 頭盔 雨刷"),
-    ("🍪 食品零食", "餅 糖 巧克力 洋芋片 堅果 麵 米 零嘴 果乾 醬"),
-]
 
 
 def now():
@@ -92,25 +79,9 @@ def observed_date(title, fallback):
 
 
 def guess_category(code, name, cache):
-    if code in cache:
-        return cache[code]
-    cat = None
-    try:
-        _, raw = fetch(f"https://www.costco.com.tw/rest/v2/taiwan/products/{code}?fields=BASIC&lang=zh_TW&curr=TWD", tries=1)
-        url = json.loads(raw).get("url")
-        if url:
-            c = category_for(url)
-            cat = c if c != "📦 其他" else None
-    except Exception:  # noqa: BLE001 — 賣場商品常不在線上，查不到就用關鍵字
-        pass
-    if not cat:
-        up = name.upper()
-        for c, kws in KEYWORDS:
-            if any(k in up for k in kws.split()):
-                cat = c
-                break
-    cache[code] = cat or "📦 其他"
-    time.sleep(0.2)
+    if code not in cache:
+        cache[code] = classify(name, api_category(code), code=code)
+        time.sleep(0.2)
     return cache[code]
 
 

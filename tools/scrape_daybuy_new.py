@@ -26,7 +26,8 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-from scrape_costco import fetch  # noqa: E402
+from scrape_costco import api_category, fetch  # noqa: E402
+from categorize import classify  # noqa: E402
 
 TZ = dt.timezone(dt.timedelta(hours=8))
 WP = "https://www.daybuy.tw/wp-json/wp/v2"
@@ -120,6 +121,8 @@ def main():
         for sub in (303, 297):
             if sub in allc:
                 category = CAT_MAP[sub]
+        # 官網分類路徑最準；查不到再用名稱強規則，最後才用今購分類
+        category = classify(title, api_category(code) if code else None, hint=category, code=code)
         img_rel, src = None, None
         if p.get("featured_media"):
             try:

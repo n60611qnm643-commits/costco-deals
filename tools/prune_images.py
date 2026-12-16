@@ -19,7 +19,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TZ = dt.timezone(dt.timedelta(hours=8))
 MAX_AGE_DAYS = 14
-PAGES = ("index.html", "black-friday.html", "new.html")
+PAGES = ("index.html", "black-friday.html", "new.html", "uniqlo.html")
 IMG_RE = re.compile(r'(?:src|data-full|href)="(images/[^"]+)"')
 
 
