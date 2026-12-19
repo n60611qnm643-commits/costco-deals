@@ -1,12 +1,12 @@
-# 每週自動更新 Costco 優惠網站。
+# 每週一、週六自動更新 Costco 優惠網站。
 # 流程：抓官網優惠＋今購最新目擊文章 → 重建 index.html → 全部檢查 PASS → 推到 update/<日期> 分支並開 PR。
 # 不會直接改 main：要 Yan 看過 PR 後按 Merge，GitHub Pages 才會更新。
 name: Weekly Costco update
 
 on:
   schedule:
-    # 每週一 04:17 UTC = 台灣時間 12:17（官網週一換檔、今購約 9:30 發文之後）
-    - cron: "17 4 * * 1"
+    # 每週一、週六 04:17 UTC = 台灣時間 12:17（官網週一換檔；週六補抓週間新目擊與庫存變動）
+    - cron: "17 4 * * 1,6"
   workflow_dispatch: {}
 
 permissions:
