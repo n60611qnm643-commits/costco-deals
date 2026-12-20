@@ -204,7 +204,7 @@ def group_card(g, w):
     all_out = n_in == 0
     q = search_text(g["model"], *[v["product_name"] for v in vs], *[v["item_no"] for v in vs])
     return (
-        f'<article class="card online group{" out" if all_out else ""}" data-ch="online" '
+        f'<article class="card online group{" out" if all_out else ""}" id="g-{e(first["item_no"])}" data-ch="online" '
         f'data-stock="{"out" if all_out else "in"}" data-q="{q}">'
         f'<div class="pic"><img src="{e(first["thumbnail"])}" data-full="{e(first["image"])}" loading="lazy" alt="{e(g["model"])}">'
         f'<span class="ch">線上・{len(vs)} 種規格</span><span class="off">省 {save}</span></div>'
@@ -254,6 +254,7 @@ FILTER_JS = r"""
         verified = document.querySelector('#verified'), fresh = document.querySelector('#fresh'), saleonly = document.querySelector('#saleonly'), limited = document.querySelector('#limited'), result = document.querySelector('#result');
   const chBtns = document.querySelectorAll('#seg-ch button'), dayBtns = document.querySelectorAll('#seg-day button');
   let ch = 'all', day = 'all';
+  const likedOnly = () => { const x = document.querySelector('#likedonly'); return x && x.checked; };
   function apply() {
     const term = q.value.trim().toLowerCase();
     let shown = 0;
@@ -266,7 +267,8 @@ FILTER_JS = r"""
                    (!fresh || !fresh.checked || c.dataset.fresh === '1') &&
                    (!saleonly || !saleonly.checked || c.dataset.sale === '1') &&
                    (!limited || !limited.checked || c.dataset.limited === '1') &&
-                   (!instock || !instock.checked || c.dataset.stock !== 'out');
+                   (!instock || !instock.checked || c.dataset.stock !== 'out') &&
+                   (!likedOnly() || c.dataset.liked === '1');
         c.hidden = !ok; if (ok) n++;
       });
       sec.hidden = n === 0; shown += n;
@@ -295,9 +297,14 @@ FILTER_JS = r"""
     t.scrollIntoView({ block: 'center' });
   }
   window.addEventListener('hashchange', reveal);
+  window.dealsApply = apply;
   apply();
 })();
 </script>"""
+
+
+RECO_JS = open(os.path.join(TPL, "reco.js"), encoding="utf-8").read()
+FILTER_JS = FILTER_JS + "\n<script>\n" + RECO_JS + "\n</script>"
 
 
 BF_END = "2026-12-06"
