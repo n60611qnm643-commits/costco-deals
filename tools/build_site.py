@@ -122,7 +122,7 @@ def zhe(base, sale):
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;600;700;800'
-         '&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">')
+         '&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">')
 NAV = [("index.html", "本週優惠"), ("new.html", "新品推薦"), ("black-friday.html", "黑色購物節"), ("uniqlo.html", "UNIQLO 優惠")]
 PAGES = {"index.html"}  # main() 依實際產生的頁面補上
 TODAY = [None]
