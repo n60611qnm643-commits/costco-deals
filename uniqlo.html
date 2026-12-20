@@ -521,7 +521,8 @@ footer { background: var(--surface-2); border-top: 0; }
 })();
 </script>
 <script>
-// 為你推薦：依你在這台裝置上的操作推算喜好，資料只存在瀏覽器（localStorage），不會上傳。
+// 為你推薦：依你的操作推算喜好。一般網頁只存在瀏覽器（localStorage），不會上傳；
+// 在 Claude 預覽頁（artifact）裡另外存一份到你的 Claude 帳號（只有你讀得到），換裝置也接得上。
 // 訊號：♡ 收藏 +5、✕ 沒興趣 −6、點官網／原文 +2、放大看圖 +1、搜尋關鍵字 +1.5、點分類 +0.7；30 天半衰期。
 (() => {
   const KEY = 'dealsnote.prefs.v1', HALF_LIFE_DAYS = 30, MAX_EVENTS = 400;
@@ -532,7 +533,9 @@ footer { background: var(--surface-2); border-top: 0; }
 
   let store = { events: [], liked: {}, disliked: {} };
   try { store = Object.assign(store, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* 無痕模式等：當成沒有紀錄 */ }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* 存不了就只在這次瀏覽有效 */ } };
+  let cloudPush = null, cloudOn = false;
+  const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* 存不了就只在這次瀏覽有效 */ } };
+  const save = () => { store.savedAt = Date.now(); saveLocal(); if (cloudPush) cloudPush(); };
 
   function tokens(text) {
     const out = new Set();
@@ -646,7 +649,8 @@ footer { background: var(--surface-2); border-top: 0; }
     if (p.n < 1) {
       strip.innerHTML = '<div class="reco-head"><h2 class="strip-title">為你推薦</h2></div>'
         + '<p class="reco-hint">在喜歡的商品按 <b>♡</b>、不喜歡的按 <b>✕</b>，或直接點進官網、放大看圖、搜尋，'
-        + '這裡就會依你的習慣推算你可能有興趣的商品。喜好只存在這台裝置的瀏覽器，不會上傳。</p>';
+        + '這裡就會依你的習慣推算你可能有興趣的商品。'
+        + (cloudOn ? '喜好會存在你的 Claude 帳號，只有你看得到，換裝置也接得上。</p>' : '喜好只存在這台裝置的瀏覽器，不會上傳。</p>');
       return;
     }
     const scored = cards.filter(c => !store.liked[c.dataset.key] && !store.disliked[c.dataset.key] && !c.classList.contains('out'))
@@ -678,7 +682,7 @@ footer { background: var(--surface-2); border-top: 0; }
     const t = ev.target instanceof Element ? ev.target : null;
     if (!t) return;
     if (t.closest('.reco-reset')) {
-      if (confirm('清除這台裝置上的收藏與喜好紀錄？')) { store = { events: [], liked: {}, disliked: {} }; save(); render(); window.dealsApply && window.dealsApply(); }
+      if (confirm(cloudOn ? '清除你的收藏與喜好紀錄？（所有裝置都會一起清除）' : '清除這台裝置上的收藏與喜好紀錄？')) { store = { events: [], liked: {}, disliked: {} }; save(); render(); window.dealsApply && window.dealsApply(); }
       return;
     }
     const card = t.closest('main .card');
@@ -710,6 +714,38 @@ footer { background: var(--surface-2); border-top: 0; }
   });
 
   render();
+
+  // ---- Claude 預覽頁：喜好同步到你的帳號（data/users/<你的 id>/prefs，只有你讀寫得到） ----
+  if (window.claude && typeof window.claude.use === 'function') (async () => {
+    try {
+      const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+      if (!db || !user) return;
+      const uid = await user.id();
+      if (!uid) return;
+      const ref = db.doc('data/users/' + uid + '/prefs');
+      let busy = false, again = false, timer = null;
+      const push = async () => {
+        if (busy) { again = true; return; }
+        busy = true;
+        try { await ref.set({ json: JSON.stringify(store), savedAt: store.savedAt || Date.now() }); } catch (e) { /* 下次存檔再試 */ }
+        busy = false;
+        if (again) { again = false; push(); }
+      };
+      const snap = await ref.get();
+      if (snap.metadata && snap.metadata.fromCache) return;  // 讀不到最新的雲端資料就先不動，避免蓋掉
+      const remote = snap.exists ? JSON.parse(snap.data().json || '{}') : null;
+      cloudOn = true;
+      cloudPush = () => { clearTimeout(timer); timer = setTimeout(push, 1500); };
+      if (remote && (remote.savedAt || 0) > (store.savedAt || 0)) {
+        store = Object.assign({ events: [], liked: {}, disliked: {} }, remote);
+        saveLocal();
+        window.dealsApply && window.dealsApply();
+      } else if (remote ? (store.savedAt || 0) > (remote.savedAt || 0) : (store.events.length || Object.keys(store.liked).length || Object.keys(store.disliked).length)) {
+        push();
+      }
+      render();
+    } catch (e) { /* 雲端不可用時只用這台裝置的紀錄 */ }
+  })();
 })();
 
 </script>
