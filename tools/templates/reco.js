@@ -2,7 +2,11 @@
 // 在 Claude 預覽頁（artifact）裡另外存一份到你的 Claude 帳號（只有你讀得到），換裝置也接得上。
 // 訊號：♡ 收藏 +5、✕ 沒興趣 −6、點官網／原文 +2、放大看圖 +1、搜尋關鍵字 +1.5、點分類 +0.7；30 天半衰期。
 (() => {
-  const KEY = 'dealsnote.prefs.v1', HALF_LIFE_DAYS = 30, MAX_EVENTS = 400;
+  // 好市多（本週優惠、新品、黑五）與 UNIQLO 的喜好分開存，互不影響推薦
+  const UQ = /uniqlo\.html$/.test(location.pathname) || !!document.querySelector('main .card.uq');
+  const BASE_KEY = 'dealsnote.prefs.v1', KEY = UQ ? 'dealsnote.prefs.uniqlo.v1' : BASE_KEY;
+  const CLOUD_DOC = UQ ? 'prefs-uniqlo' : 'prefs';
+  const HALF_LIFE_DAYS = 30, MAX_EVENTS = 400;
   const W = { like: 5, dislike: -6, click: 2, zoom: 1, search: 1.5, chip: 0.7 };
   const STOP = new Set(['公克', '公斤', '毫升', '公升', '入組', '件組', '組合', '包裝', '規格', '長袖', '短袖', 'the', 'and', 'with', 'pack']);
   const cards = [...document.querySelectorAll('main .card')];
@@ -10,6 +14,15 @@
 
   let store = { events: [], liked: {}, disliked: {} };
   try { store = Object.assign(store, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { /* 無痕模式等：當成沒有紀錄 */ }
+  // 以前兩邊共用一份：第一次開 UNIQLO 頁時，把屬於這頁商品的紀錄搬過來，並從好市多那份移除
+  function splitFrom(shared, ids) {
+    const mine = { events: [], liked: {}, disliked: {} };
+    if (!shared) return [mine, null];
+    const rest = Object.assign({}, shared, { events: [], liked: Object.assign({}, shared.liked), disliked: Object.assign({}, shared.disliked) });
+    for (const ev of shared.events || []) (ev.id && ids.has(ev.id) ? mine.events : rest.events).push(ev);
+    for (const m of ['liked', 'disliked']) for (const id of Object.keys(shared[m] || {})) if (ids.has(id)) { mine[m][id] = shared[m][id]; delete rest[m][id]; }
+    return [mine, rest];
+  }
   let cloudPush = null, cloudOn = false;
   const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* 存不了就只在這次瀏覽有效 */ } };
   const save = () => { store.savedAt = Date.now(); saveLocal(); if (cloudPush) cloudPush(); };
@@ -40,6 +53,17 @@
     return { id, anchor: card.id, cat, name, price, zhe, img: img ? img.getAttribute('src') : '', page: location.pathname.split('/').pop() || 'index.html' };
   }
   cards.forEach(info);
+  const pageIds = new Set(cards.map(c => c.dataset.key));
+  if (UQ) try {
+    if (!localStorage.getItem(KEY) && localStorage.getItem(BASE_KEY)) {
+      const [mine, rest] = splitFrom(JSON.parse(localStorage.getItem(BASE_KEY)), pageIds);
+      if (mine.events.length || Object.keys(mine.liked).length || Object.keys(mine.disliked).length) {
+        store = mine; store.savedAt = Date.now();
+        localStorage.setItem(KEY, JSON.stringify(store));
+        rest.savedAt = Date.now(); localStorage.setItem(BASE_KEY, JSON.stringify(rest));
+      }
+    }
+  } catch (e) { /* 搬不了就從空白開始 */ }
 
   function record(k, card, extra) {
     const ev = Object.assign({ k, t: Date.now() }, extra || {});
@@ -126,7 +150,7 @@
     if (p.n < 1) {
       strip.innerHTML = '<div class="reco-head"><h2 class="strip-title">為你推薦</h2></div>'
         + '<p class="reco-hint">在喜歡的商品按 <b>♡</b>、不喜歡的按 <b>✕</b>，或直接點進官網、放大看圖、搜尋，'
-        + '這裡就會依你的習慣推算你可能有興趣的商品。'
+        + '這裡就會依你的習慣推算你可能有興趣的商品（' + (UQ ? 'UNIQLO 與好市多的喜好分開計算' : '好市多與 UNIQLO 的喜好分開計算') + '）。'
         + (cloudOn ? '喜好會存在你的 Claude 帳號，只有你看得到，換裝置也接得上。</p>' : '喜好只存在這台裝置的瀏覽器，不會上傳。</p>');
       return;
     }
@@ -159,7 +183,7 @@
     const t = ev.target instanceof Element ? ev.target : null;
     if (!t) return;
     if (t.closest('.reco-reset')) {
-      if (confirm(cloudOn ? '清除你的收藏與喜好紀錄？（所有裝置都會一起清除）' : '清除這台裝置上的收藏與喜好紀錄？')) { store = { events: [], liked: {}, disliked: {} }; save(); render(); window.dealsApply && window.dealsApply(); }
+      if (confirm((cloudOn ? '清除你在' : '清除這台裝置上') + (UQ ? ' UNIQLO ' : '好市多') + '的收藏與喜好紀錄？' + (cloudOn ? '（所有裝置都會一起清除）' : ''))) { store = { events: [], liked: {}, disliked: {} }; save(); render(); window.dealsApply && window.dealsApply(); }
       return;
     }
     const card = t.closest('main .card');
@@ -199,7 +223,7 @@
       if (!db || !user) return;
       const uid = await user.id();
       if (!uid) return;
-      const ref = db.doc('data/users/' + uid + '/prefs');
+      const ref = db.doc('data/users/' + uid + '/' + CLOUD_DOC);
       let busy = false, again = false, timer = null;
       const push = async () => {
         if (busy) { again = true; return; }
@@ -210,7 +234,20 @@
       };
       const snap = await ref.get();
       if (snap.metadata && snap.metadata.fromCache) return;  // 讀不到最新的雲端資料就先不動，避免蓋掉
-      const remote = snap.exists ? JSON.parse(snap.data().json || '{}') : null;
+      let remote = snap.exists ? JSON.parse(snap.data().json || '{}') : null;
+      if (UQ && !remote) {  // 雲端也一樣：第一次把共用那份裡屬於 UNIQLO 的紀錄搬過來
+        const baseRef = db.doc('data/users/' + uid + '/prefs');
+        const bs = await baseRef.get();
+        if (bs.exists && !(bs.metadata && bs.metadata.fromCache)) {
+          const [mine, rest] = splitFrom(JSON.parse(bs.data().json || '{}'), pageIds);
+          if (mine.events.length || Object.keys(mine.liked).length || Object.keys(mine.disliked).length) {
+            mine.savedAt = Date.now(); remote = mine;
+            await ref.set({ json: JSON.stringify(mine), savedAt: mine.savedAt });
+            rest.savedAt = Date.now();
+            await baseRef.set({ json: JSON.stringify(rest), savedAt: rest.savedAt });
+          }
+        }
+      }
       cloudOn = true;
       cloudPush = () => { clearTimeout(timer); timer = setTimeout(push, 1500); };
       if (remote && (remote.savedAt || 0) > (store.savedAt || 0)) {
