@@ -1,59 +1,60 @@
-/* 版面概念：精品型錄。暖白紙底、細線分隔、襯線標題；
-   每張卡片最醒目的是「優惠價」與下方的「優惠期間」，其餘資訊退成灰階小字。 */
+/* 版面概念：現代電商。純白底、淺灰商品圖底、無襯線粗體標題；
+   每張卡片最醒目的是「優惠價」（墨黑粗體）與折扣（紅色），其次是「優惠期間」，其餘資訊退成灰階小字。 */
 :root {
-  --bg: #f5f3ee;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #efece5;
-  --pic: #f4f2ed;
-  --ink: #1d1c1a;
-  --ink-2: #3b3934;
-  --muted: #77736b;
-  --line: #e3dfd6;
-  --line-2: #d3cec2;
-  --accent: #b3122e;        /* 價格 */
-  --accent-soft: #f8e6e8;
-  --gold: #9a7a3c;          /* 細節點綴 */
-  --when: #1d1c1a;          /* 優惠期間 */
-  --when-bg: #f3ecdc;
-  --online: #234a7a;
-  --online-soft: #e6edf6;
-  --store: #a2512a;
-  --store-soft: #f6e9e1;
-  --new: #2f6b4f;
-  --new-soft: #e3f0e8;
+  --surface-2: #f5f5f7;
+  --pic: #f5f5f7;
+  --ink: #1d1d1f;
+  --ink-2: #424245;
+  --muted: #6e6e73;
+  --line: #e8e8ed;
+  --line-2: #d2d2d7;
+  --accent: #d70015;        /* 折扣、急迫 */
+  --accent-soft: #fdecee;
+  --gold: #1d1d1f;          /* 細節點綴（改為墨黑） */
+  --price: #1d1d1f;         /* 優惠價 */
+  --when: #1d1d1f;          /* 優惠期間 */
+  --when-bg: #f5f5f7;
+  --online: #0066cc;
+  --online-soft: #e8f1fb;
+  --store: #b64400;
+  --store-soft: #fbeee6;
+  --new: #1d7a46;
+  --new-soft: #e6f4ec;
   --save: var(--accent);
-  --sun: #f3ecdc; --sun-ink: #1d1c1a;
-  --tag-hl: #f3ecdc; --tag-hl-ink: #5e4a1c;
-  --ok: #2f6b4f; --ok-soft: #e3f0e8;
-  --warn: #8a5a12; --warn-soft: #f6ecd8;
-  --bad: #a3261c; --bad-soft: #f7e4e1;
-  --c0: #a2512a; --c1: #9a7a3c; --c2: #2f6b62; --c3: #234a7a; --c4: #8d3b5c; --c5: #5a4c8a; --c6: #3d5a73; --c7: #55702e;
-  --shadow: 0 1px 2px rgba(29, 28, 26, .04), 0 2px 10px -4px rgba(29, 28, 26, .08);
-  --shadow-hover: 0 2px 4px rgba(29, 28, 26, .05), 0 16px 32px -16px rgba(29, 28, 26, .28);
-  --font: "Noto Sans TC", -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --sun: #f5f5f7; --sun-ink: #1d1d1f;
+  --tag-hl: #f5f5f7; --tag-hl-ink: #1d1d1f;
+  --ok: #1d7a46; --ok-soft: #e6f4ec;
+  --warn: #9a5b00; --warn-soft: #fdf3e1;
+  --bad: #d70015; --bad-soft: #fdecee;
+  --c0: #b64400; --c1: #9a5b00; --c2: #00796b; --c3: #0066cc; --c4: #b0306a; --c5: #6a4bc4; --c6: #3d5a73; --c7: #4f7a1e;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .04);
+  --shadow-hover: 0 12px 32px -12px rgba(0, 0, 0, .22);
+  --font: "Inter", "Noto Sans TC", -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-serif: "Inter", "Noto Sans TC", -apple-system, "PingFang TC", sans-serif;
   --font-num: "Inter", "Noto Sans TC", -apple-system, sans-serif;
-  --radius: 14px;
+  --radius: 18px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #141413; --surface: #1d1c1b; --surface-2: #262523; --pic: #f1efea; --ink: #f1eee8; --ink-2: #d6d2ca; --muted: #a29d93;
-    --line: #2f2e2b; --line-2: #403e3a; --accent: #ff7a86; --accent-soft: #3a1d21; --gold: #d2b072; --when: #f1eee8; --when-bg: #332c1f;
-    --online: #9cbbe6; --online-soft: #1c2736; --store: #e59a72; --store-soft: #35231a; --new: #8fd0ad; --new-soft: #1b2e24;
-    --sun: #332c1f; --sun-ink: #f1eee8; --tag-hl: #332c1f; --tag-hl-ink: #e8d3a2;
-    --ok: #8fd0ad; --ok-soft: #1b2e24; --warn: #e8b766; --warn-soft: #33281a; --bad: #ff8b80; --bad-soft: #3a1d1a;
-    --c0: #e59a72; --c1: #d2b072; --c2: #7fc9bd; --c3: #9cbbe6; --c4: #e39abb; --c5: #b3a6ea; --c6: #9dbbd3; --c7: #b1cf86;
-    --shadow: 0 1px 2px rgba(0,0,0,.3); --shadow-hover: 0 16px 32px -16px rgba(0,0,0,.7); color-scheme: dark;
+    --bg: #000000; --surface: #161617; --surface-2: #1d1d1f; --pic: #f5f5f7; --ink: #f5f5f7; --ink-2: #d2d2d7; --muted: #a1a1a6;
+    --line: #2c2c2e; --line-2: #3a3a3c; --accent: #ff5a5f; --accent-soft: #3a1416; --gold: #f5f5f7; --price: #f5f5f7; --when: #f5f5f7; --when-bg: #1d1d1f;
+    --online: #4da3ff; --online-soft: #0f2238; --store: #ff9a5c; --store-soft: #34200f; --new: #5fd394; --new-soft: #10291b;
+    --sun: #1d1d1f; --sun-ink: #f5f5f7; --tag-hl: #1d1d1f; --tag-hl-ink: #f5f5f7;
+    --ok: #5fd394; --ok-soft: #10291b; --warn: #ffc56b; --warn-soft: #33260f; --bad: #ff5a5f; --bad-soft: #3a1416;
+    --c0: #ff9a5c; --c1: #ffc56b; --c2: #5fd3c4; --c3: #4da3ff; --c4: #ff7fb5; --c5: #b39dff; --c6: #9dbbd3; --c7: #a6d96a;
+    --shadow: 0 1px 2px rgba(0,0,0,.3); --shadow-hover: 0 16px 32px -16px rgba(0,0,0,.8); color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #141413; --surface: #1d1c1b; --surface-2: #262523; --pic: #f1efea; --ink: #f1eee8; --ink-2: #d6d2ca; --muted: #a29d93;
-  --line: #2f2e2b; --line-2: #403e3a; --accent: #ff7a86; --accent-soft: #3a1d21; --gold: #d2b072; --when: #f1eee8; --when-bg: #332c1f;
-  --online: #9cbbe6; --online-soft: #1c2736; --store: #e59a72; --store-soft: #35231a; --new: #8fd0ad; --new-soft: #1b2e24;
-  --sun: #332c1f; --sun-ink: #f1eee8; --tag-hl: #332c1f; --tag-hl-ink: #e8d3a2;
-  --ok: #8fd0ad; --ok-soft: #1b2e24; --warn: #e8b766; --warn-soft: #33281a; --bad: #ff8b80; --bad-soft: #3a1d1a;
-  --c0: #e59a72; --c1: #d2b072; --c2: #7fc9bd; --c3: #9cbbe6; --c4: #e39abb; --c5: #b3a6ea; --c6: #9dbbd3; --c7: #b1cf86;
-  --shadow: 0 1px 2px rgba(0,0,0,.3); --shadow-hover: 0 16px 32px -16px rgba(0,0,0,.7); color-scheme: dark;
+  --bg: #000000; --surface: #161617; --surface-2: #1d1d1f; --pic: #f5f5f7; --ink: #f5f5f7; --ink-2: #d2d2d7; --muted: #a1a1a6;
+    --line: #2c2c2e; --line-2: #3a3a3c; --accent: #ff5a5f; --accent-soft: #3a1416; --gold: #f5f5f7; --price: #f5f5f7; --when: #f5f5f7; --when-bg: #1d1d1f;
+    --online: #4da3ff; --online-soft: #0f2238; --store: #ff9a5c; --store-soft: #34200f; --new: #5fd394; --new-soft: #10291b;
+    --sun: #1d1d1f; --sun-ink: #f5f5f7; --tag-hl: #1d1d1f; --tag-hl-ink: #f5f5f7;
+    --ok: #5fd394; --ok-soft: #10291b; --warn: #ffc56b; --warn-soft: #33260f; --bad: #ff5a5f; --bad-soft: #3a1416;
+    --c0: #ff9a5c; --c1: #ffc56b; --c2: #5fd3c4; --c3: #4da3ff; --c4: #ff7fb5; --c5: #b39dff; --c6: #9dbbd3; --c7: #a6d96a;
+    --shadow: 0 1px 2px rgba(0,0,0,.3); --shadow-hover: 0 16px 32px -16px rgba(0,0,0,.8); color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -315,3 +316,87 @@ footer p { margin: 6px 0; max-width: 85ch; }
 .card.noped:hover { opacity: 1; }
 .check b.liked-n { font-weight: 500; color: var(--accent); }
 @media (max-width: 640px) { .card .fav button { width: 30px; height: 30px; font-size: 14px; } }
+
+/* ===== 現代電商風（覆寫） ===== */
+body { font-size: 15px; letter-spacing: -.003em; }
+.sitenav { background: color-mix(in srgb, var(--bg) 82%, transparent); color: var(--ink); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(1.8) blur(20px); -webkit-backdrop-filter: saturate(1.8) blur(20px); }
+.sitenav .brand { color: var(--ink); font-weight: 800; letter-spacing: -.01em; font-size: 17px; }
+.sitenav a.tab { color: var(--muted); font-size: 13.5px; }
+.sitenav a.tab:hover { color: var(--ink); }
+.sitenav a.tab[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+.hero { border-bottom: 0; }
+.hero-in { padding-block: 56px 28px; }
+.eyebrow { color: var(--muted); letter-spacing: .08em; font-weight: 600; font-size: 13px; }
+.hero h1 { font-weight: 800; letter-spacing: -.025em; font-size: clamp(36px, 6vw, 64px); line-height: 1.05; }
+.hero h1 .period { font-weight: 500; color: var(--muted); letter-spacing: -.01em; }
+.burst { color: var(--muted); letter-spacing: 0; }
+.burst .num { color: var(--ink); font-weight: 700; letter-spacing: -.05em; }
+.stats { border: 0; background: var(--surface-2); border-radius: var(--radius); }
+.stat { border-left: 1px solid color-mix(in srgb, var(--line-2) 60%, transparent); padding: 18px 22px; }
+.stat b { font-weight: 700; font-size: 30px; }
+.stat.online b, .stat.store b { color: var(--ink); }
+.strip-title, section.cat h2 { font-weight: 800; letter-spacing: -.02em; }
+.strip-title { font-size: 24px; margin: 44px 0 16px; }
+.strip-title::after { display: none; }
+section.cat { padding-top: 56px; }
+section.cat h2 { font-size: 28px; margin-bottom: 20px; }
+section.cat h2::before { display: none; }
+.hot { border: 0; background: transparent; border-radius: 0; }
+.hot:hover { box-shadow: none; transform: none; }
+.hot img { border-radius: var(--radius); transition: transform .3s ease; }
+.hot:hover img { transform: scale(1.03); }
+.hot-zhe { background: var(--accent); border-radius: 999px; padding: 1px 10px; }
+.hot-name { padding: 12px 2px 0; color: var(--ink); font-weight: 500; }
+.hot-price { padding: 2px 2px 8px; color: var(--price); font-size: 20px; }
+.promo { border: 0; background: var(--surface-2); }
+.promo .when { background: var(--surface); }
+.toolbar { background: color-mix(in srgb, var(--bg) 88%, transparent); top: 49px; }
+.search { border-radius: 999px; background: var(--surface-2); border-color: transparent; padding: 11px 20px; }
+.search:focus { background: var(--surface); border-color: var(--ink); }
+.seg { border-radius: 999px; }
+.seg button { border-radius: 999px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); box-shadow: none; }
+.chips a { background: var(--surface-2); border-color: transparent; color: var(--ink); }
+.chips a:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chips a:hover b { color: inherit; }
+.grid { gap: 28px 20px; }
+.card { border: 0; border-radius: 0; background: transparent; overflow: visible; }
+.card:hover { box-shadow: none; transform: none; }
+.card .pic { border-radius: var(--radius); }
+.card .pic img { transition: transform .35s ease; }
+.card:hover .pic img { transform: scale(1.04); }
+.card .pic .ch { border-radius: 999px; box-shadow: none; background: color-mix(in srgb, var(--surface) 92%, transparent); }
+.card .pic .off { border-radius: 999px; }
+.zhe { border-radius: 999px; padding: 2px 10px; }
+.card .body { padding: 14px 2px 4px; gap: 6px; }
+.card .name { font-weight: 600; font-size: 15px; line-height: 1.45; }
+.tag .now { color: var(--price); font-weight: 700; font-size: 26px; letter-spacing: -.03em; }
+.summary-line .from, td.price { color: var(--price); }
+.tag .less { border-radius: 999px; padding: 0 8px; }
+.when-row { background: transparent; padding: 0; border-radius: 0; gap: 6px; }
+.when-row.soft { background: transparent; }
+.when-row.urgent { background: transparent; }
+.when-row b { font-weight: 600; }
+.card .foot { border-top: 0; padding-top: 6px; }
+.card .foot a { color: var(--online); }
+.pill { border-radius: 999px; }
+.card .fav button { border: 0; box-shadow: 0 1px 4px rgba(0,0,0,.12); background: var(--surface); }
+.bf-banner { border-radius: var(--radius); }
+.bf-banner b { font-weight: 800; letter-spacing: -.01em; }
+.new-banner { background: #f5f5f7; color: var(--ink); }
+.new-banner b, .new-banner b .num { color: #1d1d1f; }
+.new-banner span:not(.bf-tag):not(.num) { color: #6e6e73; }
+.new-banner i { background: #1d1d1f; color: #fff; }
+.new-banner .bf-tag { color: #1d7a46; }
+.uq-banner { background: #f5f5f7; border: 0; }
+.reco-hint { border-style: solid; border-color: transparent; background: var(--surface-2); }
+.hot-why { padding: 0 2px 8px; color: var(--muted); }
+footer { background: var(--surface-2); border-top: 0; }
+@media (max-width: 640px) {
+  .grid { gap: 22px 12px; }
+  .card .body { padding: 10px 0 2px; }
+  .tag .now { font-size: 21px; }
+  .hero-in { padding-block: 32px 18px; }
+  section.cat h2 { font-size: 22px; }
+  .toolbar { top: 0; }
+}

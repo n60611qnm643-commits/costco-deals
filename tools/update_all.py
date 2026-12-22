@@ -2,7 +2,7 @@
 """每週更新流程：封存目前首頁 → 抓官網 → 抓今購 → 重建 index.html → 檢查。
 
 用法：python3 tools/update_all.py [--skip-daybuy] [--work DIR]
-排程（.github/workflows/weekly-update.yml）每週一呼叫這支，再把結果開成 PR，等 Yan 合併才上線。
+排程（.github/workflows/weekly-update.yml）每週一、週六中午呼叫這支，再把結果開成 PR，等 Yan 合併才上線。
 """
 import argparse
 import datetime as dt

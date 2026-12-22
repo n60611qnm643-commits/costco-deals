@@ -122,7 +122,7 @@ def zhe(base, sale):
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;600;700;800'
-         '&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">')
+         '&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">')
 NAV = [("index.html", "本週優惠"), ("new.html", "新品推薦"), ("black-friday.html", "黑色購物節"), ("uniqlo.html", "UNIQLO 優惠")]
 PAGES = {"index.html"}  # main() 依實際產生的頁面補上
 TODAY = [None]
@@ -871,6 +871,11 @@ def main():
         bf_out = os.path.join(os.path.dirname(a.out), "black-friday.html")
         open(bf_out, "w", encoding="utf-8").write(build_bf(bf_days, a.today, site, load_data(weekly)))
         print(f"wrote {bf_out}", file=sys.stderr)
+    else:
+        bf_out = os.path.join(os.path.dirname(a.out), "black-friday.html")
+        if os.path.exists(bf_out):  # 活動已結束：舊頁沒有連結又含過期品項，移除
+            os.remove(bf_out)
+            print(f"removed {bf_out}（黑色購物節已無有效資料）", file=sys.stderr)
     print(f"wrote {a.out} from {os.path.relpath(weekly, ROOT)} + {[os.path.relpath(x, ROOT) for x in daybuy]}", file=sys.stderr)
 
 
