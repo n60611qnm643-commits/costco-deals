@@ -88,7 +88,8 @@ def save_photo(url, full_path, thumb_path, full_size=1600, quality=85, crop=None
     """存原圖（最長邊 full_size）與 480px 縮圖。url 可以是網址或本機圖檔（PDF 取出的照片）。
     crop＝(左, 上, 右, 下) 比例 0–1，只保留價牌那一塊。"""
     if os.path.isfile(url):
-        raw = open(url, "rb").read()
+        with open(url, "rb") as f:
+            raw = f.read()
     else:
         _, raw = fetch(urllib.parse.quote(url, safe=":/%?=&"))
     im = Image.open(io.BytesIO(raw))
@@ -293,7 +294,8 @@ def write_record(out):
 
 def pdf_meta(pdf_path, note, offset=0):
     """PDF 檔名、SHA256、大小、頁數（PDF 本身不進 repo）。"""
-    data = open(pdf_path, "rb").read()
+    with open(pdf_path, "rb") as f:
+        data = f.read()
     pages = None
     try:
         info = subprocess.run(["pdfinfo", pdf_path], capture_output=True, text=True).stdout

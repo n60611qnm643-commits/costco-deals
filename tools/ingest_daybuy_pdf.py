@@ -46,7 +46,8 @@ def pdf_to_page_elements(pdf, work):
     os.makedirs(work, exist_ok=True)
     subprocess.run(["pdftohtml", "-xml", "-q", "-nodrm", "-zoom", "1", pdf, os.path.join(work, "p")],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    raw = open(os.path.join(work, "p.xml"), encoding="utf-8", errors="replace").read()
+    with open(os.path.join(work, "p.xml"), encoding="utf-8", errors="replace") as f:
+        raw = f.read()
     raw = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", raw)
     raw = re.sub(r"<!DOCTYPE[^>]*>", "", raw)
     root = ET.fromstring(raw)
@@ -93,7 +94,8 @@ def lines_of(els):
 
 
 def file_sha(path):
-    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
 
 
 def pdfs_to_nodes(pdfs, work):

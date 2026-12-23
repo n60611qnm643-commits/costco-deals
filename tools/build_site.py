@@ -647,12 +647,14 @@ def inherit_ends(days):
     for day in sorted(days, key=lambda x: x["observed_on"]):
         items = []
         for x in day["items"]:
-            prev = latest.get(x["item_no"])
+            prev, prev_day = latest.get(x["item_no"], (None, None))
             if (prev and not x.get("ends_on") and prev.get("ends_on") and day.get("human_verified") is False
                     and not x.get("human_verified")):
                 x = dict(x, ends_on=prev["ends_on"],
-                         date_note=f"截止日沿用 {md(prev['observed_on'])} 目擊時人工核對的價牌；本次照片尚未核對。")
-            latest[x["item_no"]] = x
+                         date_note=f"截止日沿用 {md(prev_day)} 目擊時人工核對的價牌；本次照片尚未核對。")
+            else:  # 沿用的截止日仍記成原本那次目擊讀到的
+                prev_day = day["observed_on"]
+            latest[x["item_no"]] = (x, prev_day)
             items.append(x)
         day["items"] = items
 

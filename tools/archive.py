@@ -45,7 +45,8 @@ def latest_week(root=ROOT):
 def week_end(ws, root=ROOT):
     p = os.path.join(root, "data", f"weekly-{ws}.json")
     if os.path.exists(p):
-        we = json.load(open(p, encoding="utf-8")).get("week_end")
+        with open(p, encoding="utf-8") as f:
+            we = json.load(f).get("week_end")
         if we:
             return we
     return (dt.date.fromisoformat(ws) + dt.timedelta(days=6)).isoformat()
@@ -80,7 +81,8 @@ def archive(root=ROOT, dry_run=False, log=print):
     if not os.path.exists(index):
         log("沒有 index.html，略過封存")
         return None
-    html = open(index, encoding="utf-8").read()
+    with open(index, encoding="utf-8") as f:
+        html = f.read()
     ws, new_ws = page_week(html), latest_week(root)
     if not ws:
         log("目前頁面找不到週起日（頁尾沒有 data/weekly-*.json 連結），略過封存")
@@ -97,9 +99,13 @@ def archive(root=ROOT, dry_run=False, log=print):
     if dry_run:
         log(f"會封存 {name}：{label}")
         return name
-    open(os.path.join(root, name), "w", encoding="utf-8").write(to_archive(html, ws, we))
+    with open(os.path.join(root, name), "w", encoding="utf-8") as f:
+        f.write(to_archive(html, ws, we))
     site_path = os.path.join(root, "data", "site.json")
-    site = json.load(open(site_path, encoding="utf-8")) if os.path.exists(site_path) else {}
+    site = {}
+    if os.path.exists(site_path):
+        with open(site_path, encoding="utf-8") as f:
+            site = json.load(f)
     arch = [a for a in site.get("archives", []) if a.get("href") != name]
     arch.insert(0, {"href": name, "label": label, "week_start": ws, "week_end": we})
     site["archives"] = sorted(arch, key=lambda a: a.get("week_start") or a["href"], reverse=True)
