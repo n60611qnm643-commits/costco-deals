@@ -20,11 +20,13 @@ import urllib.request
 
 from PIL import Image
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from scrape_costco import UA, polite_wait  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TZ = dt.timezone(dt.timedelta(hours=8))
 API = "https://d.uniqlo.com/tw/p/search/products/by-category"
 SITE = "https://www.uniqlo.com/tw"
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
 GENDERS = [("women", "女裝"), ("men", "男裝"), ("kids", "童裝"), ("baby", "嬰幼兒")]
 KINDS = [("limited-offers", "期間限定"), ("sale", "特價商品")]
 
@@ -49,9 +51,9 @@ def post(body, tries=4):
     data = json.dumps(body).encode()
     for n in range(tries):
         try:
+            polite_wait(API)
             req = urllib.request.Request(API, data=data, method="POST", headers={
-                "User-Agent": UA, "Content-Type": "application/json", "Origin": "https://www.uniqlo.com",
-                "Referer": "https://www.uniqlo.com/tw/zh_TW/"})
+                "User-Agent": UA, "Content-Type": "application/json"})
             with urllib.request.urlopen(req, timeout=40) as r:
                 d = json.load(r)
             if not d.get("success"):
@@ -75,7 +77,6 @@ def section(code, limit):
         if len(out) >= min(r.get("productSum") or 0, limit) or not r.get("productList"):
             return out[:limit]
         page += 1
-        time.sleep(0.5)
 
 
 def cloth_type(name, cats):
@@ -98,6 +99,7 @@ def save_thumb(url, path):
     if os.path.exists(path):
         return True
     try:
+        polite_wait(url)
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=40) as r:
             im = Image.open(io.BytesIO(r.read())).convert("RGB")
@@ -164,7 +166,6 @@ def main():
                     "source_url": f"{SITE}/zh_TW/product-detail.html?productCode={key}",
                     "section": code,
                 }
-            time.sleep(0.5)
     out = {
         "source": "UNIQLO 台灣官網 期間限定／特價商品",
         "listing_urls": [f"{SITE}/zh_TW/c/feature-{k}-{g}.html" for k, _ in KINDS for g, _ in GENDERS],

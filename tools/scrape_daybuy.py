@@ -81,7 +81,6 @@ def observed_date(title, fallback):
 def guess_category(code, name, cache):
     if code not in cache:
         cache[code] = classify(name, api_category(code), code=code)
-        time.sleep(0.2)
     return cache[code]
 
 

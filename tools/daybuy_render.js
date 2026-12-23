@@ -5,8 +5,8 @@ const fs = require('fs');
 (async () => {
   const [url, out, pdf] = process.argv.slice(2);
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 1280, height: 1600 },
-    userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36' });
+  // 老實表明是自動程式，不偽裝成瀏覽器
+  const p = await b.newPage({ viewport: { width: 1280, height: 1600 }, userAgent: 'costco-deals-updater/1.0' });
   await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 120000 });
   await p.waitForTimeout(6000);
   const info = await p.evaluate(() => {
