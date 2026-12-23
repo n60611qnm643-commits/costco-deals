@@ -98,7 +98,8 @@ def main():
     for d in sorted(recent, key=lambda x: x["observed_on"]):
         for x in d["items"]:
             prev = latest_rec.get(x["item_no"])
-            if prev and not x.get("ends_on") and prev.get("ends_on") and d.get("human_verified") is False:
+            if (prev and not x.get("ends_on") and prev.get("ends_on") and d.get("human_verified") is False
+                    and not x.get("human_verified")):  # 單項已核對、價牌看不清楚的不沿用
                 x = dict(x, ends_on=prev["ends_on"])
             latest_rec[x["item_no"]] = x  # 同貨號以最新一天為準
     new_files = dated("new-*.json")

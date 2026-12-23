@@ -640,6 +640,23 @@ def build_uniqlo(ud, today):
     return head + "".join(body) + tail
 
 
+def inherit_ends(days):
+    """還沒人工核對的目擊沒有截止日時，沿用同貨號上一次目擊的價牌截止日（規則與 check_site 一致）。
+    days 依目擊日排序處理，直接改 items；只沿用照片上讀到的日期，不推定。"""
+    latest = {}
+    for day in sorted(days, key=lambda x: x["observed_on"]):
+        items = []
+        for x in day["items"]:
+            prev = latest.get(x["item_no"])
+            if (prev and not x.get("ends_on") and prev.get("ends_on") and day.get("human_verified") is False
+                    and not x.get("human_verified")):
+                x = dict(x, ends_on=prev["ends_on"],
+                         date_note=f"截止日沿用 {md(prev['observed_on'])} 目擊時人工核對的價牌；本次照片尚未核對。")
+            latest[x["item_no"]] = x
+            items.append(x)
+        day["items"] = items
+
+
 def load_data(path):
     """讀資料檔並在建站時修正分類（人工指定、仍為「其他」者再判斷一次）。"""
     d = json.load(open(path, encoding="utf-8"))
@@ -657,6 +674,10 @@ def build(weekly_path, daybuy_paths, today, site):
     if isinstance(daybuy_paths, str):
         daybuy_paths = [daybuy_paths]
     all_days = [(load_data(p), p) for p in (daybuy_paths or [])]
+    # 跟 check_site 一樣看最近 12 篇目擊，沿用先前人工核對讀到的截止日
+    history = [load_data(p) for p in sorted(glob.glob(os.path.join(ROOT, "data", "daybuy-*.json")))[-12:]
+               if p not in (daybuy_paths or [])]
+    inherit_ends(history + [x for x, _ in all_days])
     # 黑五等活動目擊另外放到專頁，首頁只放一般賣場目擊
     bf = [x for x, _ in all_days if x.get("event")]
     pairs = [(x, p) for x, p in all_days if not x.get("event")]
