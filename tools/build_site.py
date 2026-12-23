@@ -800,6 +800,10 @@ def build(weekly_path, daybuy_paths, today, site):
             f'收錄 {len(off)} 筆；{len(w.get("skipped", []))} 筆因需登入、多規格母商品或價格折扣不一致而略過，未收錄不代表沒有優惠。'
             f'<a href="{os.path.relpath(weekly_path, ROOT)}">查核資料與略過原因</a>'
             + (f'・<a href="{os.path.relpath(daybuy_path, ROOT)}">賣場圖片與來源紀錄</a>' if d and wh else "") + '</p>')
+    arch = " · ".join(f'<a href="{e(a["href"])}">{e(a["label"])}</a>' for a in site.get("archives", [])
+                      if os.path.exists(os.path.join(ROOT, a["href"])))
+    if arch:
+        foot += f'<p>歷史紀錄（過去期數，非目前優惠）：{arch}</p>'
     body.append(f'<footer class="wrap">{foot}</footer>')
     tail = open(os.path.join(TPL, "tail.html"), encoding="utf-8").read()
     tail = tail.replace("</body>", FILTER_JS + "\n</body>", 1)

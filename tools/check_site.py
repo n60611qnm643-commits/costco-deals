@@ -79,6 +79,19 @@ def main():
     missing = [r for r in links if not os.path.exists(os.path.join(ROOT, r))]
     check("頁面內部連結（封存頁、資料）皆存在", not missing, str(missing))
 
+    site_path = os.path.join(ROOT, "data", "site.json")
+    listed = {x["href"] for x in json.load(open(site_path, encoding="utf-8")).get("archives", [])} if os.path.exists(site_path) else set()
+    arch_files = {os.path.basename(p) for p in glob.glob(os.path.join(ROOT, "archive-*.html"))}
+    bad = sorted(arch_files ^ listed)
+    for f in sorted(arch_files):
+        t = open(os.path.join(ROOT, f), encoding="utf-8").read()
+        if 'class="archive-banner"' not in t or 'content="noindex"' not in t or "dealsnote.prefs" in t:
+            bad.append(f)
+    m = re.search(r'href="data/(weekly-\d{4}-\d{2}-\d{2}\.json)"', open(os.path.join(ROOT, "index.html"), encoding="utf-8").read())
+    stale = bool(dated("weekly-*.json")) and (not m or m.group(1) != os.path.basename(dated("weekly-*.json")[-1]))
+    check("舊期數已封存並標示為歷史紀錄", not bad and not stale and 'class="archive-banner"' not in html,
+          f"{len(arch_files)} 份封存頁" + (f"；有問題：{bad}" if bad else "") + ("；首頁不是最新一期" if stale else ""))
+
     w = json.load(open(dated("weekly-*.json")[-1], encoding="utf-8"))
     recent = [json.load(open(f, encoding="utf-8")) for f in dated("daybuy-*.json")[-12:]]
     latest_rec = {}

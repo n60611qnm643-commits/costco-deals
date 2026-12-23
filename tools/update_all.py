@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""每週更新流程：封存目前首頁 → 抓官網 → 抓今購 → 重建 index.html → 檢查。
+"""每週更新流程：抓官網 → 抓今購 → 換週時封存舊首頁 → 重建 index.html → 清圖 → 檢查。
 
 用法：python3 tools/update_all.py [--skip-daybuy] [--work DIR]
 排程（.github/workflows/weekly-update.yml）每週一、週六中午呼叫這支，再把結果開成 PR，等 Yan 合併才上線。
@@ -55,6 +55,8 @@ def main():
         with open(w, "w", encoding="utf-8") as f:
             json.dump(wd, f, ensure_ascii=False, indent=2)
             f.write("\n")
+    if run(sys.executable, "tools/archive.py"):
+        sys.exit("封存舊首頁失敗")
     if run(sys.executable, "tools/build_site.py"):
         sys.exit("產生網站失敗")
     if run(sys.executable, "tools/prune_images.py"):
