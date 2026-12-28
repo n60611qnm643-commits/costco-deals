@@ -1,6 +1,8 @@
 # 每週一、週六自動更新 Costco 優惠網站。
-# 流程：抓官網優惠＋今購最新目擊文章 → 重建 index.html → 全部檢查 PASS → 推到 update/<日期> 分支並開 PR。
+# 流程：單元測試 → 抓官網優惠＋今購最新目擊文章 → 換週時封存舊首頁 → 重建頁面 → 檢查 PASS → 推到 update/<日期> 分支並開 PR。
 # 不會直接改 main：要 Yan 看過 PR 後按 Merge，GitHub Pages 才會更新。
+# 不需要另外設定密鑰：只用 GitHub 內建的 GITHUB_TOKEN。抓取程式以 costco-deals-updater/1.0 表明身分，被擋就失敗、不繞過。
+# 今購的本機 PDF 匯入（ingest_daybuy_pdf.py）只能在自己電腦上跑，這裡用網頁擷取。
 name: Weekly Costco update
 
 on:
@@ -43,8 +45,13 @@ jobs:
           npx playwright install --with-deps chromium
           sudo apt-get install -y poppler-utils
 
+      - name: Unit tests (synthetic fixtures)
+        run: python3 -m unittest discover -s tests -v
+
       - name: Scrape, build and check
-        run: python3 tools/update_all.py --work "$RUNNER_TEMP/daybuy"
+        run: |
+          set -o pipefail
+          python3 tools/update_all.py --work "$RUNNER_TEMP/daybuy" 2>&1 | tee "$RUNNER_TEMP/update.log"
 
       - name: Commit to update branch and open PR
         env:
@@ -59,19 +66,23 @@ jobs:
           MD=$(date +"%B %-d")
           git add data/weekly-*.json images/weekly
           git commit -m "Update $MD official online deals" || true
-          git add -A data images index.html new.html black-friday.html uniqlo.html
+          git add -A data images -- '*.html'  # 含封存頁；已刪除的頁面（例如黑五頁）也一起記錄
           git commit -m "Add $MD warehouse deals from Daybuy article" || true
           if git diff --quiet origin/main..HEAD; then echo "No changes"; exit 0; fi
           git push -u origin "$BRANCH"
-          BODY=$(python3 - <<'PY'
-          import glob, json
+          BODY=$(python3 - "$RUNNER_TEMP/update.log" <<'PY'
+          import glob, json, re, sys
+          log = open(sys.argv[1], encoding="utf-8").read()
+          todo = [l for l in log.splitlines() if l.startswith(("[UNKNOWN]", "[BLOCKED]"))]
+          result = (re.findall(r"^RESULT: .*$", log, re.M) or ["RESULT: ?"])[-1]
           w = json.load(open(sorted(glob.glob("data/weekly-2*.json"))[-1]))
           d = json.load(open(sorted(glob.glob("data/daybuy-2*.json"))[-1]))
           oos = sum(i["stock_status"] == "outOfStock" for i in w["items"])
           print(f"自動每週更新（未經人工核對價牌）。\n\n"
                 f"- 官方線上優惠：{len(w['items'])} 筆，缺貨 {oos} 筆，略過 {len(w['skipped'])} 筆\n"
                 f"- 賣場目擊：{d.get('article_title')}，文章宣稱 {d.get('article_claimed_item_count')} 項，收錄 {len(d['items'])} 項\n"
-                f"- 檢查：tools/check_site.py 全部 PASS\n\n"
+                f"- 檢查：tools/check_site.py {result}\n"
+                + "".join(f"  - {l}\n" for l in todo) + "\n"
                 f"注意：{d['notice'][:600]}\n\n"
                 "合併前建議抽查幾張賣場價牌圖；確認後按 Merge 才會上線。")
           PY

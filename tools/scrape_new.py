@@ -74,7 +74,6 @@ def main():
                     im = Image.open(io.BytesIO(fetch(src)[1])).convert("RGB")
                     im.thumbnail((600, 600))
                     im.save(path, "JPEG", quality=78, optimize=True)
-                    time.sleep(0.15)
                 rel = os.path.relpath(path, ROOT)
             except Exception as ex:  # noqa: BLE001
                 print(f"  image fail {code}: {ex}", file=sys.stderr)

@@ -11,5 +11,8 @@
 - 只採用最近 14 天內的資料。
 
 ## 更新流程
-- `python3 tools/update_all.py`：官網優惠 → 官網新品 → 今購賣場新品 → UNIQLO → 今購目擊 → 建站 → 清圖 → 檢查。
-- 檢查 `python3 tools/check_site.py` 要 RESULT: PASS 才能 commit。
+- `python3 tools/update_all.py`：官網優惠 → 官網新品 → 今購賣場新品 → UNIQLO → 今購目擊 → 換週時封存舊首頁 → 建站 → 清圖 → 檢查。
+  - 今購改用本機 PDF：`python3 tools/update_all.py --pdf 文章.pdf --url <今購原文網址>`
+  - 價牌人工核對：填 `tools/manual/daybuy-<日期>-verified.json`，再跑 `python3 tools/apply_daybuy_review.py <日期>`
+- 檢查 `python3 tools/check_site.py` 要 RESULT: PASS 才能 commit（UNKNOWN 要人看，不擋 commit；FAIL、BLOCKED 都不能 commit）。
+- 改程式後跑單元測試：`python3 -m unittest discover -s tests`（只用假資料）。

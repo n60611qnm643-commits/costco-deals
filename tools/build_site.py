@@ -640,6 +640,25 @@ def build_uniqlo(ud, today):
     return head + "".join(body) + tail
 
 
+def inherit_ends(days):
+    """還沒人工核對的目擊沒有截止日時，沿用同貨號上一次目擊的價牌截止日（規則與 check_site 一致）。
+    days 依目擊日排序處理，直接改 items；只沿用照片上讀到的日期，不推定。"""
+    latest = {}
+    for day in sorted(days, key=lambda x: x["observed_on"]):
+        items = []
+        for x in day["items"]:
+            prev, prev_day = latest.get(x["item_no"], (None, None))
+            if (prev and not x.get("ends_on") and prev.get("ends_on") and day.get("human_verified") is False
+                    and not x.get("human_verified")):
+                x = dict(x, ends_on=prev["ends_on"],
+                         date_note=f"截止日沿用 {md(prev_day)} 目擊時人工核對的價牌；本次照片尚未核對。")
+            else:  # 沿用的截止日仍記成原本那次目擊讀到的
+                prev_day = day["observed_on"]
+            latest[x["item_no"]] = (x, prev_day)
+            items.append(x)
+        day["items"] = items
+
+
 def load_data(path):
     """讀資料檔並在建站時修正分類（人工指定、仍為「其他」者再判斷一次）。"""
     d = json.load(open(path, encoding="utf-8"))
@@ -657,6 +676,10 @@ def build(weekly_path, daybuy_paths, today, site):
     if isinstance(daybuy_paths, str):
         daybuy_paths = [daybuy_paths]
     all_days = [(load_data(p), p) for p in (daybuy_paths or [])]
+    # 跟 check_site 一樣看最近 12 篇目擊，沿用先前人工核對讀到的截止日
+    history = [load_data(p) for p in sorted(glob.glob(os.path.join(ROOT, "data", "daybuy-*.json")))[-12:]
+               if p not in (daybuy_paths or [])]
+    inherit_ends(history + [x for x, _ in all_days])
     # 黑五等活動目擊另外放到專頁，首頁只放一般賣場目擊
     bf = [x for x, _ in all_days if x.get("event")]
     pairs = [(x, p) for x, p in all_days if not x.get("event")]
@@ -800,6 +823,10 @@ def build(weekly_path, daybuy_paths, today, site):
             f'收錄 {len(off)} 筆；{len(w.get("skipped", []))} 筆因需登入、多規格母商品或價格折扣不一致而略過，未收錄不代表沒有優惠。'
             f'<a href="{os.path.relpath(weekly_path, ROOT)}">查核資料與略過原因</a>'
             + (f'・<a href="{os.path.relpath(daybuy_path, ROOT)}">賣場圖片與來源紀錄</a>' if d and wh else "") + '</p>')
+    arch = " · ".join(f'<a href="{e(a["href"])}">{e(a["label"])}</a>' for a in site.get("archives", [])
+                      if os.path.exists(os.path.join(ROOT, a["href"])))
+    if arch:
+        foot += f'<p>歷史紀錄（過去期數，非目前優惠）：{arch}</p>'
     body.append(f'<footer class="wrap">{foot}</footer>')
     tail = open(os.path.join(TPL, "tail.html"), encoding="utf-8").read()
     tail = tail.replace("</body>", FILTER_JS + "\n</body>", 1)

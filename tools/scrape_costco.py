@@ -36,7 +36,19 @@ LISTING_URL = f"{BASE}/Deals/c/Coupon"
 SEARCH_API = (f"{BASE}/rest/v2/taiwan/products/search?fields=FULL&query=%3Arelevance%3AallCategories%3ACoupon"
               "&pageSize={size}&currentPage={page}&lang=zh_TW&curr=TWD")
 PRODUCT_API = f"{BASE}/rest/v2/taiwan/products/{{code}}?fields=FULL&lang=zh_TW&curr=TWD"
-UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+# 老實表明是自動程式，不偽裝成瀏覽器；被擋（403、驗證碼）就停下來回報，不繞過。
+UA = "costco-deals-updater/1.0"
+PAUSE = 1.0  # 同一個網站兩次請求至少間隔幾秒
+_last_hit = {}
+
+
+def polite_wait(url):
+    """同一主機的請求之間至少隔 PAUSE 秒。"""
+    host = urllib.parse.urlsplit(url).netloc
+    wait = _last_hit.get(host, 0) + PAUSE - time.monotonic()
+    if wait > 0:
+        time.sleep(wait)
+    _last_hit[host] = time.monotonic()
 
 # 依商品 URL 路徑判斷分類，最長前綴優先（由過去幾期人工分類歸納而來）。
 CATEGORY_MAP = {
@@ -105,6 +117,7 @@ def now():
 def fetch(url, tries=4):
     for n in range(tries):
         try:
+            polite_wait(url)
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "zh-TW"})
             with urllib.request.urlopen(req, timeout=40) as r:
                 return r.status, r.read()
@@ -272,7 +285,6 @@ def main():
         items.append(item)
         if n % 20 == 0:
             print(f"  {n}/{len(listing)}", file=sys.stderr)
-        time.sleep(0.3)
 
     same = os.path.join(ROOT, "data", f"weekly-{ws.isoformat()}.json")
     prev = json.load(open(same, encoding="utf-8")) if os.path.exists(same) else previous_weekly(ws.isoformat())
