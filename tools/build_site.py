@@ -877,6 +877,7 @@ def main():
     if new_file:
         PAGES.add("new.html")
         site["_new"] = load_data(new_file)
+        site["_new"]["items"] = [i for i in site["_new"]["items"] if not expired(i, a.today)]  # 新品特價已截止的不放
         sn_file = latest("storenew-*.json")
         site["_storenew"] = load_data(sn_file) if sn_file else None
         if site["_storenew"]:
