@@ -1,7 +1,7 @@
 {
   "source": "Costco 台灣官網新品推薦",
   "listing_url": "https://www.costco.com.tw/c/whats-new",
-  "checked_at": "2027-01-02T11:28:53+08:00",
+  "checked_at": "2027-01-02T19:31:18+08:00",
   "listing_item_count": 235,
   "previous_file": "data/new-2026-12-26.json",
   "notice": "依官網新品推薦清單的預設順序整理；價格與庫存為查核當下快照，以官網為準。多規格商品顯示最低價（起）；需登入才顯示價格者不列價格。first_seen 為本站第一次在新品清單看到的日期。",
@@ -27,7 +27,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h13/hd6/537814749773854.jpg",
       "image": "images/new/2027-01-02/165110.jpg",
       "first_seen": "2026-12-05",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1796171",
@@ -53,7 +53,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hdb/h6e/505689477120030.jpg",
       "image": "images/new/2027-01-02/1796171.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1806537",
@@ -78,7 +78,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h09/h95/362186501292062.jpg",
       "image": "images/new/2027-01-02/1806537.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2002578",
@@ -104,7 +104,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h09/h20/523569923162142.jpg",
       "image": "images/new/2027-01-02/2002578.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1510099",
@@ -130,7 +130,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hcc/h75/523257626361886.jpg",
       "image": "images/new/2027-01-02/1510099.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2051518",
@@ -155,7 +155,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h1e/hc6/503356583116830.jpg",
       "image": "images/new/2027-01-02/2051518.jpg",
       "first_seen": "2026-12-05",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2010514",
@@ -180,7 +180,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hb2/h7a/527372092833822.jpg",
       "image": "images/new/2027-01-02/2010514.jpg",
       "first_seen": "2026-12-05",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "160698",
@@ -205,7 +205,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h2a/h50/468568634032158.jpg",
       "image": "images/new/2027-01-02/160698.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1962336",
@@ -228,7 +228,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h0f/h9d/527372082905118.jpg",
       "image": "images/new/2027-01-02/1962336.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "146980",
@@ -251,7 +251,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h44/h06/523257626296350.jpg",
       "image": "images/new/2027-01-02/146980.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "558600",
@@ -276,7 +276,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h58/h90/537814834315294.jpg",
       "image": "images/new/2027-01-02/558600.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164594",
@@ -301,7 +301,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hdc/h0d/526375665893406.jpg",
       "image": "images/new/2027-01-02/164594.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1894661",
@@ -326,7 +326,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hf0/h63/509161191374878.jpg",
       "image": "images/new/2027-01-02/1894661.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164510",
@@ -351,7 +351,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h06/hfc/524872978595870.jpg",
       "image": "images/new/2027-01-02/164510.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2010218",
@@ -376,7 +376,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h8c/h98/526375687520286.jpg",
       "image": "images/new/2027-01-02/2010218.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "8528765",
@@ -401,7 +401,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h40/h7d/524873296281630.jpg",
       "image": "images/new/2027-01-02/8528765.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1601554",
@@ -426,7 +426,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h4c/hba/538228785807390.jpg",
       "image": "images/new/2027-01-02/1601554.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "415685",
@@ -451,7 +451,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h49/h21/539398880919582.jpg",
       "image": "images/new/2027-01-02/415685.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "214320",
@@ -474,7 +474,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h5a/h64/539090414960670.jpg",
       "image": "images/new/2027-01-02/214320.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2014984",
@@ -499,7 +499,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/he5/h8f/520192218136606.jpg",
       "image": "images/new/2027-01-02/2014984.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164227",
@@ -522,7 +522,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h13/hb5/536636060237854.jpg",
       "image": "images/new/2027-01-02/164227.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "266688",
@@ -541,11 +541,11 @@
       "stock_status": "inStock",
       "badges": [],
       "online_only": false,
-      "source_url": "https://www.costco.com.tw/Food-Dining/Snacks/Nuts-Jerky/Viva-Nuts-Plantation-Gourmet-Dried-Fruits-Nuts-Collection-1040-g/p/266688",
+      "source_url": "https://www.costco.com.tw/Food-Dining/Snacks/p/266688",
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hc1/hab/539090425905182.jpg",
       "image": "images/new/2027-01-02/266688.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "8529134",
@@ -570,7 +570,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hbe/hf4/523258255900702.jpg",
       "image": "images/new/2027-01-02/8529134.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "162659",
@@ -595,7 +595,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h2e/h35/526007398334494.jpg",
       "image": "images/new/2027-01-02/162659.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164939",
@@ -618,7 +618,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hed/hdf/526375670218782.jpg",
       "image": "images/new/2027-01-02/164939.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1815877",
@@ -643,7 +643,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hfb/h66/537814762946590.jpg",
       "image": "images/new/2027-01-02/1815877.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "179999",
@@ -668,7 +668,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/ha8/hc6/526375676313630.jpg",
       "image": "images/new/2027-01-02/179999.jpg",
       "first_seen": "2026-12-03",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1658550",
@@ -693,7 +693,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h78/h64/526007441162270.jpg",
       "image": "images/new/2027-01-02/1658550.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "549717",
@@ -718,7 +718,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h14/h4b/539398882295838.jpg",
       "image": "images/new/2027-01-02/549717.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "176726",
@@ -743,7 +743,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h7a/hc0/504582997770270.jpg",
       "image": "images/new/2027-01-02/176726.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "191529",
@@ -768,7 +768,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hcd/h2a/540254820761630.jpg",
       "image": "images/new/2027-01-02/191529.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "239439",
@@ -791,7 +791,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h7b/h55/436461177602078.jpg",
       "image": "images/new/2027-01-02/239439.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "690217",
@@ -816,7 +816,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h10/hc6/523258146521118.jpg",
       "image": "images/new/2027-01-02/690217.jpg",
       "first_seen": "2026-12-20",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "163091",
@@ -839,7 +839,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hb0/h71/537814741188638.jpg",
       "image": "images/new/2027-01-02/163091.jpg",
       "first_seen": "2026-12-05",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "8526305",
@@ -864,7 +864,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hab/h8c/526007740137502.jpg",
       "image": "images/new/2027-01-02/8526305.jpg",
       "first_seen": "2026-12-05",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "162658",
@@ -889,7 +889,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h8b/h1c/526007397220382.jpg",
       "image": "images/new/2027-01-02/162658.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2988258",
@@ -915,7 +915,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h1e/h5b/540254982045726.jpg",
       "image": "images/new/2027-01-02/2988258.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "153330",
@@ -940,7 +940,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h6f/h09/524431840739358.jpg",
       "image": "images/new/2027-01-02/153330.jpg",
       "first_seen": "2026-12-03",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "3736976",
@@ -965,7 +965,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hbf/h77/540620086476830.jpg",
       "image": "images/new/2027-01-02/3736976.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "276888",
@@ -990,7 +990,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hbb/h51/539090442911774.jpg",
       "image": "images/new/2027-01-02/276888.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "163857",
@@ -1013,7 +1013,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hba/h9a/540619976310814.jpg",
       "image": "images/new/2027-01-02/163857.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2014279",
@@ -1038,7 +1038,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h0b/h27/527372099026974.jpg",
       "image": "images/new/2027-01-02/2014279.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1878949",
@@ -1063,7 +1063,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hba/h58/507674955350046.jpg",
       "image": "images/new/2027-01-02/1878949.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "163505",
@@ -1088,7 +1088,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h29/h87/523257661554718.jpg",
       "image": "images/new/2027-01-02/163505.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "161465",
@@ -1113,7 +1113,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h8b/h3b/467794333794334.jpg",
       "image": "images/new/2027-01-02/161465.jpg",
       "first_seen": "2026-12-03",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "7771773",
@@ -1136,7 +1136,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/haa/h81/386411540840478.jpg",
       "image": "images/new/2027-01-02/7771773.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "602496",
@@ -1161,7 +1161,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/he6/hb4/540620100665374.jpg",
       "image": "images/new/2027-01-02/602496.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164148",
@@ -1184,7 +1184,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h75/h9d/524431995699230.jpg",
       "image": "images/new/2027-01-02/164148.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2988257",
@@ -1210,7 +1210,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h75/hed/540254981586974.jpg",
       "image": "images/new/2027-01-02/2988257.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164228",
@@ -1235,7 +1235,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h47/h83/536636061483038.jpg",
       "image": "images/new/2027-01-02/164228.jpg",
       "first_seen": "2026-12-05",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "163909",
@@ -1260,7 +1260,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h12/h9b/539090316361758.jpg",
       "image": "images/new/2027-01-02/163909.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1946954",
@@ -1285,7 +1285,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h78/h97/527372082446366.jpg",
       "image": "images/new/2027-01-02/1946954.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "161667",
@@ -1310,7 +1310,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h47/h56/524872971026462.jpg",
       "image": "images/new/2027-01-02/161667.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "145854",
@@ -1335,7 +1335,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h47/h68/293903348072478.jpg",
       "image": "images/new/2027-01-02/145854.jpg",
       "first_seen": "2026-12-05",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "7771556",
@@ -1360,7 +1360,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hf8/h47/524432183001118.jpg",
       "image": "images/new/2027-01-02/7771556.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "165818",
@@ -1385,7 +1385,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h71/h55/541504939425822.jpg",
       "image": "images/new/2027-01-02/165818.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "162657",
@@ -1410,7 +1410,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h0f/h89/526007392436254.jpg",
       "image": "images/new/2027-01-02/162657.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "141386",
@@ -1435,7 +1435,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h32/h60/520191633260574.jpg",
       "image": "images/new/2027-01-02/141386.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1118975",
@@ -1458,7 +1458,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h39/h1b/526375452573726.jpg",
       "image": "images/new/2027-01-02/1118975.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "8528214",
@@ -1483,7 +1483,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h5e/hcb/527372189892638.jpg",
       "image": "images/new/2027-01-02/8528214.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "550999",
@@ -1508,7 +1508,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hfd/h9d/526375823048734.jpg",
       "image": "images/new/2027-01-02/550999.jpg",
       "first_seen": "2026-12-03",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "213429",
@@ -1533,7 +1533,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/had/h13/537814810853406.jpg",
       "image": "images/new/2027-01-02/213429.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2010505",
@@ -1558,7 +1558,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h2a/hb9/540254916313118.jpg",
       "image": "images/new/2027-01-02/2010505.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1419419",
@@ -1583,7 +1583,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h79/h7c/540619756273694.jpg",
       "image": "images/new/2027-01-02/1419419.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "211399",
@@ -1606,7 +1606,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h06/h1a/539090414895134.jpg",
       "image": "images/new/2027-01-02/211399.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "160784",
@@ -1629,7 +1629,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h14/h7c/504930812297246.jpg",
       "image": "images/new/2027-01-02/160784.jpg",
       "first_seen": "2026-12-05",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "8525318",
@@ -1654,7 +1654,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h98/ha2/524873236840478.jpg",
       "image": "images/new/2027-01-02/8525318.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1024477",
@@ -1679,7 +1679,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/ha9/h45/537814473736222.jpg",
       "image": "images/new/2027-01-02/1024477.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1901882",
@@ -1704,7 +1704,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/he3/h6c/522083922247710.jpg",
       "image": "images/new/2027-01-02/1901882.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1901598",
@@ -1729,7 +1729,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hb0/h2c/526375680671774.jpg",
       "image": "images/new/2027-01-02/1901598.jpg",
       "first_seen": "2026-12-05",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "165696",
@@ -1752,7 +1752,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h44/hce/537814754492446.jpg",
       "image": "images/new/2027-01-02/165696.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164239",
@@ -1777,7 +1777,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h14/hfc/536636065349662.jpg",
       "image": "images/new/2027-01-02/164239.jpg",
       "first_seen": "2026-12-05",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "162515",
@@ -1802,7 +1802,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h4b/h21/526007391453214.jpg",
       "image": "images/new/2027-01-02/162515.jpg",
       "first_seen": "2026-12-05",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "160627-B",
@@ -1828,7 +1828,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h6e/h1e/454001839702046.jpg",
       "image": "images/new/2027-01-02/160627-B.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "149656",
@@ -1853,7 +1853,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h86/haf/295422740693022.jpg",
       "image": "images/new/2027-01-02/149656.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "163503",
@@ -1878,7 +1878,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hc2/h96/523257660276766.jpg",
       "image": "images/new/2027-01-02/163503.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2010474",
@@ -1903,7 +1903,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h59/h37/539090402377758.jpg",
       "image": "images/new/2027-01-02/2010474.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1935089",
@@ -1928,7 +1928,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hac/hbd/507674971766814.jpg",
       "image": "images/new/2027-01-02/1935089.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1763776",
@@ -1953,7 +1953,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/haa/h5d/538228806844446.jpg",
       "image": "images/new/2027-01-02/1763776.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "259620",
@@ -1976,7 +1976,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hff/h51/524873176743966.jpg",
       "image": "images/new/2027-01-02/259620.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2069936",
@@ -2001,7 +2001,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hdd/hd0/541505000472606.jpg",
       "image": "images/new/2027-01-02/2069936.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1967449",
@@ -2026,7 +2026,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hdf/h2f/483940827922462.jpg",
       "image": "images/new/2027-01-02/1967449.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "165851",
@@ -2052,7 +2052,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h05/hda/537814757965854.jpg",
       "image": "images/new/2027-01-02/165851.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "651074",
@@ -2077,7 +2077,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h9e/h07/539090450087966.jpg",
       "image": "images/new/2027-01-02/651074.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "166079",
@@ -2102,7 +2102,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hca/h39/541504961576990.jpg",
       "image": "images/new/2027-01-02/166079.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164484",
@@ -2125,7 +2125,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h22/hd5/539398649708574.jpg",
       "image": "images/new/2027-01-02/164484.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164232",
@@ -2150,7 +2150,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h27/hf0/536636061548574.jpg",
       "image": "images/new/2027-01-02/164232.jpg",
       "first_seen": "2026-12-05",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "602491",
@@ -2175,7 +2175,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h37/h66/540620095094814.jpg",
       "image": "images/new/2027-01-02/602491.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "349707",
@@ -2200,7 +2200,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hf2/hdd/536636081274910.jpg",
       "image": "images/new/2027-01-02/349707.jpg",
       "first_seen": "2026-12-05",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "264529",
@@ -2223,7 +2223,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h6b/hd9/538228823392286.jpg",
       "image": "images/new/2027-01-02/264529.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "230691",
@@ -2248,7 +2248,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h58/hf0/491324548612126.jpg",
       "image": "images/new/2027-01-02/230691.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2046709",
@@ -2273,7 +2273,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h54/h42/541504989691934.jpg",
       "image": "images/new/2027-01-02/2046709.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1939969",
@@ -2296,7 +2296,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h31/h9c/526007443423262.jpg",
       "image": "images/new/2027-01-02/1939969.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1896539",
@@ -2321,7 +2321,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h0d/he0/541504979271710.jpg",
       "image": "images/new/2027-01-02/1896539.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164592",
@@ -2346,7 +2346,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hb4/hf4/527372031328286.jpg",
       "image": "images/new/2027-01-02/164592.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "136164",
@@ -2371,7 +2371,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hd0/h3e/413421122093086.jpg",
       "image": "images/new/2027-01-02/136164.jpg",
       "first_seen": "2026-12-05",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "163504",
@@ -2396,7 +2396,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h13/h34/523257661259806.jpg",
       "image": "images/new/2027-01-02/163504.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "162416",
@@ -2421,7 +2421,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h1c/hbd/490097975787550.jpg",
       "image": "images/new/2027-01-02/162416.jpg",
       "first_seen": "2026-12-07",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "873800",
@@ -2446,7 +2446,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h41/h1d/509161311404062.jpg",
       "image": "images/new/2027-01-02/873800.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2033529",
@@ -2471,7 +2471,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h1d/ha6/524873064808478.jpg",
       "image": "images/new/2027-01-02/2033529.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1915263",
@@ -2496,7 +2496,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hcc/h06/537814779985950.jpg",
       "image": "images/new/2027-01-02/1915263.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "175555",
@@ -2521,7 +2521,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hac/he1/520192135331870.jpg",
       "image": "images/new/2027-01-02/175555.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "681173",
@@ -2546,7 +2546,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h66/h75/540620110757918.jpg",
       "image": "images/new/2027-01-02/681173.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "254032",
@@ -2569,7 +2569,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h27/ha4/491324552282142.jpg",
       "image": "images/new/2027-01-02/254032.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "160689",
@@ -2592,7 +2592,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h69/h9d/540619955077150.jpg",
       "image": "images/new/2027-01-02/160689.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "139556",
@@ -2617,7 +2617,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h50/ha0/523257388138526.jpg",
       "image": "images/new/2027-01-02/139556.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2014419",
@@ -2642,7 +2642,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hab/h5d/522083974217758.jpg",
       "image": "images/new/2027-01-02/2014419.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164701",
@@ -2667,7 +2667,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hf5/h17/539398655016990.jpg",
       "image": "images/new/2027-01-02/164701.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164036",
@@ -2690,7 +2690,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hbc/h05/526375662092318.jpg",
       "image": "images/new/2027-01-02/164036.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "152039",
@@ -2715,7 +2715,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h93/hc8/399196793339934.jpg",
       "image": "images/new/2027-01-02/152039.jpg",
       "first_seen": "2026-12-05",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "426800",
@@ -2738,7 +2738,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hdd/h63/523570016026654.jpg",
       "image": "images/new/2027-01-02/426800.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2154898",
@@ -2763,7 +2763,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h0a/h88/541505018134558.jpg",
       "image": "images/new/2027-01-02/2154898.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "165670",
@@ -2786,7 +2786,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hf9/h3f/538228802912286.jpg",
       "image": "images/new/2027-01-02/165670.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164644",
@@ -2811,7 +2811,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h78/hdd/526375669628958.jpg",
       "image": "images/new/2027-01-02/164644.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "160000",
@@ -2836,7 +2836,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h7c/hb2/537814677815326.jpg",
       "image": "images/new/2027-01-02/160000.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "226612",
@@ -2861,7 +2861,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h04/hc9/541505122861086.jpg",
       "image": "images/new/2027-01-02/226612.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2060447",
@@ -2886,7 +2886,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h50/hb7/527372129239070.jpg",
       "image": "images/new/2027-01-02/2060447.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2038250",
@@ -2911,7 +2911,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h72/ha4/492430256799774.jpg",
       "image": "images/new/2027-01-02/2038250.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1987947",
@@ -2934,7 +2934,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hb9/hb8/539090397593630.jpg",
       "image": "images/new/2027-01-02/1987947.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1846505",
@@ -2957,7 +2957,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h72/h79/349175224139806.jpg",
       "image": "images/new/2027-01-02/1846505.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1846458",
@@ -2983,7 +2983,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h45/h8f/537814771859486.jpg",
       "image": "images/new/2027-01-02/1846458.jpg",
       "first_seen": "2026-12-05",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1846454",
@@ -3009,7 +3009,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/ha1/hce/540254811979806.jpg",
       "image": "images/new/2027-01-02/1846454.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164989",
@@ -3034,7 +3034,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h49/hea/524432091414558.jpg",
       "image": "images/new/2027-01-02/164989.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "159745",
@@ -3060,7 +3060,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h62/h06/491324186656798.jpg",
       "image": "images/new/2027-01-02/159745.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "8529384",
@@ -3085,7 +3085,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hf4/h61/539090458279966.jpg",
       "image": "images/new/2027-01-02/8529384.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "8529314",
@@ -3110,7 +3110,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/had/h22/523258265993246.jpg",
       "image": "images/new/2027-01-02/8529314.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "356829",
@@ -3133,7 +3133,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hf8/hce/538228850229278.jpg",
       "image": "images/new/2027-01-02/356829.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "251637",
@@ -3158,7 +3158,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h48/had/524432169828382.jpg",
       "image": "images/new/2027-01-02/251637.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1987895",
@@ -3183,7 +3183,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h29/h8c/539398783008798.jpg",
       "image": "images/new/2027-01-02/1987895.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1901881",
@@ -3208,7 +3208,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h11/hd9/505689489965086.jpg",
       "image": "images/new/2027-01-02/1901881.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1773784",
@@ -3233,7 +3233,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h20/h94/540620007505950.jpg",
       "image": "images/new/2027-01-02/1773784.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164599",
@@ -3258,7 +3258,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h9d/hd6/524432008216606.jpg",
       "image": "images/new/2027-01-02/164599.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164061",
@@ -3283,7 +3283,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hf0/hba/520916975812638.jpg",
       "image": "images/new/2027-01-02/164061.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "163506",
@@ -3308,7 +3308,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hfe/h2c/523257665159198.jpg",
       "image": "images/new/2027-01-02/163506.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "159748",
@@ -3331,7 +3331,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h8e/h72/490480882188318.jpg",
       "image": "images/new/2027-01-02/159748.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "155319",
@@ -3354,7 +3354,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h87/hbc/536636047589406.jpg",
       "image": "images/new/2027-01-02/155319.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "155082",
@@ -3379,7 +3379,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/he5/hf2/366249587736606.jpg",
       "image": "images/new/2027-01-02/155082.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "155042",
@@ -3404,7 +3404,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h00/ha6/366793470083102.jpg",
       "image": "images/new/2027-01-02/155042.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "8528587",
@@ -3429,7 +3429,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h1c/h0d/526007843356702.jpg",
       "image": "images/new/2027-01-02/8528587.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "8527984",
@@ -3454,7 +3454,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hbd/h41/537814843392030.jpg",
       "image": "images/new/2027-01-02/8527984.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "254101",
@@ -3479,7 +3479,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h5e/hb3/540620071305246.jpg",
       "image": "images/new/2027-01-02/254101.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2052546",
@@ -3504,7 +3504,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h41/h78/523258125025310.jpg",
       "image": "images/new/2027-01-02/2052546.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "165817",
@@ -3529,7 +3529,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hc9/hed/541504935854110.jpg",
       "image": "images/new/2027-01-02/165817.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164206",
@@ -3554,7 +3554,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h5b/h46/527372026675230.jpg",
       "image": "images/new/2027-01-02/164206.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164161",
@@ -3577,7 +3577,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/he9/h5a/520916980465694.jpg",
       "image": "images/new/2027-01-02/164161.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "163106",
@@ -3602,7 +3602,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h60/h0f/526375461486622.jpg",
       "image": "images/new/2027-01-02/163106.jpg",
       "first_seen": "2026-12-03",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "162800",
@@ -3627,7 +3627,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hd2/hf8/539090213109790.jpg",
       "image": "images/new/2027-01-02/162800.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "156464",
@@ -3650,7 +3650,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h24/hd5/487710240571422.jpg",
       "image": "images/new/2027-01-02/156464.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "3823771",
@@ -3675,7 +3675,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h2d/h86/526007651041310.jpg",
       "image": "images/new/2027-01-02/3823771.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2010463",
@@ -3700,7 +3700,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h4e/hca/540254906220574.jpg",
       "image": "images/new/2027-01-02/2010463.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1929839",
@@ -3725,7 +3725,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h99/h57/536636070428702.jpg",
       "image": "images/new/2027-01-02/1929839.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1799538",
@@ -3748,7 +3748,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h81/h63/541504968523806.jpg",
       "image": "images/new/2027-01-02/1799538.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164212",
@@ -3773,7 +3773,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h37/hd1/522083868442654.jpg",
       "image": "images/new/2027-01-02/164212.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "163967",
@@ -3798,7 +3798,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h3a/hef/536636056043550.jpg",
       "image": "images/new/2027-01-02/163967.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "163004",
@@ -3821,7 +3821,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h63/hd9/508719698018334.jpg",
       "image": "images/new/2027-01-02/163004.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "162349",
@@ -3844,7 +3844,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h69/hc3/527372018581534.jpg",
       "image": "images/new/2027-01-02/162349.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1526722",
@@ -3869,7 +3869,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h6e/hde/381454816509982.jpg",
       "image": "images/new/2027-01-02/1526722.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "7771769",
@@ -3894,7 +3894,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h28/h0e/540620115378206.jpg",
       "image": "images/new/2027-01-02/7771769.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "423003",
@@ -3919,7 +3919,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h0b/haf/526007660838942.jpg",
       "image": "images/new/2027-01-02/423003.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2049685",
@@ -3944,7 +3944,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h58/hcd/540620017467422.jpg",
       "image": "images/new/2027-01-02/2049685.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "165006",
@@ -3967,7 +3967,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hf7/h94/540619990073374.jpg",
       "image": "images/new/2027-01-02/165006.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "161000",
@@ -3992,7 +3992,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h8d/hac/537814687645726.jpg",
       "image": "images/new/2027-01-02/161000.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "160962",
@@ -4017,7 +4017,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h73/hce/527371837079582.jpg",
       "image": "images/new/2027-01-02/160962.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "160545",
@@ -4042,7 +4042,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hc8/h72/524872816689182.jpg",
       "image": "images/new/2027-01-02/160545.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "692115",
@@ -4067,7 +4067,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h48/h35/526007708254238.jpg",
       "image": "images/new/2027-01-02/692115.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "3059503",
@@ -4092,7 +4092,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hd6/h5e/526375805190174.jpg",
       "image": "images/new/2027-01-02/3059503.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "270107",
@@ -4118,7 +4118,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h75/h3e/539090442092574.jpg",
       "image": "images/new/2027-01-02/270107.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1987637",
@@ -4143,7 +4143,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/ha5/h6c/467458974679070.jpg",
       "image": "images/new/2027-01-02/1987637.jpg",
       "first_seen": "2026-12-03",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "166141",
@@ -4168,7 +4168,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h5c/h98/541504965115934.jpg",
       "image": "images/new/2027-01-02/166141.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "165072-B",
@@ -4193,7 +4193,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hb2/h7b/523257736724510.jpg",
       "image": "images/new/2027-01-02/165072-B.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "163873",
@@ -4218,7 +4218,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/ha3/h12/522406021365790.jpg",
       "image": "images/new/2027-01-02/163873.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "161281",
@@ -4243,7 +4243,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h95/hd8/485751141957662.jpg",
       "image": "images/new/2027-01-02/161281.jpg",
       "first_seen": "2026-12-05",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "160546",
@@ -4268,7 +4268,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h45/h34/524872951824414.jpg",
       "image": "images/new/2027-01-02/160546.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "141921",
@@ -4293,7 +4293,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h41/hf7/185158985089054.jpg",
       "image": "images/new/2027-01-02/141921.jpg",
       "first_seen": "2026-12-05",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "270106",
@@ -4319,7 +4319,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h69/he5/539090439274526.jpg",
       "image": "images/new/2027-01-02/270106.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "270101",
@@ -4345,7 +4345,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hb5/h30/539090431016990.jpg",
       "image": "images/new/2027-01-02/270101.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "247422",
@@ -4370,7 +4370,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hb7/h03/541505131970590.jpg",
       "image": "images/new/2027-01-02/247422.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "165212",
@@ -4395,7 +4395,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h2a/h43/524873052880926.jpg",
       "image": "images/new/2027-01-02/165212.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "165068-B",
@@ -4420,7 +4420,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h22/ha2/523257735479326.jpg",
       "image": "images/new/2027-01-02/165068-B.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "165000",
@@ -4443,7 +4443,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hdb/hd6/540619989352478.jpg",
       "image": "images/new/2027-01-02/165000.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164151",
@@ -4468,7 +4468,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hc4/hf1/520192104333342.jpg",
       "image": "images/new/2027-01-02/164151.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164072",
@@ -4493,7 +4493,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h30/h4f/526007425138718.jpg",
       "image": "images/new/2027-01-02/164072.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164066-B",
@@ -4518,7 +4518,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h5b/h5f/509995400495134.jpg",
       "image": "images/new/2027-01-02/164066-B.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164044",
@@ -4543,7 +4543,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hdd/hd1/527372023070750.jpg",
       "image": "images/new/2027-01-02/164044.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "162413",
@@ -4568,7 +4568,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h4b/h01/504582070599710.jpg",
       "image": "images/new/2027-01-02/162413.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "162141",
@@ -4593,7 +4593,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hd5/h46/504581812682782.jpg",
       "image": "images/new/2027-01-02/162141.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "162138",
@@ -4618,36 +4618,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h87/h7d/504581730631710.jpg",
       "image": "images/new/2027-01-02/162138.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
-    },
-    {
-      "item_no": "161273",
-      "rank": 188,
-      "product_name": "Samsung Bespoke 21公斤滾筒洗衣機 WF21B9600KV/TW",
-      "category": "💻 3C家電",
-      "is_variant_parent": false,
-      "price_hidden": false,
-      "base_price": 25999.0,
-      "discount": null,
-      "sale_price": 25999.0,
-      "price_max": null,
-      "on_sale": false,
-      "starts_on": null,
-      "ends_on": null,
-      "stock_status": "inStock",
-      "badges": [
-        "Costco好市多網路獨家商品"
-      ],
-      "online_only": true,
-      "source_url": "https://www.costco.com.tw/Televisions-Appliances/Large-Appliances/Washers-Dryers/Washer-Size-20-kg-Above/Samsung-Bespoke-21-kg-Front-Load-Washer-WF21B9600KVTW/p/161273",
-      "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hc2/h18/471660354076702.jpg",
-      "image": "images/new/2027-01-02/161273.jpg",
-      "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "158564",
-      "rank": 189,
+      "rank": 188,
       "product_name": "寶可夢 耿鬼懶骨頭沙發與精靈球腳蹬",
       "category": "🍳 廚房居家",
       "is_variant_parent": false,
@@ -4668,11 +4643,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hb6/h3b/520916791558174.jpg",
       "image": "images/new/2027-01-02/158564.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "154487",
-      "rank": 190,
+      "rank": 189,
       "product_name": "KANGOL 男長袖圓領上衣",
       "category": "👕 服飾運動",
       "is_variant_parent": true,
@@ -4693,11 +4668,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hd7/hd4/414650589347870.jpg",
       "image": "images/new/2027-01-02/154487.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "3151427",
-      "rank": 191,
+      "rank": 190,
       "product_name": "純在 百香蘋果雙Q飲 1.2公升 X 16入",
       "category": "☕ 飲料咖啡",
       "is_variant_parent": false,
@@ -4718,11 +4693,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h56/hdf/541505186562078.jpg",
       "image": "images/new/2027-01-02/3151427.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "270105",
-      "rank": 192,
+      "rank": 191,
       "product_name": "Jimmy Choo 太陽眼鏡 0JC5043D 505268 粉紅色",
       "category": "💊 保健用品",
       "is_variant_parent": false,
@@ -4744,11 +4719,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/had/h75/539090437636126.jpg",
       "image": "images/new/2027-01-02/270105.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "270104",
-      "rank": 193,
+      "rank": 192,
       "product_name": "Jimmy Choo 太陽眼鏡 0JC5032D 500087 黑色",
       "category": "💊 保健用品",
       "is_variant_parent": false,
@@ -4770,11 +4745,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h3d/h10/539090436390942.jpg",
       "image": "images/new/2027-01-02/270104.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "270103",
-      "rank": 194,
+      "rank": 193,
       "product_name": "Jimmy Choo 太陽眼鏡 0JC5021BU 501787 黑色",
       "category": "💊 保健用品",
       "is_variant_parent": false,
@@ -4796,11 +4771,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h88/haa/539090434228254.jpg",
       "image": "images/new/2027-01-02/270103.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "270102",
-      "rank": 195,
+      "rank": 194,
       "product_name": "Jimmy Choo 太陽眼鏡 0JC4008HD 300868 金色",
       "category": "💊 保健用品",
       "is_variant_parent": false,
@@ -4822,11 +4797,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h2e/h00/539090433245214.jpg",
       "image": "images/new/2027-01-02/270102.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "270100",
-      "rank": 196,
+      "rank": 195,
       "product_name": "Burberry 太陽眼鏡 0BE4463D 415887 白色",
       "category": "📦 其他",
       "is_variant_parent": false,
@@ -4848,11 +4823,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h7e/h37/539090429247518.jpg",
       "image": "images/new/2027-01-02/270100.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "267705",
-      "rank": 197,
+      "rank": 196,
       "product_name": "純在 百香蘋果雙Q飲 & 奇亞籽蜂蜜檸檬飲 1.2公升 X 16入",
       "category": "☕ 飲料咖啡",
       "is_variant_parent": false,
@@ -4873,11 +4848,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h1c/h39/541505139933214.jpg",
       "image": "images/new/2027-01-02/267705.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "260815",
-      "rank": 198,
+      "rank": 197,
       "product_name": "Fendi 太陽眼鏡 FE40174I 64Z 粉色",
       "category": "💊 保健用品",
       "is_variant_parent": false,
@@ -4899,11 +4874,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h3b/hef/524873221111838.jpg",
       "image": "images/new/2027-01-02/260815.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "260748",
-      "rank": 199,
+      "rank": 198,
       "product_name": "Ray-Ban 太陽眼鏡 0RB4455F 681080 綠色",
       "category": "💊 保健用品",
       "is_variant_parent": false,
@@ -4924,11 +4899,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/ha0/h25/539090424528926.jpg",
       "image": "images/new/2027-01-02/260748.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "260560",
-      "rank": 200,
+      "rank": 199,
       "product_name": "Ray-Ban 太陽眼鏡 RB3539 002/Q4 黑色",
       "category": "💊 保健用品",
       "is_variant_parent": false,
@@ -4949,11 +4924,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h80/he9/539090420596766.jpg",
       "image": "images/new/2027-01-02/260560.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "260558",
-      "rank": 201,
+      "rank": 200,
       "product_name": "Ray-Ban 太陽眼鏡 RB3539 002/Q2 黑色",
       "category": "💊 保健用品",
       "is_variant_parent": false,
@@ -4974,11 +4949,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hb7/h3c/539090419646494.jpg",
       "image": "images/new/2027-01-02/260558.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "260396",
-      "rank": 202,
+      "rank": 201,
       "product_name": "Coach 太陽眼鏡 0HC8377U 540013 棕色",
       "category": "💊 保健用品",
       "is_variant_parent": false,
@@ -4999,11 +4974,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hc0/h23/539090418630686.jpg",
       "image": "images/new/2027-01-02/260396.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2105442",
-      "rank": 203,
+      "rank": 202,
       "product_name": "0.80克拉 18K白K金 圓形鑽石戒指 VS2/I",
       "category": "💍 珠寶手錶",
       "is_variant_parent": false,
@@ -5024,11 +4999,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/heb/hd9/519858861309982.jpg",
       "image": "images/new/2027-01-02/2105442.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2099372",
-      "rank": 204,
+      "rank": 203,
       "product_name": "1.00克拉 鉑金圓形鑽石戒指 VS2/I",
       "category": "💍 珠寶手錶",
       "is_variant_parent": false,
@@ -5049,11 +5024,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hb6/h28/520917123923998.jpg",
       "image": "images/new/2027-01-02/2099372.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2099369",
-      "rank": 205,
+      "rank": 204,
       "product_name": "0.70克拉 鉑金圓形鑽石戒指 VS2/I",
       "category": "💍 珠寶手錶",
       "is_variant_parent": false,
@@ -5072,11 +5047,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h61/hb2/509996153012254.jpg",
       "image": "images/new/2027-01-02/2099369.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2099367",
-      "rank": 206,
+      "rank": 205,
       "product_name": "0.80克拉 18K白K金 方形鑽石耳環 VS2/I",
       "category": "💍 珠寶手錶",
       "is_variant_parent": false,
@@ -5097,11 +5072,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h5b/hff/509996150390814.jpg",
       "image": "images/new/2027-01-02/2099367.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2093806",
-      "rank": 207,
+      "rank": 206,
       "product_name": "0.47克拉 14K白K金 藍寶石鑽石耳環 VS2/I",
       "category": "💍 珠寶手錶",
       "is_variant_parent": false,
@@ -5122,11 +5097,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/he3/h8b/504930998583326.jpg",
       "image": "images/new/2027-01-02/2093806.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2093800",
-      "rank": 208,
+      "rank": 207,
       "product_name": "1.0克拉 14K黃K金 圓形鑽石項鍊 VS2/I",
       "category": "💍 珠寶手錶",
       "is_variant_parent": false,
@@ -5145,11 +5120,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hdb/h48/507675139080222.jpg",
       "image": "images/new/2027-01-02/2093800.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2092131",
-      "rank": 209,
+      "rank": 208,
       "product_name": "0.1克拉 14K粉色K金 圓形鑽石項鍊 VS2/I",
       "category": "💍 珠寶手錶",
       "is_variant_parent": false,
@@ -5170,11 +5145,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h17/h86/507675129380894.jpg",
       "image": "images/new/2027-01-02/2092131.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2092129",
-      "rank": 210,
+      "rank": 209,
       "product_name": "1.00克拉 14K白K金 圓形鑽石手鍊 VS2/I",
       "category": "💍 珠寶手錶",
       "is_variant_parent": false,
@@ -5195,11 +5170,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h52/h65/507675121057822.jpg",
       "image": "images/new/2027-01-02/2092129.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2092126",
-      "rank": 211,
+      "rank": 210,
       "product_name": "0.07克拉 14K白K金 圓形鑽石手鍊 VS2/I",
       "category": "💍 珠寶手錶",
       "is_variant_parent": false,
@@ -5218,11 +5193,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h9c/h46/507675113717790.jpg",
       "image": "images/new/2027-01-02/2092126.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2010462",
-      "rank": 212,
+      "rank": 211,
       "product_name": "Lukka Lux 女圓領長袖上衣",
       "category": "👕 服飾運動",
       "is_variant_parent": true,
@@ -5243,11 +5218,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h1e/hff/540254895800350.jpg",
       "image": "images/new/2027-01-02/2010462.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1984570",
-      "rank": 213,
+      "rank": 212,
       "product_name": "0.22克拉 14K白K金 藍托帕石鑽石項鍊 VS2/I",
       "category": "💍 珠寶手錶",
       "is_variant_parent": false,
@@ -5268,11 +5243,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hec/h9d/490098050498590.jpg",
       "image": "images/new/2027-01-02/1984570.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1846457",
-      "rank": 214,
+      "rank": 213,
       "product_name": "Tory Burch 女 Double T Sport 拖鞋",
       "category": "👕 服飾運動",
       "is_variant_parent": true,
@@ -5294,11 +5269,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/had/h1b/537814767271966.jpg",
       "image": "images/new/2027-01-02/1846457.jpg",
       "first_seen": "2026-12-05",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "171330",
-      "rank": 215,
+      "rank": 214,
       "product_name": "純在 芭樂檸檬綠茶 1.2公升 X 16入",
       "category": "🥩 生鮮冷藏／冷凍",
       "is_variant_parent": false,
@@ -5319,11 +5294,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h3a/hcd/539090337759262.jpg",
       "image": "images/new/2027-01-02/171330.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "165790",
-      "rank": 216,
+      "rank": 215,
       "product_name": "樂歌 電動升降桌 F2 淺木色",
       "category": "🍳 廚房居家",
       "is_variant_parent": false,
@@ -5344,11 +5319,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h5d/h98/541504930512926.jpg",
       "image": "images/new/2027-01-02/165790.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "165789",
-      "rank": 217,
+      "rank": 216,
       "product_name": "樂歌 電動升降桌 F2 深木色",
       "category": "🍳 廚房居家",
       "is_variant_parent": false,
@@ -5369,11 +5344,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h76/h11/541504929464350.jpg",
       "image": "images/new/2027-01-02/165789.jpg",
       "first_seen": "2027-01-02",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "164798",
-      "rank": 218,
+      "rank": 217,
       "product_name": "LG 55吋 OLED AI 4K 智慧顯示器 B6 經典系列 OLED55B6PTA",
       "category": "💻 3C家電",
       "is_variant_parent": false,
@@ -5394,11 +5369,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h3d/hd3/522406057705502.jpg",
       "image": "images/new/2027-01-02/164798.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "163979",
-      "rank": 219,
+      "rank": 218,
       "product_name": "創維 75吋 4K QD-Mini LED 聯網液晶顯示器 75X6900K",
       "category": "💻 3C家電",
       "is_variant_parent": false,
@@ -5419,11 +5394,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h1d/h2c/509995103879198.jpg",
       "image": "images/new/2027-01-02/163979.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "163978",
-      "rank": 220,
+      "rank": 219,
       "product_name": "創維 65吋 4K QD-Mini LED 聯網液晶顯示器 65X6900K",
       "category": "💻 3C家電",
       "is_variant_parent": false,
@@ -5444,11 +5419,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hf9/h9a/509995095556126.jpg",
       "image": "images/new/2027-01-02/163978.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "163977",
-      "rank": 221,
+      "rank": 220,
       "product_name": "創維 55吋 4K QD-Mini LED 聯網液晶顯示器 55X6900K",
       "category": "💻 3C家電",
       "is_variant_parent": false,
@@ -5469,11 +5444,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h32/h3a/509995092672542.jpg",
       "image": "images/new/2027-01-02/163977.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "163490",
-      "rank": 222,
+      "rank": 221,
       "product_name": "Sony BRAVIA 3II 75吋 4K Google TV 顯示器 Y-75XR31TM2",
       "category": "💻 3C家電",
       "is_variant_parent": false,
@@ -5494,11 +5469,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h10/hb7/540619967496222.jpg",
       "image": "images/new/2027-01-02/163490.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "162528",
-      "rank": 223,
+      "rank": 222,
       "product_name": "Aiden & Ivy 牛皮電動躺椅附電動頭枕 淺灰",
       "category": "🍳 廚房居家",
       "is_variant_parent": false,
@@ -5519,11 +5494,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h05/h9a/539090204819486.jpg",
       "image": "images/new/2027-01-02/162528.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "162526",
-      "rank": 224,
+      "rank": 223,
       "product_name": "Aiden & Ivy 牛皮電動躺椅附電動頭枕 棕",
       "category": "🍳 廚房居家",
       "is_variant_parent": false,
@@ -5544,11 +5519,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h18/hc5/539090200395806.jpg",
       "image": "images/new/2027-01-02/162526.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "162140",
-      "rank": 225,
+      "rank": 224,
       "product_name": "Brett 12.5吋 全皮慢壘手套",
       "category": "👕 服飾運動",
       "is_variant_parent": false,
@@ -5569,11 +5544,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h24/h13/504581740888094.jpg",
       "image": "images/new/2027-01-02/162140.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "160954",
-      "rank": 226,
+      "rank": 225,
       "product_name": "郡是 女伸縮涼感休閒褲 卡其",
       "category": "👕 服飾運動",
       "is_variant_parent": true,
@@ -5594,11 +5569,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h36/hd6/472952454348830.jpg",
       "image": "images/new/2027-01-02/160954.jpg",
       "first_seen": "2026-12-03",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "160547",
-      "rank": 227,
+      "rank": 226,
       "product_name": "Visit In New York 女連帽上衣",
       "category": "👕 服飾運動",
       "is_variant_parent": true,
@@ -5619,11 +5594,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h53/hcd/540619951538206.jpg",
       "image": "images/new/2027-01-02/160547.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "160270",
-      "rank": 228,
+      "rank": 227,
       "product_name": "Food超人幼幼認知手提書(全套8冊)+多重點讀筆",
       "category": "👶 母嬰兒童",
       "is_variant_parent": false,
@@ -5644,11 +5619,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h26/h38/448868490838046.jpg",
       "image": "images/new/2027-01-02/160270.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "158565",
-      "rank": 229,
+      "rank": 228,
       "product_name": "寶可夢 卡比獸懶骨頭沙發與精靈球腳蹬",
       "category": "🍳 廚房居家",
       "is_variant_parent": false,
@@ -5669,11 +5644,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h01/h66/538228781350942.jpg",
       "image": "images/new/2027-01-02/158565.jpg",
       "first_seen": "2026-12-16",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "2914943",
-      "rank": 230,
+      "rank": 229,
       "product_name": "OmniHeat 陶瓷電暖器 DQ2509R",
       "category": "💻 3C家電",
       "is_variant_parent": false,
@@ -5694,11 +5669,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hcc/h73/523258134167582.jpg",
       "image": "images/new/2027-01-02/2914943.jpg",
       "first_seen": "2026-12-21",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "159845",
-      "rank": 231,
+      "rank": 230,
       "product_name": "PAMP 史努比營火 黃金條塊 999.9純金 5公克",
       "category": "💍 珠寶手錶",
       "is_variant_parent": false,
@@ -5717,11 +5692,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h30/h2c/538228781645854.jpg",
       "image": "images/new/2027-01-02/159845.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "160469",
-      "rank": 232,
+      "rank": 231,
       "product_name": "The Boston Film 波士頓相機 G1 掌心迷你機迷你數位相機",
       "category": "💻 3C家電",
       "is_variant_parent": true,
@@ -5742,11 +5717,11 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hff/h74/522083721248798.jpg",
       "image": "images/new/2027-01-02/160469.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "173892",
-      "rank": 233,
+      "rank": 232,
       "product_name": "麗仕 日本奇蹟閃耀深層修護洗髮精補充包 2200公克",
       "category": "🧴 美妝個人護理",
       "is_variant_parent": false,
@@ -5767,7 +5742,32 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h44/h99/504582997344286.jpg",
       "image": "images/new/2027-01-02/173892.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
+    },
+    {
+      "item_no": "161273",
+      "rank": 233,
+      "product_name": "Samsung Bespoke 21公斤滾筒洗衣機 WF21B9600KV/TW",
+      "category": "💻 3C家電",
+      "is_variant_parent": false,
+      "price_hidden": false,
+      "base_price": 25999.0,
+      "discount": null,
+      "sale_price": 25999.0,
+      "price_max": null,
+      "on_sale": false,
+      "starts_on": null,
+      "ends_on": null,
+      "stock_status": "outOfStock",
+      "badges": [
+        "Costco好市多網路獨家商品"
+      ],
+      "online_only": true,
+      "source_url": "https://www.costco.com.tw/Televisions-Appliances/Large-Appliances/Washers-Dryers/Washer-Size-20-kg-Above/Samsung-Bespoke-21-kg-Front-Load-Washer-WF21B9600KVTW/p/161273",
+      "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/hc2/h18/471660354076702.jpg",
+      "image": "images/new/2027-01-02/161273.jpg",
+      "first_seen": "2027-01-02",
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "169116-B",
@@ -5792,7 +5792,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h9d/hde/522083898064926.jpg",
       "image": "images/new/2027-01-02/169116-B.jpg",
       "first_seen": "2026-12-26",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     },
     {
       "item_no": "1487739",
@@ -5815,7 +5815,7 @@
       "image_source_url": "https://www.costco.com.tw/medias/sys_master/images/h85/h73/524872811249694.jpg",
       "image": "images/new/2027-01-02/1487739.jpg",
       "first_seen": "2026-12-12",
-      "checked_at": "2027-01-02T11:28:53+08:00"
+      "checked_at": "2027-01-02T19:31:18+08:00"
     }
   ]
 }
