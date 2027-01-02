@@ -797,7 +797,7 @@ def build(weekly_path, daybuy_paths, today, site):
     chips = "".join(f'<a href="#cat-{k}" style="--c:var(--c{k % 8})"><i></i>{e(cat_label(c))} <b>{len(by[c][0]) + len(by[c][1])}</b></a>' for k, c in enumerate(cats))
     body.append(
         '<div class="toolbar"><div class="wrap"><div class="row">'
-        '<input id="q" class="search" type="search" placeholder="搜尋品名或貨號，例如 冷氣、#154022" aria-label="搜尋品名或貨號">'
+        '<input id="q" class="search" type="search" placeholder="搜尋品名或貨號，例如 冷氣、#123456" aria-label="搜尋品名或貨號">'
         '<div class="seg" id="seg-ch" role="group" aria-label="來源">'
         '<button type="button" data-ch="all" aria-pressed="true">全部</button>'
         '<button type="button" data-ch="online" aria-pressed="false">線上優惠</button>'
